@@ -1,0 +1,232 @@
+{
+  "format": "paper-authoring-v0",
+  "name": "Wide dart, 10 mm keel",
+  "unit": "mm",
+  "steps": [
+    {
+      "id": "center-precrease",
+      "label": "Precrease the centreline",
+      "action": "fold",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "angle_deg": 180,
+      "material_half": 1,
+      "select_positive": null
+    },
+    {
+      "id": "center-unfold",
+      "label": "Unfold the centreline",
+      "action": "fold",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "angle_deg": -180,
+      "material_half": 1,
+      "select_positive": null
+    },
+    {
+      "id": "right-corner-1",
+      "label": "First pass: fold the positive-y corner",
+      "action": "fold",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        0.7071067811865476,
+        0.7071067811865475,
+        0.0
+      ],
+      "angle_deg": 180.0,
+      "material_half": 1,
+      "select_positive": {
+        "normal": [
+          -0.7071067811865475,
+          0.7071067811865476,
+          0.0
+        ],
+        "offset_mm": 0.0
+      }
+    },
+    {
+      "id": "left-corner-1",
+      "label": "First pass: fold the negative-y corner",
+      "action": "fold",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        0.7071067811865476,
+        -0.7071067811865475,
+        0.0
+      ],
+      "angle_deg": -180.0,
+      "material_half": -1,
+      "select_positive": {
+        "normal": [
+          -0.7071067811865475,
+          -0.7071067811865476,
+          0.0
+        ],
+        "offset_mm": 0.0
+      }
+    },
+    {
+      "id": "right-corner-2",
+      "label": "Second pass: fold the positive-y stack",
+      "action": "fold",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        0.9238795325112867,
+        0.3826834323650898,
+        0.0
+      ],
+      "angle_deg": 180.0,
+      "material_half": 1,
+      "select_positive": {
+        "normal": [
+          -0.3826834323650898,
+          0.9238795325112867,
+          0.0
+        ],
+        "offset_mm": 0.0
+      }
+    },
+    {
+      "id": "left-corner-2",
+      "label": "Second pass: fold the negative-y stack",
+      "action": "fold",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        0.9238795325112867,
+        -0.3826834323650898,
+        0.0
+      ],
+      "angle_deg": -180.0,
+      "material_half": -1,
+      "select_positive": {
+        "normal": [
+          -0.3826834323650898,
+          -0.9238795325112867,
+          0.0
+        ],
+        "offset_mm": 0.0
+      }
+    },
+    {
+      "id": "center-close",
+      "label": "Close along the centreline",
+      "action": "fold",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "angle_deg": 180,
+      "material_half": 1,
+      "select_positive": null
+    },
+    {
+      "id": "stand-body",
+      "label": "Stand the sheet and set the wing-root height",
+      "action": "pose",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        1,
+        0,
+        0
+      ],
+      "angle_deg": -90,
+      "translation_mm": [
+        0,
+        0,
+        -10.0
+      ]
+    },
+    {
+      "id": "right-wing-open",
+      "label": "Open the complete positive-y wing stack",
+      "action": "fold",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "angle_deg": -90.0,
+      "material_half": 1,
+      "select_positive": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset_mm": 0.0
+      }
+    },
+    {
+      "id": "left-wing-open",
+      "label": "Open the complete negative-y wing stack",
+      "action": "fold",
+      "axis_point_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "angle_deg": 90.0,
+      "material_half": -1,
+      "select_positive": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset_mm": 0.0
+      }
+    }
+  ]
+}

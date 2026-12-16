@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "archive_sha256": "8c9de42da519a6783a73b4854da99001770d624a9545f96750a649f384f06e1f",
+  "verified_reference_groups": 14,
+  "reference_flights": 42,
+  "basic_cli_flights": 3,
+  "basic_full_result_equal": true,
+  "basic_score": 53.55345432702327,
+  "temperature_C": 25,
+  "air_density_kg_m3": 1.1839124828745813,
+  "setting_fingerprint": "9615d4cf62388123307ba8a221a8900de9252fceec0d457398763c85a3bf007e",
+  "static_archive_files": 86,
+  "cli_negative_controls": [
+    {
+      "case": "nonfinite-timeout",
+      "exit_code": 4,
+      "status": "unresolved",
+      "reason": "ValueError: timeout must be finite and positive"
+    },
+    {
+      "case": "existing-output",
+      "exit_code": 4,
+      "status": "unresolved",
+      "reason": "ValueError: Use a new output directory; prior evidence is preserved"
+    },
+    {
+      "case": "number-only-submission",
+      "exit_code": 4,
+      "status": "unresolved",
+      "reason": "ValueError: Input planning failed; inspect planning worker receipt"
+    }
+  ]
+}

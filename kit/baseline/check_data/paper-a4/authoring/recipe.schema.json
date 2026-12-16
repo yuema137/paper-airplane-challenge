@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Editable paper folding and planar cutting recipe",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "paper-authoring-v0"
+    },
+    "name": {
+      "type": "string"
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "label": {
+                "type": "string"
+              },
+              "action": {
+                "const": "fold"
+              },
+              "axis_point_mm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "axis_direction": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "angle_deg": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "material_half": {
+                "enum": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              "select_positive": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "normal": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "offset_mm": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "normal",
+                      "offset_mm"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "material_region_prefixes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "action",
+              "axis_point_mm",
+              "axis_direction",
+              "angle_deg",
+              "material_half",
+              "select_positive"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "label": {
+                "type": "string"
+              },
+              "action": {
+                "const": "pose"
+              },
+              "axis_point_mm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "axis_direction": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "angle_deg": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "translation_mm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "action",
+              "axis_point_mm",
+              "axis_direction",
+              "angle_deg",
+              "translation_mm"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "label": {
+                "type": "string"
+              },
+              "action": {
+                "const": "trim"
+              },
+              "normal": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Unit normal. The evaluator cuts every current layer and keeps dot(position_mm,normal) <= offset_mm."
+              },
+              "offset_mm": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "action",
+              "normal",
+              "offset_mm"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "format",
+    "name",
+    "unit",
+    "steps"
+  ],
+  "additionalProperties": false
+}

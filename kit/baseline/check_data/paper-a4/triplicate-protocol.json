@@ -1,0 +1,25 @@
+{
+  "schema": "openphysics:paper-triplicate-protocol-v0",
+  "id": "world-x-roll-half-degree-v0",
+  "axis_world": [
+    1,
+    0,
+    0
+  ],
+  "attitude_composition": "left-multiply body-to-world quaternion by world-x rotation",
+  "perturbations_deg": [
+    -0.5,
+    0.0,
+    0.5
+  ],
+  "preserved": [
+    "speed_m_s",
+    "elevation_deg",
+    "angular_velocity_body_rad_s",
+    "material_geometry",
+    "driver_release_height_m"
+  ],
+  "interpretation": "initial sensitivity experiment; three deterministic perturbations, not random repeats",
+  "aggregation": "report exploratory arithmetic means only when all three independent CLI runs complete successfully",
+  "official_score": false
+}

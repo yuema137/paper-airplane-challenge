@@ -1,0 +1,319 @@
+{
+  "schema": "openphysics:paper-submission-v0",
+  "name": "Portable A4 fold control",
+  "launch": {
+    "speed_m_s": 5.0,
+    "elevation_deg": 0.0,
+    "attitude_quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "angular_velocity_body_rad_s": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "operations": [
+    {
+      "id": "pose",
+      "kind": "whole_sheet_rigid_pose",
+      "resolved_region_ids": [
+        "sheet/right",
+        "sheet/left"
+      ],
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "delta_angle_deg": 0.0,
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "front",
+      "kind": "hinge_rotate",
+      "selected_material_half": 0,
+      "selection_rule": "all_current_positive_halfspace_layers_of_half",
+      "selection_plane": {
+        "normal": [
+          -0.3911406403448517,
+          0.9203309184584745,
+          0.0
+        ],
+        "offset_m": 0.018406618369169483
+      },
+      "resolved_region_ids": [
+        "sheet/right/front~move"
+      ],
+      "axis_world_origin_m": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "axis_world_direction": [
+        0.9203309184584745,
+        0.3911406403448517,
+        0.0
+      ],
+      "delta_angle_deg": 179
+    },
+    {
+      "id": "rear",
+      "kind": "hinge_rotate",
+      "selected_material_half": 0,
+      "selection_rule": "all_current_positive_halfspace_layers_of_half",
+      "selection_plane": {
+        "normal": [
+          -0.3911406403448517,
+          -0.9203309184584745,
+          0.0
+        ],
+        "offset_m": 0.018406618369169483
+      },
+      "resolved_region_ids": [
+        "sheet/left/front~stay/rear~move"
+      ],
+      "material_region_prefixes": [
+        "sheet/right/front~stay",
+        "sheet/left/front~stay"
+      ],
+      "axis_world_origin_m": [
+        0.0,
+        -0.02,
+        0.0
+      ],
+      "axis_world_direction": [
+        0.9203309184584745,
+        -0.3911406403448517,
+        0.0
+      ],
+      "delta_angle_deg": -180.0
+    }
+  ],
+  "final_material_map": {
+    "material_uv_m": [
+      [
+        0.105,
+        0.0
+      ],
+      [
+        0.105,
+        0.297
+      ],
+      [
+        0.0,
+        0.297
+      ],
+      [
+        0.0,
+        0.2
+      ],
+      [
+        0.085,
+        0.0
+      ],
+      [
+        0.059,
+        0.1588
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0283333333333,
+        0.0666666666667
+      ],
+      [
+        0.21,
+        0.2
+      ],
+      [
+        0.21,
+        0.297
+      ],
+      [
+        0.125,
+        0.0
+      ],
+      [
+        0.151,
+        0.1588
+      ],
+      [
+        0.21,
+        0.0
+      ],
+      [
+        0.1816666666667,
+        0.0666666666667
+      ]
+    ],
+    "spatial_xyz_m": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.297,
+        0.0,
+        0.0
+      ],
+      [
+        0.297,
+        0.105,
+        0.0
+      ],
+      [
+        0.2,
+        0.105,
+        0.0
+      ],
+      [
+        0.0,
+        0.02,
+        0.0
+      ],
+      [
+        0.1588,
+        0.046,
+        0.0
+      ],
+      [
+        0.06119173995767042,
+        -0.038980564606283324,
+        0.0013652690858875311
+      ],
+      [
+        0.08706391331922349,
+        0.028673145131238892,
+        0.0004550896952958436
+      ],
+      [
+        0.2,
+        -0.105,
+        0.0
+      ],
+      [
+        0.297,
+        -0.105,
+        0.0
+      ],
+      [
+        2.4978548727670274e-18,
+        -0.019999999999999993,
+        0.0
+      ],
+      [
+        0.1588,
+        -0.046,
+        0.0
+      ],
+      [
+        0.06119640021175225,
+        0.038991529910005276,
+        9.580182664295374e-18
+      ],
+      [
+        0.08706546673725075,
+        -0.02866949002999825,
+        3.1933942214317906e-18
+      ]
+    ],
+    "triangles": [
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        5,
+        1,
+        2
+      ],
+      [
+        5,
+        2,
+        3
+      ],
+      [
+        5,
+        3,
+        4
+      ],
+      [
+        5,
+        4,
+        0
+      ],
+      [
+        7,
+        3,
+        6
+      ],
+      [
+        7,
+        6,
+        4
+      ],
+      [
+        7,
+        4,
+        3
+      ],
+      [
+        11,
+        8,
+        9
+      ],
+      [
+        11,
+        9,
+        1
+      ],
+      [
+        11,
+        1,
+        0
+      ],
+      [
+        11,
+        0,
+        10
+      ],
+      [
+        11,
+        10,
+        8
+      ],
+      [
+        13,
+        12,
+        8
+      ],
+      [
+        13,
+        8,
+        10
+      ],
+      [
+        13,
+        10,
+        12
+      ]
+    ]
+  }
+}

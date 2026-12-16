@@ -1,0 +1,14 @@
+# Preparation record for the A4 paper aircraft problem
+
+This abridged record lists the research decisions, tools, observable checks and corrections. Private conversation, machine paths and credentials are omitted.
+
+1. The proposer specified one A4 sheet, permitted trimming, fixed the release height at 1.5 m and capped speed at 40 m/s. The velocity direction and aircraft attitude can vary independently. The design objective became a three-release mean. The specific ±0.5° world-axis tilt is a reproducible numerical choice.
+2. Codex agents translated folding instructions into ordered operations and a material map. They tested the checker against inconsistent geometry, disconnected paper, added mass and incorrect launch units. The packaged authoring tool lets participants regenerate the map after editing a recipe.
+3. A comparison with experimental lift measurements exposed a substantial discrepancy. Tests of reference area and Reynolds number did not explain it. A separate steady delta-wing estimate improved some lift comparisons but lacked a complete dynamic moment model. The benchmark retains a single rigid-shape simulation and reports its limitations.
+4. The first motion screen checked sampled hinge poses. A synthetic crossing confined to roughly 7.14°–7.28° could escape a 15° grid. The additional screen now tests intermediate intervals separated by geometric events. A crossing witness is evidence for rejection. A clean numerical search cannot prove physical foldability.
+5. Reviewers constructed a return flight whose stored points both lay outside the 30 cm sphere but whose connecting segment entered it. The experimental boomerang check now tests segments and requires a return before first ground contact.
+6. The isolated judge reruns the primary three flights. Additional launches can earn different badges, but the main comparison always uses the prescribed mean. The supplied tests check malformed inputs, altered geometry and challenge boundaries. The public kit includes a small sample of adapted designs, with attribution in task.md.
+7. To reproduce the checks, follow README.md, then change the body depth using files/participant-guide.md. Compare the five means with the reference table. Running in a fresh environment tests that the examples work without a local gallery.
+
+
+The English release translates the interface, example names, challenge identifiers and messages. The main comparison uses three flights and fixed folds. Additional controls checked equal projected areas with different masses, the effect of changing the maximum time step, and equivalent input orderings. In a sensitivity test, changing the numerical treatment of a symmetric wing changed a return event. We retained the fixed full-wing convention and disclosed this limitation. No measured flight distance was used as a target for tuning the reference scores.
