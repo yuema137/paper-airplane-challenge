@@ -2,7 +2,7 @@
 
 Remember racing paper airplanes as a kid? Fold one sheet of A4 into your own design, choose a throw, and see how far it flies in a shared simulation. Publish the complete folding instructions so anyone can make it and try a real flight.
 
-v0.1 is an independent community preview. You can share experiments through GitHub Issues. Official entries and rankings are closed pending Physics Commons review and organizer approval.
+[Enter the independent community competition](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) or [view verified standings](https://github.com/yuema137/paper-airplane-challenge/blob/main/COMMUNITY.md). OpenPhysics transfer is optional. Official entries and rankings await Physics Commons review and organizer approval.
 
 ## Make your airplane
 
@@ -24,7 +24,7 @@ Flights start 1.5 m above the ground, with zero spin, in still air at 25 °C and
 
 The evaluator makes five releases from your nominal throw. Independent Gaussian errors have standard deviations of 3° in aircraft roll, 3° in aircraft pitch and 1° in velocity elevation. Speed, paper and shape stay fixed. These errors define the test protocol; they have not been calibrated as measured human throwing statistics.
 
-Your score is the mean horizontal distance to first paper contact with the ground. Each throw contributes one fifth. Each flight has a 45-second simulated time limit. If first contact has not been confirmed by then, or a run cannot finish within the solver budget, the whole five-flight attempt is unresolved and receives no score. We never use the distance at timeout or average a subset. The review uses one published error series for every entry, redrawing only velocity elevations outside the allowed range. No flight is reserved for a perfect release.
+Your score is the mean horizontal distance to first paper contact with the ground. Each throw contributes one fifth. Each flight has a 100-second simulated time limit. If first contact has not been confirmed by then, or a run cannot finish within the solver budget, the whole five-flight attempt is unresolved and receives no score. We never use the distance at timeout or average a subset. The review uses one published error series for every entry, redrawing only velocity elevations outside the allowed range. No flight is reserved for a perfect release.
 
 Ordinary achievements use the best qualifying single flight. Stability achievements require all five releases of one nominal throw to pass. Actions accumulate within a flight, not across flights. Experimental achievements display observations without credit. Read the packaged event rules for the individual targets.
 
@@ -41,7 +41,7 @@ Start with one sheet of A4, 210 × 297 mm, 80 g/m² and 110 µm nominal thicknes
 
 Choose release speed above zero and at most 40 m/s. Choose velocity elevation from −90° to 90° and body orientation independently using a scalar-first quaternion. Initial spin is zero. We launch the centre of mass at 1.5 m in still air at 25°C.
 
-The score is the average horizontal displacement at first paper contact across five completed flights. All five use the same model. The fixed public protocol adds independent Gaussian roll and nose errors with standard deviation 3° each, and velocity-elevation error with standard deviation 1°. An out-of-range velocity elevation is redrawn. The published seed makes every draw reproducible. A missing or incomplete flight leaves the entry unresolved with no score.
+The score is the average horizontal displacement at first paper contact across five completed flights. Each flight has a 100-second simulated horizon. Without confirmed first contact by then the entire attempt is unresolved and receives no score. The aerodynamic solver has separate safeguards of 350,000 calls and 2,700 seconds of wall time per flight. Exhausting either also leaves the attempt unresolved. All five use the same model. The fixed public protocol adds independent Gaussian roll and nose errors with standard deviation 3° each, and velocity-elevation error with standard deviation 1°. An out-of-range velocity elevation is redrawn. The published seed makes every draw reproducible. A missing or incomplete flight leaves the entry unresolved with no score.
 
 ## Install
 

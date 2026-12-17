@@ -79,7 +79,7 @@ const view=(h,p)=>`<div class="bar"><div><h2>${h}</h2><p>${p}</p></div></div>`;
 const options=(v,attr,labels)=>`<div class="switch">${labels.map(([k,l])=>`<button class="${k==v?'on':''}" data-${attr}="${k}" aria-pressed="${k==v}">${l}</button>`).join('')}</div>`;
 function board(){
  const items=rows.filter(r=>mode=='all'||r.speed==5).sort((a,b)=>b.score-a.score);
- return hero+`<div class="bar"><div><h2>Reference leaderboard</h2><p>Five throws per entry · Still air at 25°C · Entries closed</p></div>${options(mode,'filter',[['all','All throws'],['gentle','5 m/s only']])}</div>
+ return hero+`<div class="bar"><div><h2>Reference leaderboard</h2><p>Five throws per entry · Still air at 25°C · <a class="link" href="https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml">Enter on GitHub ↗</a> · <a class="link" href="https://github.com/yuema137/paper-airplane-challenge/blob/main/COMMUNITY.md">Community standings ↗</a></p></div>${options(mode,'filter',[['all','All throws'],['gentle','5 m/s only']])}</div>
  <div class="box"><div class="entry heading"><span>#</span><span>Aircraft</span><span>Release speed</span><span>Throw / nose</span><span>Mean distance</span><span></span></div>`+
  items.map((r,i)=>`<button class="entry" data-flight="${rows.indexOf(r)}"><span class="rank">${String(i+1).padStart(2,'0')}</span><span class="row"><img src="${art[r.cover]}" alt=""><strong>${r.name}</strong></span><span>${r.speed} m/s</span><span>${r.elevation}° / ${r.pitch}°</span><span><b class="num">${r.score.toFixed(2)}</b> m</span><span class="open">Replay</span></button>`).join('')+'</div><p class="note">Each row shows one design and release. Rankings use unrounded means. Open a replay for all five flights and the exact design file.</p>';
 }
@@ -110,10 +110,10 @@ function render(){
     <section><span class="idx">4</span><div style="min-width:0"><h3>Try the same plane five times</h3><p>V-Wing · 40 m/s · Throw and nose at 25°. Choose any distance to replay it. Angles show changes from the settings.</p>
     <table style="width:100%;font-size:clamp(12px,2vw,15px);text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th>Run</th><th>Roll</th><th>Nose</th><th>Throw</th><th>Metres</th></tr></thead><tbody><tr><th>1</th><td>-5.66°</td><td>-0.47°</td><td>-1.29°</td><td><a class="link" href="flight.html?run=v-25&amp;trial=0&amp;from=lab">44.06</a></td></tr><tr><th>2</th><td>-0.42°</td><td>+0.10°</td><td>-0.35°</td><td><a class="link" href="flight.html?run=v-25&amp;trial=1&amp;from=lab">73.99</a></td></tr><tr><th>3</th><td>-2.91°</td><td>+4.33°</td><td>+1.43°</td><td><a class="link" href="flight.html?run=v-25&amp;trial=2&amp;from=lab">46.11</a></td></tr><tr><th>4</th><td>-2.35°</td><td>-0.29°</td><td>-0.48°</td><td><a class="link" href="flight.html?run=v-25&amp;trial=3&amp;from=lab">51.97</a></td></tr><tr><th>5</th><td>+0.13°</td><td>-1.52°</td><td>-1.04°</td><td><a class="link" href="flight.html?run=v-25&amp;trial=4&amp;from=lab">78.87</a></td></tr></tbody></table></div></section>
     </div></div>`;
-    else if(key==='join')$('page').innerHTML=view('Design a paper airplane','Try your idea at home. Entries are closed during review.')+`
+    else if(key==='join')$('page').innerHTML=view('Design a paper airplane','The GitHub community competition is open. Official OpenPhysics entries await approval.')+`
     <section class="box block"><h3>One sheet, your design</h3><p>Fold or trim one sheet of A4. Keep it connected. Choose your throw and compare the average distance over five releases.</p>
     <h3>Let someone else try it</h3><p>Every entry must share its complete folds, cuts and settings so anyone can make it. Real flight tests are welcome.</p>
-    <div class="row"><a class="cta" href="guide.html">Start designing →</a><a class="link" href="agent-brief.md" download>Get the agent brief ↓</a></div></section>`;
+    <div class="row"><a class="cta" href="guide.html">Start designing →</a><a class="link" href="https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml">Enter on GitHub ↗</a><a class="link" href="agent-brief.md" download>Get the agent brief ↓</a></div></section>`;
  else $('page').innerHTML=board();
 }
 const popup=$('detail');let active=null;

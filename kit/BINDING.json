@@ -19,5 +19,8 @@
     0,
     0
   ],
-  "old_reference_scores_included": false
+  "old_reference_scores_included": false,
+  "maximum_flight_time_s": 100,
+  "maximum_aerodynamic_calls": 350000,
+  "maximum_aerodynamic_wall_s": 2700
 }

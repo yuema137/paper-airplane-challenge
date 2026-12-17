@@ -1,0 +1,58 @@
+name: Enter the community challenge
+description: Enter one paper airplane configuration for a five-flight review.
+title: "[Entry] "
+labels: ["community-entry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the independent GitHub competition. [Read the rules](https://github.com/yuema137/paper-airplane-challenge/blob/main/PROBLEM.md). One public issue per numbered setting. No claimed score is needed.
+  - type: input
+    id: aircraft
+    attributes:
+      label: Aircraft and configuration number
+      placeholder: "Meadow Dart #01"
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Public credit
+      description: Use your GitHub handle or a public name. Do not include private contact details.
+    validations:
+      required: true
+  - type: textarea
+    id: guide
+    attributes:
+      label: How to make it
+      description: Link or attach your complete illustrated guide. Explain the folds, cuts and changes from credited sources.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Parameters and throw
+      description: List each setting with units, including speed, throw elevation and aircraft orientation. Link a parameter table if helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Exact design.json
+      description: Link a public file at a fixed commit or paste its contents in a JSON code block. The reviewer runs the evaluator. Never submit credentials or executable files.
+    validations:
+      required: true
+  - type: checkboxes
+    id: publication
+    attributes:
+      label: Community publication
+      options:
+        - label: I have permission to share this material and authorize this project to display my credited entry, folding guide, settings, simulation results and replays.
+          required: true
+  - type: checkboxes
+    id: transfer
+    attributes:
+      label: Optional OpenPhysics transfer
+      description: Leave unchecked to compete here only. A future transfer needs organizer approval and may require new terms or a new evaluation.
+      options:
+        - label: I authorize the organizers to forward this public entry, credit, guide, parameters, design and results to OpenPhysics for review and possible re-evaluation.

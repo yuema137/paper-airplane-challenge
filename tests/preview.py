@@ -18,7 +18,7 @@ assert len(records)==15 and len({r['cover'] for r in records.values()})==9
 for key,r in records.items():
     assert digest(site/'inputs'/(key+'.json'))==r['input_sha256']
     assert len(r['distances'])==len(r['draws'])==len(r['durations'])==5
-    assert all(0<t<=45 for t in r['durations'])
+    assert all(0<t<=100 for t in r['durations'])
     assert abs(math.fsum(r['distances'])/5-r['score'])<1e-9
     for name,d in r['details'].items():
         hits=[t['trial'] for t in d['trials'] if t['target_met']]

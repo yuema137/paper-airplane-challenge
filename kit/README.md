@@ -4,7 +4,7 @@ Start with one sheet of A4, 210 × 297 mm, 80 g/m² and 110 µm nominal thicknes
 
 Choose release speed above zero and at most 40 m/s. Choose velocity elevation from −90° to 90° and body orientation independently using a scalar-first quaternion. Initial spin is zero. We launch the centre of mass at 1.5 m in still air at 25°C.
 
-The score is the average horizontal displacement at first paper contact across five completed flights. All five use the same model. The fixed public protocol adds independent Gaussian roll and nose errors with standard deviation 3° each, and velocity-elevation error with standard deviation 1°. An out-of-range velocity elevation is redrawn. The published seed makes every draw reproducible. A missing or incomplete flight leaves the entry unresolved with no score.
+The score is the average horizontal displacement at first paper contact across five completed flights. Each flight has a 100-second simulated horizon. Without confirmed first contact by then the entire attempt is unresolved and receives no score. The aerodynamic solver has separate safeguards of 350,000 calls and 2,700 seconds of wall time per flight. Exhausting either also leaves the attempt unresolved. All five use the same model. The fixed public protocol adds independent Gaussian roll and nose errors with standard deviation 3° each, and velocity-elevation error with standard deviation 1°. An out-of-range velocity elevation is redrawn. The published seed makes every draw reproducible. A missing or incomplete flight leaves the entry unresolved with no score.
 
 ## Install
 

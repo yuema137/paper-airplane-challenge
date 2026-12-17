@@ -4,8 +4,8 @@ title: "[Design] "
 body:
 - type: markdown
   attributes:
-    value: Thanks for helping test Paper Airplanes! This is a public discussion. Official
-      competition entries and rankings are closed.
+    value: Thanks for helping test Paper Airplanes! This is a public discussion. To compete,
+      choose the separate community entry form.
 - type: textarea
   id: observation
   attributes:

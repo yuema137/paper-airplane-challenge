@@ -4,7 +4,7 @@
   "partial": false,
   "seed": "openphysics-paper-airplane/preview-01",
   "protocol": "gaussian-5-v1",
-  "competition_kit_sha256": "bddaf474488a401ca23006390393c5d07662690ba4d4ae4264af222399967386",
+  "competition_kit_sha256": "969c613ae9e41697c3425d138a509172b664d2bae2296db09fe7f1199f65e5ed",
   "rows": 15,
   "trials": 75,
   "full_saved_frame_count": 82198,
@@ -20194,5 +20194,14 @@
         "Hang time"
       ]
     }
-  }
+  },
+  "reference_kit_sha256": "bddaf474488a401ca23006390393c5d07662690ba4d4ae4264af222399967386",
+  "reference_horizon_s": 45,
+  "maximum_flight_time_s": 100,
+  "community_entry_url": "https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml",
+  "reference_note": "The archived reference flights all landed before 14 s under the previous 45 s cap. Original replay hashes are preserved. New community attempts use the 100 s evaluator. The static preview does not collect files.",
+  "rechecked_at_100s": [
+    "v-25",
+    "public-2-gentle"
+  ]
 }

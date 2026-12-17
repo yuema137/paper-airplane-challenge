@@ -10,7 +10,7 @@ P=Path(__file__).resolve().parent
 KIT=P/'runtime/baseline'
 VERSION='gaussian-5-v1';SEED='openphysics-paper-airplane/preview-01';N=5
 PROTOCOL_SHA='d864db5b06d57dc66a246a56648dec75cb4efb033b2317f714095093b36128cc'
-MODEL='a4-section-angle-shared-span-v6-45s-150k-next26'
+MODEL='a4-section-angle-shared-span-v6-100s-350k-next26'
 class InvalidTrials(ValueError):pass
 def need(ok,message):
  if not ok:raise InvalidTrials(message)
@@ -100,7 +100,7 @@ def check(source:Path,folder:Path):
   need(np.min(data[:-1,-1])>-2e-8 and abs(last[-1])<2e-7,'trajectory penetrated before final contact')
   native=load(flight/'native-driver-result.json');need(native==receipt['flight']and native['outcome']=='detected-first-thickness-envelope-contact','native flight mismatch')
   contact=native['first_contact_check'];need(contact['status']=='clear-prefix'and contact['checked_intervals']>0,'missing first contact evidence')
-  duration=float(last[0]);distance=math.hypot(float(last[1]),float(last[2]));close(native['horizontal_displacement_m'],distance,'native distance');close(native['completed_flight_time_s'],duration,'native duration')
+  duration=float(last[0]);need(0<duration<=100 and receipt['solver']['maximum_flight_time_s']==100,'flight horizon mismatch');distance=math.hypot(float(last[1]),float(last[2]));close(native['horizontal_displacement_m'],distance,'native distance');close(native['completed_flight_time_s'],duration,'native duration')
   for obj in [receipt,profile]:close(obj['distance_m'],distance,'reported distance');close(obj['flight_time_s'],duration,'reported duration')
   for k in fields[1:-1]:close(native['final_state'][k],float(records[-1][k]),'native final state '+k)
   bracket=contact['event_time_bracket_s'];need(bracket[0]<=duration<=bracket[1]and bracket[1]-bracket[0]<1e-8,'contact event bracket mismatch')

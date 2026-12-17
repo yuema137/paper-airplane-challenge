@@ -9,7 +9,7 @@ from pilot import build,PAPER
 from verify_submission import read,verify
 import run_frozen_paper as driver
 
-PROTOCOL=dict(name='exploratory-verified-3D-sections-v0',com_initial_world_m=[0.,0.,1.5],wind_world_m_s=[0.,0.,0.],solver=dict(method='RK45',maximum_step_s=.01,rtol=1e-6,atol=1e-8,maximum_time_s=45.))
+PROTOCOL=dict(name='exploratory-verified-3D-sections-v0',com_initial_world_m=[0.,0.,1.5],wind_world_m_s=[0.,0.,0.],solver=dict(method='RK45',maximum_step_s=.01,rtol=1e-6,atol=1e-8,maximum_time_s=100.))
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def write(path,value):path.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n')

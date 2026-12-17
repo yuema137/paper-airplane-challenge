@@ -30,7 +30,7 @@ def execute(submission,output,dt=.01,rtol=1e-6):
  if output.exists()and any(output.iterdir()):raise ValueError('Output must be empty')
  output.mkdir(parents=True,exist_ok=True);started=time.monotonic();calls=0
  source_files=[Path(__file__),*[Path(__file__).parent/'integrated_air'/n for n in ('flight_adapter.py','flight_sources/section_angle.py','flight_sources/trim_v6.py')],P/'adapter.py',Path(__file__).with_name('connected_model.py'),Path(__file__).with_name('symmetric_airfoil.py'),Path(__file__).parent.parent/'partition-repair-v4/chained_model.py',Path(__file__).parent.parent/'partition-repair-v4/canonical_surfaces.py',P/'compiled-experiment/compiled_local.py',Path(inspect.getfile(OriginalBuildup)),P.parent/'multisection-pilot/surfaces.py',P.parent/'general-flight-pilot/run_submission.py',Path(driver.__file__),Path(driver.__file__).with_name('dense_touchdown.py')]
- result=dict(schema='openphysics:exploratory-cross-plane-connected-flight-v0',official_score=False,submission_path=submission.name,submission_sha256=sha(submission),source_sha256={source_label(p):sha(p)for p in source_files},dt_s=dt,rtol=rtol,atol=rtol*.01,protocol=PROTOCOL,model_id='a4-section-angle-shared-span-v6-45s-150k-next26',mode='ASB local induced drag, UV-connected wing continuation, symmetric Kulfan paper, precompiled',distance_m=None,flight_time_s=None)
+ result=dict(schema='openphysics:exploratory-cross-plane-connected-flight-v0',official_score=False,submission_path=submission.name,submission_sha256=sha(submission),source_sha256={source_label(p):sha(p)for p in source_files},dt_s=dt,rtol=rtol,atol=rtol*.01,protocol=PROTOCOL,model_id='a4-section-angle-shared-span-v6-100s-350k-next26',mode='ASB local induced drag, UV-connected wing continuation, symmetric Kulfan paper, precompiled',distance_m=None,flight_time_s=None)
  result['protocol']={**PROTOCOL,'solver':{**PROTOCOL['solver'],'maximum_step_s':dt,'rtol':rtol,'atol':rtol*.01}}
  original=asb.AeroBuildup;oldbuild=driver.build_paper_reference
  class BudgetedBuildup:
@@ -38,7 +38,7 @@ def execute(submission,output,dt=.01,rtol=1e-6):
   def run(self):
    nonlocal calls
    calls+=1
-   if calls>150000 or time.monotonic()-started>1200:raise RuntimeError('exploration call/time budget exhausted')
+   if calls>350000 or time.monotonic()-started>2700:raise RuntimeError('exploration call/time budget exhausted')
    op=self.op_point
    values=np.asarray(compiled_fn([float(op.velocity),float(op.alpha),float(op.beta),float(op.p),float(op.q),float(op.r)])).ravel()
    return dict(F_b=values[:3].tolist(),M_b=values[3:].tolist())

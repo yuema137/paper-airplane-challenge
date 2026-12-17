@@ -61,7 +61,7 @@ def run(name,max_step,rtol,output,method,aero_path,launch_input=None):
         return -float(s[2]+np.max(Rotation.from_quat(s[6:10]).apply(body_vertices)[:,2]))
     ground.terminal,ground.direction=True,-1
     assert ground(0,initial)>0
-    sol=solve_ivp(rhs,[0.,45.],initial,events=ground,dense_output=True,method=method,
+    sol=solve_ivp(rhs,[0.,100.],initial,events=ground,dense_output=True,method=method,
                   max_step=max_step,rtol=rtol,atol=rtol*.01)
     outcome='detected-first-thickness-envelope-contact' if len(sol.t_events[0]) else 'time-limit-unresolved'
     if not sol.success:outcome='integration-unresolved'

@@ -25,10 +25,10 @@ sys.path[:0] = [str(PAPER / 'submission'), str(PAPER), str(DESIGN)]
 from verify_submission import read, verify
 from paper_mass_controls import layer_properties
 
-MODEL = 'a4-section-angle-shared-span-v6-45s-150k-next26'
-ENGINE_MODEL = 'a4-section-angle-shared-span-v6-45s-150k-next26'
+MODEL = 'a4-section-angle-shared-span-v6-100s-350k-next26'
+ENGINE_MODEL = 'a4-section-angle-shared-span-v6-100s-350k-next26'
 SOLVER = dict(method='RK45', max_step_s=.005, rtol=1e-7, atol=1e-9,
-              maximum_flight_time_s=45.)
+              maximum_flight_time_s=100.)
 UNIFIED_REL = 'round2/multiwing-asb/compiled-experiment/unified-connected-symmetric/unified_cli.py'
 SOURCE_FILES = '''round2/multiwing-asb/compiled-experiment/unified-connected-symmetric/integrated_air/flight_adapter.py round2/multiwing-asb/compiled-experiment/unified-connected-symmetric/integrated_air/flight_sources/section_angle.py round2/multiwing-asb/compiled-experiment/unified-connected-symmetric/integrated_air/flight_sources/trim_v6.py
 paper-a4/submission/verify_submission.py
