@@ -21,3 +21,13 @@ For stunt highlights, save the reviewed evaluator output as `reviewed/<issue>/aw
 Participation here is independent of Physics Commons. The optional checkbox permits forwarding this entry for OpenPhysics review. Leaving it blank has no effect on local ranking. To change permission, comment on your issue before transfer. The public issue remains visible.
 
 Before any handover, recheck consent and the organizer's terms. For opted-in entries retain the issue URL and revision, public credit, guide, source links, exact input and parameters, evaluator version and hash, trial evidence, mean and awards. Only send the approved set after organizer agreement. If rules change, replay the design under the new rules and record the new result separately. Official acceptance, publication and ranking are up to the receiving organizers.
+
+## Big Loop
+
+Earn this extra GitHub community medal by flying a closed loop **wider than 20 cm in every direction** in its best-fitting vertical view. Exactly 20 cm falls short. A tall, narrow curl can earn Vertical loop alone. A qualifying Big Loop earns both. The best single throw counts. Report all five throws and the number of hits.
+
+After running the pinned evaluator, run `python tools/score_loops.py PATH_TO_OUTPUT` from this repository in the kit environment. Reviewers use their own replay and attach the resulting JSON to the entry review. The bonus runs separately from the frozen v0.1 kit and leaves distance and existing awards unchanged.
+
+For each v0.1 Vertical loop interval, the checker looks for an actual crossing of the projected centre-of-mass path. It fits a vertical plane to the closed portion by minimizing squared perpendicular distance weighted by 3D path length. Only the compass direction of the plane varies. Two projected points can coincide at different depths. The checker never draws a closing segment across a gap.
+
+The checker keeps the widest simple closure found per interval. It measures the minimum separation of parallel supporting lines around the convex hull, including diagonal orientations, and compares the width rounded to 12 decimal places in metres. Ambiguous fits, failed iterations and closures spanning separate turn intervals receive no credit. Turn duration uses the start and end of the direction change. Big Loop duration uses the two crossings of the same projected point. Both are elapsed seconds per event.

@@ -20,8 +20,8 @@ for field in ('awarded','best_trial','hit_count'):
     except ValueError:continue
     raise AssertionError(field)
 grid=render_stunts(data,[]).split('## Medal collection')[1]
-assert grid.count('assets/medals/')==18
+assert grid.count('assets/medals/')==19 and 'Big Loop' in grid
 for path in (root/'assets/medals').glob('*.svg'):
     assert path.name in grid
     ElementTree.parse(path)
-print('18 medals, experimental status, single-flight scores and invalid results passed.')
+print('18 kit targets and the community bonus, experimental status, single-flight scores and invalid results passed.')

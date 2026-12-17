@@ -112,4 +112,6 @@ def render_stunts(data,community):
             target=' · needs 5/5' if d['required_hits']==5 else ''
             cells.append(f'{medal(name)}<br>**{LABELS.get(name,name)}**<br>{tag}{target}<br>{progress}')
         lines.append('| '+' | '.join(cells)+' |')
+    lines += ['', '### Community bonus', '',
+              medal('Big Loop')+' **[Big Loop](COMMUNITY.md#big-loop)** · Close a loop in the best-fitting vertical view. Even its narrowest span must exceed **20 cm**. One throw can earn both loop medals.']
     return '\n'.join(lines)

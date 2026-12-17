@@ -4,9 +4,11 @@ Remember racing paper airplanes as a kid? Fold one sheet of A4, pick a throw and
 
 **[Enter your plane](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) · [Watch flights](https://yuema137.github.io/paper-airplane-challenge/) · [Learn the folds](https://yuema137.github.io/paper-airplane-challenge/folds.html) · [Share feedback](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose)**
 
-[Distance](#top-10) · [Stunt highlights](#stunt-highlights) · [All 18 medals](#medal-collection) · [Join the community](#join-the-community)
+[Distance](#top-10) · [Stunt highlights](#stunt-highlights) · [Medals & bonus](#medal-collection) · [Join the community](#join-the-community)
 
 ## Top 10
+
+At first ground contact, measure the horizontal distance from release to the plane’s centre of mass in any direction. Average those five distances. [Scoring example](PROBLEM.md#score-five-releases)
 
 Click a reference plane for its illustrated folding guide (PDF), or **Replay** to see it fly. We rank by the mean of all five flights. Verified community entries compete alongside the reference flights.
 
@@ -50,6 +52,10 @@ The counter shows the most successful throws in any one set of five. A **5/5** t
 | <img src="assets/medals/soft-landing.svg" width="40" alt=""><br>**Soft landing**<br>Experimental<br>[Best 5/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-30&trial=0) | <img src="assets/medals/thread-three-hoops.svg" width="40" alt=""><br>**Thread three hoops**<br>Open · needs 5/5<br>[Best 1/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-gentle&trial=1) | <img src="assets/medals/inverted-flight.svg" width="40" alt=""><br>**Inverted flight**<br>Experimental<br>[Best 5/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=2) |
 | <img src="assets/medals/low-flight.svg" width="40" alt=""><br>**Low flight**<br>Experimental<br>[Best 1/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-gentle&trial=4) | <img src="assets/medals/boomerang.svg" width="40" alt=""><br>**Boomerang**<br>Experimental · needs 5/5<br>Best 0/5 | <img src="assets/medals/s-shaped-flight.svg" width="40" alt=""><br>**S-turns**<br>Experimental<br>[Best 3/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0) |
 | <img src="assets/medals/straight-flight.svg" width="40" alt=""><br>**Straight flight**<br>Experimental · needs 5/5<br>Best 0/5 | <img src="assets/medals/single-arch.svg" width="40" alt=""><br>**Single arch**<br>Open<br>Best 0/5 | <img src="assets/medals/wave.svg" width="40" alt=""><br>**Wave**<br>Experimental<br>Best 0/5 |
+
+### Community bonus
+
+<img src="assets/medals/big-loop.svg" width="40" alt=""> **[Big Loop](COMMUNITY.md#big-loop)** · Close a loop in the best-fitting vertical view. Even its narrowest span must exceed **20 cm**. One throw can earn both loop medals.
 <!-- top-ten:end -->
 
 [Competition rules](PROBLEM.md) · [Community entries and review](COMMUNITY.md) · [Design files](docs/inputs) · [All reference flights](https://yuema137.github.io/paper-airplane-challenge/preview.html)
