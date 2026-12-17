@@ -153,23 +153,24 @@ window.createFlightView=function(container,options={}){
  }
  function makePaper(track,color){
   const info=panels(track),group=new T.Group(),map=paperPattern(),positions=[],uv=[],colors=[],edgePositions=[];
-  const palette=['#e6a16c','#df9255','#ecae7c','#d9874d','#e7a978','#dd985f'];
   info.groups.forEach((faces,index)=>{
-   // Preserve the previous display-only layer offsets, triangle positions and colours.
+   // Separate coincident paper layers for display. Physics vertices remain unchanged.
    const n=info.normals[faces[0]].clone(),axis=[Math.abs(n.x),Math.abs(n.y),Math.abs(n.z)].indexOf(Math.max(Math.abs(n.x),Math.abs(n.y),Math.abs(n.z)));if(n.getComponent(axis)<0)n.negate();n.multiplyScalar((index-(info.groups.length-1)/2)*.00002);
-   const ink=new T.Color(color||palette[index%palette.length]);ink.multiplyScalar(1+(index%3)*.055);
+   // Coplanar layers share ink, including faces with opposite winding.
+   // Their depth order can swap near edge-on without flashing between colours.
+   const ink=new T.Color(color||'#e6a16c');
    for(const fi of faces){const f=track.faces[fi];for(let j=1;j<f.length-1;j++)for(const id of[f[0],f[j],f[j+1]]){const v=track.vertices[id];positions.push(v[0]+n.x,-(v[1]+n.y),-(v[2]+n.z));uv.push(v[0]/.3+.5,v[1]/.21+.5);colors.push(ink.r,ink.g,ink.b)}}
    const faceSet=new Set(faces);for(const edge of info.shown)if(edge.faces.some(fi=>faceSet.has(fi)))for(const id of[edge.a,edge.b]){const v=track.vertices[id];edgePositions.push(v[0]+n.x,-(v[1]+n.y),-(v[2]+n.z))}
   });
   const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();
   const material=new T.MeshLambertMaterial({color:0xffffff,vertexColors:true,map,emissive:0xffffff,emissiveIntensity:.12,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,fog:false});
-  // A single opaque double-sided draw reproduces the former per-panel front/back
-  // materials. The reverse side retains its original 0.83 diffuse/emissive tint.
+  // DoubleSide already turns the lighting normal toward the viewer. A separate
+  // gl_FrontFacing tint makes coincident, oppositely wound layers flash.
   material.onBeforeCompile=shader=>{
-   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif (!gl_FrontFacing) diffuseColor.rgb *= 0.83;');
-   shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n#if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)\ntotalEmissiveRadiance *= vColor.rgb;\n#endif\nif (!gl_FrontFacing) totalEmissiveRadiance *= 0.83;');
+   shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n#if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)\ntotalEmissiveRadiance *= vColor.rgb;\n#endif');
   };
-  material.customProgramCacheKey=()=> 'merged-paper-panel-lambert-v1';group.add(new T.Mesh(geometry,material));
+  material.customProgramCacheKey=()=> 'stable-paper-layer-lambert-v2';
+  group.add(new T.Mesh(geometry,material));
   if(edgePositions.length){const edgeGeometry=new T.BufferGeometry();edgeGeometry.setAttribute('position',new T.Float32BufferAttribute(edgePositions,3));group.add(new T.LineSegments(edgeGeometry,new T.LineBasicMaterial({color:color?new T.Color(color).multiplyScalar(.43):0x8a512b,depthTest:true,depthWrite:false,fog:false})))}
   group.userData.panel_count=info.groups.length;group.userData.visible_edge_count=info.shown.length;group.userData.model_draw_calls=edgePositions.length?2:1;group.scale.set(1,1,1);return group;
  }

@@ -43,7 +43,9 @@ global.makeCloseView=function(container){
    const a=vertices[face[0]],b=vertices[face[k]],c=vertices[face[k+1]];if(!a||!b||!c)continue;
    const id=[key(a),key(b),key(c)].sort().join('|');if(unique.has(id))continue;unique.add(id);
    const normal=new T.Vector3().subVectors(b,a).cross(new T.Vector3().subVectors(c,a));if(normal.lengthSq()<1e-24)continue;normal.normalize();
-   const color=new T.Color().setHSL(base.h+.012*Math.abs(normal.y),base.s,Math.max(.25,Math.min(.8,base.l+.065*normal.z+.035*normal.y)));
+   // Oppositely wound layers represent the same visible plane. Use an
+   // orientation-independent tint so their raster depth order cannot flash.
+   const color=new T.Color().setHSL(base.h+.012*Math.abs(normal.y),base.s,Math.max(.25,Math.min(.8,base.l+.065*Math.abs(normal.z)+.035*Math.abs(normal.y))));
    for(const v of [a,b,c]){positions.push(v.x,v.y,v.z);colors.push(color.r,color.g,color.b);}
    edge(a,b,normal);edge(b,c,normal);edge(c,a,normal);
   }
@@ -52,7 +54,7 @@ global.makeCloseView=function(container){
   pose.add(new T.Mesh(geometry,keep(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.93,metalness:0,flatShading:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}))));
   const segments=[];for(const e of edgeMap.values()){const fold=e.normals.some(n=>Math.abs(n.dot(e.normals[0]))<.9998);if(e.normals.length===1||fold)segments.push(e.a.x,e.a.y,e.a.z,e.b.x,e.b.y,e.b.z);}
   const lines=keep(new T.BufferGeometry());lines.setAttribute('position',new T.Float32BufferAttribute(segments,3));
-  pose.add(new T.LineSegments(lines,keep(new T.LineBasicMaterial({color:new T.Color().setHSL(base.h,.35,.29),transparent:true,opacity:.8,depthTest:true}))));
+  pose.add(new T.LineSegments(lines,keep(new T.LineBasicMaterial({color:new T.Color().setHSL(base.h,.35,.29),transparent:true,opacity:.8,depthTest:true,depthWrite:false}))));
   yaw=initial.yaw;pitch=initial.pitch;zoom=1;pointers.clear();gesture=null;
   camera.near=radius*.01;camera.far=radius*100;
  }
