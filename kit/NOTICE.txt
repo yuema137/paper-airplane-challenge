@@ -1,0 +1,18 @@
+Paper Airplane Challenge
+Project credit: Yue Ma
+Developed with AI assistance.
+
+Project-controlled software is available under Apache License 2.0.
+Project-controlled text, original diagrams and original numerical data are
+available under Creative Commons Attribution 4.0 International.
+See LICENSING.md for scope and LICENSES/ for the full standard texts.
+
+The project-generated reference illustrations depict reconstructions of
+folding designs identified in SOURCES.md. Credit for an underlying fold is
+separate from credit for its reconstruction, software and rendering. The
+reference list does not establish an external author's endorsement or grant
+rights to their tutorial images or wording.
+
+Separately installed software and bundled components retain their own terms.
+DEPENDENCIES.md, installed-dependencies.json and dependency-notices.json
+identify the exact reviewed versions and copied licence/notice files.

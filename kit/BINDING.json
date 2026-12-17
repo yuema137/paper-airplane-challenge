@@ -1,0 +1,23 @@
+{
+  "version": "paper-airplanes-v0.1",
+  "protocol": "gaussian-5-v1",
+  "trial_count": 5,
+  "sampling_seed": "openphysics-paper-airplane/preview-01",
+  "origin_grid_m": 1e-09,
+  "boundary_simplification_m": 8e-09,
+  "scoring": "mean horizontal displacement at first thickness-envelope contact over all five completed flights",
+  "initial_height_m": 1.5,
+  "temperature_C": 25,
+  "wind_m_s": [
+    0,
+    0,
+    0
+  ],
+  "maximum_speed_m_s": 40,
+  "initial_spin_rad_s": [
+    0,
+    0,
+    0
+  ],
+  "old_reference_scores_included": false
+}

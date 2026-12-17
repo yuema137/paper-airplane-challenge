@@ -1,0 +1,349 @@
+{
+  "schema": "paper-v01-source-map-v1",
+  "project_credit": "Yue Ma, with AI assistance",
+  "reference_designs_are_originality_claims": false,
+  "scope": "Fifteen reference launch entries across nine fold guides, retained from the prior review presentation. Flight scoring must use the v0.1 evaluator.",
+  "entries": [
+    {
+      "key": "basic-30",
+      "display_name": "Basic Dart",
+      "cover": "basic",
+      "design_sha256": "70ec653cfecf7d9d5fed05297aa8c481b8d4906e421910cc810a06d4718e5594",
+      "operations_sha256": "dd8564e0d8d7da9f8f596a3439740fe40c971462ef6611daf89f2c5ac461a3b2",
+      "final_material_map_sha256": "a6a807d22a2025c9f11fbe4f73162e4e08064ca15f87ef8d376a4aa24854be5d",
+      "source": {
+        "label": "Basic Dart",
+        "source": "Project-dimensioned familiar dart construction",
+        "url": null,
+        "note": "Eleven operations, an 11.25 degree intermediate wing-root direction and a final alignment. The separate 25 mm keel dart preset builds a different geometry. This does not claim invention of the standard dart."
+      }
+    },
+    {
+      "key": "v-35",
+      "display_name": "V-Wing",
+      "cover": "v",
+      "design_sha256": "ab6e410a4ec31186a3cd0aaf9fcb640beb6a2282c3ee8cee2254dd4df231664b",
+      "operations_sha256": "093dd9bd7bb29b8c8d799f6ca20dc61e97a7338654684e4a7c8e80600c2b96c6",
+      "final_material_map_sha256": "35c1a11539a5fb7ea055463ff82123174da633ed0aab398917659de50b5445c7",
+      "source": {
+        "label": "V-Wing",
+        "source": "Fold ’N Fly, V-Wing #39",
+        "url": "https://www.foldnfly.com/39.html",
+        "note": "A4 reconstruction with a square-cut nose and 20 mm rear keel. Wings opened flat. Suggested staple omitted. Several launch settings share this exact folding geometry."
+      }
+    },
+    {
+      "key": "rapier-5deg",
+      "display_name": "Rapier +5°",
+      "cover": "raised",
+      "design_sha256": "5f591808bce10ef9750feaaee2250f4ff09ac030298f567af7c80e4fcac40e43",
+      "operations_sha256": "db68ffed01fd716e222b3b0afe8ad962ede11f225c1b062dc7b0025f2056e222",
+      "final_material_map_sha256": "8d6408a4852f82be7ed4652391442cdb614e3e0d67336a186544f0bc31c21ef7",
+      "source": {
+        "label": "Rapier +5 degrees",
+        "source": "The Rapier, with project trim modification",
+        "url": "https://www.paperairplanes.co.uk/rapier-paper-airplane/",
+        "note": "The same nose folds as Rapier, with final wing rotations changed from 90 to 85 degrees, giving symmetric 5 degree dihedral. The exact setting is a project modification."
+      }
+    },
+    {
+      "key": "rapier-30",
+      "display_name": "Rapier",
+      "cover": "rapier",
+      "design_sha256": "e1b5f6acb55c465e8db03ee660e393904bf002f1ccdafd40ab7192c909025e2d",
+      "operations_sha256": "8ef44d71dc452ed1481b64a8318b93fdb154bad2eedcffe7787c8ced1e1e2726",
+      "final_material_map_sha256": "1d5788f179ddeac082a0ddc4608e6294cac36848870d1bf14136eeac15f7e814",
+      "source": {
+        "label": "Rapier",
+        "source": "The Rapier, paperairplanes.co.uk",
+        "url": "https://www.paperairplanes.co.uk/rapier-paper-airplane/",
+        "note": "A4 reconstruction from the illustrated source. Eleven nose rolls use 10 mm, resolving the source’s inconsistent 10 mm/half-inch wording. The sloping wing-root line was dimensioned from its diagram."
+      }
+    },
+    {
+      "key": "v-wing-fast40",
+      "display_name": "V-Wing",
+      "cover": "v",
+      "design_sha256": "4f4b5b8850eaab67270bd3d677ffcf9d4ece49d60e0a0aa09f1c22ad46b276a9",
+      "operations_sha256": "093dd9bd7bb29b8c8d799f6ca20dc61e97a7338654684e4a7c8e80600c2b96c6",
+      "final_material_map_sha256": "35c1a11539a5fb7ea055463ff82123174da633ed0aab398917659de50b5445c7",
+      "source": {
+        "label": "V-Wing",
+        "source": "Fold ’N Fly, V-Wing #39",
+        "url": "https://www.foldnfly.com/39.html",
+        "note": "A4 reconstruction with a square-cut nose and 20 mm rear keel. Wings opened flat. Suggested staple omitted. Several launch settings share this exact folding geometry."
+      }
+    },
+    {
+      "key": "rapier-v40-e45-p45",
+      "display_name": "Rapier",
+      "cover": "rapier",
+      "design_sha256": "15933901079f2234e4d64ec34391d009e51e44fbf522c682418525f91539cf88",
+      "operations_sha256": "8ef44d71dc452ed1481b64a8318b93fdb154bad2eedcffe7787c8ced1e1e2726",
+      "final_material_map_sha256": "1d5788f179ddeac082a0ddc4608e6294cac36848870d1bf14136eeac15f7e814",
+      "source": {
+        "label": "Rapier",
+        "source": "The Rapier, paperairplanes.co.uk",
+        "url": "https://www.paperairplanes.co.uk/rapier-paper-airplane/",
+        "note": "A4 reconstruction from the illustrated source. Eleven nose rolls use 10 mm, resolving the source’s inconsistent 10 mm/half-inch wording. The sloping wing-root line was dimensioned from its diagram."
+      }
+    },
+    {
+      "key": "3-v40-e45-p45",
+      "display_name": "The Buzz",
+      "cover": "buzz",
+      "design_sha256": "9330bed8c4b3ff0c6160cc58d6bf74823f047621b46684586656b1a3075253cf",
+      "operations_sha256": "386e58de01d9e5fb5d1126fb4ce587645a8a5f373036579ea79259615e9462fe",
+      "final_material_map_sha256": "7787861a329fe38ee4a5c0111e609304c7227df37110db885bcc4166af801085",
+      "source": {
+        "label": "The Buzz",
+        "source": "Fold ’N Fly, The Buzz #3",
+        "url": "https://www.foldnfly.com/3.html",
+        "note": "Full A4 landscape adaptation, 13 operations and approximately 13 mm nose return. No tape. Optional rear tabs are neutral."
+      }
+    },
+    {
+      "key": "raven-30",
+      "display_name": "The Raven",
+      "cover": "raven",
+      "design_sha256": "fb6087a8d5f5b191cbc4e28a6778a8506efa38c3d448f7b38d693d5fccef0525",
+      "operations_sha256": "41d5a2724ecf51f448faea7ea2a5f90efb2a9d235fa1cc89dc7ba69df63b26c0",
+      "final_material_map_sha256": "06038150d1e2edd1cd30dd6f6e5dd2df49f8cca2826f62552db5fb4b95dd217e",
+      "source": {
+        "label": "The Raven",
+        "source": "Fold ’N Fly, The Raven #50",
+        "url": "https://www.foldnfly.com/50.html",
+        "note": "A4 reconstruction with 14 operations. The nose stops 20 mm short of the tail. The keel is 30 mm and the wings open flat. No tear, tape, staple or ballast."
+      }
+    },
+    {
+      "key": "bailey-arrow-v40-e45-p45",
+      "display_name": "Bailey Arrow",
+      "cover": "arrow",
+      "design_sha256": "29131adedf89d8e21e490b2b1197e63a6249ed032a9a48020f401b03ff3e57ee",
+      "operations_sha256": "4b9f35740035481941eb60d05565c00e5b3655ebeb2fb0903a0eb6c32621ba4f",
+      "final_material_map_sha256": "37bfa48edeb791c235738a94498a740c3b7d2a64085516c234a8f226efc7f51c",
+      "source": {
+        "label": "Bailey Arrow",
+        "source": "Kevin Bailey, Arrow; template also credits funpaperairplanes.com",
+        "url": "https://www.paperairplanedesign.com/pdf/Arrow_Sample.pdf",
+        "note": "A4 adaptation of Letter instructions. The nose-fold ratio is represented by 81 mm and dihedral is set to 3 degrees. The source’s two rear elevator slits are omitted, with no elevator deflection."
+      }
+    },
+    {
+      "key": "wide-dart-10",
+      "display_name": "Wide dart",
+      "cover": "wide",
+      "design_sha256": "0c557814173f0873b89a618627dba9472311d2a5344ef6db01a9e6a42d3bf6fb",
+      "operations_sha256": "164b89554fb8077ac9a6317f6073bdec4b05cb093e4679992a80a5988899850a",
+      "final_material_map_sha256": "48861c9f617f4a85099748dd72fb24c4f725b059a4f88e48b24e27f24e0a4f1c",
+      "source": {
+        "label": "Wide Dart",
+        "source": "Project Wide Dart authoring preset",
+        "url": null,
+        "note": "The explicitly dimensioned 10 mm keel/body preset matches this construction. It is a reference adaptation, with no claim of a world-record replica or new invention."
+      }
+    },
+    {
+      "key": "bailey-arrow-v30-e45-p45",
+      "display_name": "Bailey Arrow",
+      "cover": "arrow",
+      "design_sha256": "76fd429f8567143672ac4ef1fea0b8c4af1f57d1251aefbaa1b6066e36f6e345",
+      "operations_sha256": "4b9f35740035481941eb60d05565c00e5b3655ebeb2fb0903a0eb6c32621ba4f",
+      "final_material_map_sha256": "37bfa48edeb791c235738a94498a740c3b7d2a64085516c234a8f226efc7f51c",
+      "source": {
+        "label": "Bailey Arrow",
+        "source": "Kevin Bailey, Arrow; template also credits funpaperairplanes.com",
+        "url": "https://www.paperairplanedesign.com/pdf/Arrow_Sample.pdf",
+        "note": "A4 adaptation of Letter instructions. The nose-fold ratio is represented by 81 mm and dihedral is set to 3 degrees. The source’s two rear elevator slits are omitted, with no elevator deflection."
+      }
+    },
+    {
+      "key": "buzz-gentle",
+      "display_name": "The Buzz",
+      "cover": "buzz",
+      "design_sha256": "5675b26d219d051bf4b5c74b0c95e9ba25875c1103beacf48db22d03f894275a",
+      "operations_sha256": "386e58de01d9e5fb5d1126fb4ce587645a8a5f373036579ea79259615e9462fe",
+      "final_material_map_sha256": "7787861a329fe38ee4a5c0111e609304c7227df37110db885bcc4166af801085",
+      "source": {
+        "label": "The Buzz",
+        "source": "Fold ’N Fly, The Buzz #3",
+        "url": "https://www.foldnfly.com/3.html",
+        "note": "Full A4 landscape adaptation, 13 operations and approximately 13 mm nose return. No tape. Optional rear tabs are neutral."
+      }
+    },
+    {
+      "key": "v-wing-gentle",
+      "display_name": "V-Wing",
+      "cover": "v",
+      "design_sha256": "5c426dae41a1e0152b59eeaaf98ab0feee7726603dbf710a58ee0de15385d336",
+      "operations_sha256": "093dd9bd7bb29b8c8d799f6ca20dc61e97a7338654684e4a7c8e80600c2b96c6",
+      "final_material_map_sha256": "35c1a11539a5fb7ea055463ff82123174da633ed0aab398917659de50b5445c7",
+      "source": {
+        "label": "V-Wing",
+        "source": "Fold ’N Fly, V-Wing #39",
+        "url": "https://www.foldnfly.com/39.html",
+        "note": "A4 reconstruction with a square-cut nose and 20 mm rear keel. Wings opened flat. Suggested staple omitted. Several launch settings share this exact folding geometry."
+      }
+    },
+    {
+      "key": "public-2-gentle",
+      "display_name": "The Stable",
+      "cover": "stable",
+      "design_sha256": "e5dbc33f335646e21208bab9f0e5390d5bd42dc1813094f2589f513e9cb3959e",
+      "operations_sha256": "a7e0735e13bb4774203ebbf5a6b0f3d7d231a74682d81d22aec08293f7743008",
+      "final_material_map_sha256": "441151c051e7691bb356ebe0cf71af873edf050a5ed07caa48fd7de1fce94a51",
+      "source": {
+        "label": "The Stable",
+        "source": "Fold ’N Fly, The Stable #2",
+        "url": "https://www.foldnfly.com/2.html",
+        "note": "A4 adaptation with a nose-layer lock and an explicitly chosen 40 mm keel. No optional tape or staple."
+      }
+    },
+    {
+      "key": "v-25",
+      "display_name": "V-Wing",
+      "cover": "v",
+      "design_sha256": "c5da78100bad3339d82d54347f8ccfaa18f9ccd0360a211dd1010d153a91b7c2",
+      "operations_sha256": "093dd9bd7bb29b8c8d799f6ca20dc61e97a7338654684e4a7c8e80600c2b96c6",
+      "final_material_map_sha256": "35c1a11539a5fb7ea055463ff82123174da633ed0aab398917659de50b5445c7",
+      "source": {
+        "label": "V-Wing",
+        "source": "Fold ’N Fly, V-Wing #39",
+        "url": "https://www.foldnfly.com/39.html",
+        "note": "A4 reconstruction with a square-cut nose and 20 mm rear keel. Wings opened flat. Suggested staple omitted. Several launch settings share this exact folding geometry."
+      }
+    }
+  ],
+  "retained_asset_fingerprints": [
+    {
+      "path": "folds.html",
+      "sha256": "bcce02001a56e3cabb240f453242d02287c9007dd29bde6c99a8586119e0f8ae",
+      "bytes": 1727878,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": "See per-model source map"
+    },
+    {
+      "path": "fold_draw.js",
+      "sha256": "0b3d675b92d3d7daa4a4173f090a47c1a4490e28c957661ce2a1a1b35455a2e1",
+      "bytes": 6149,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": "See per-model source map"
+    },
+    {
+      "path": "fold_inspect.js",
+      "sha256": "cf96a31329806c41e17f9eb94382a2a2b8c9cd3ff27cfc877faa356a7c10d463",
+      "bytes": 682052,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": "See per-model source map"
+    },
+    {
+      "path": "covers/arrow.svg",
+      "sha256": "c2027a3a48a2e11d79129e4bd1c7b16d363efc0829cc5dc5675ab76859192e03",
+      "bytes": 4609,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": {
+        "label": "Bailey Arrow",
+        "source": "Kevin Bailey, Arrow; template also credits funpaperairplanes.com",
+        "url": "https://www.paperairplanedesign.com/pdf/Arrow_Sample.pdf",
+        "note": "A4 adaptation of Letter instructions. The nose-fold ratio is represented by 81 mm and dihedral is set to 3 degrees. The source’s two rear elevator slits are omitted, with no elevator deflection."
+      }
+    },
+    {
+      "path": "covers/basic.svg",
+      "sha256": "234e846592e3f3e8dd0e75abd5e6f0e3280c4966b26603e8dacce469c40de6ec",
+      "bytes": 4113,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": {
+        "label": "Basic Dart",
+        "source": "Project-dimensioned familiar dart construction",
+        "url": null,
+        "note": "Eleven operations, an 11.25 degree intermediate wing-root direction and a final alignment. The separate 25 mm keel dart preset builds a different geometry. This does not claim invention of the standard dart."
+      }
+    },
+    {
+      "path": "covers/buzz.svg",
+      "sha256": "dbd4dfe7e32c84816840a5dd9147e130536a4e31d6545265c53e9a550eb29bca",
+      "bytes": 11975,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": {
+        "label": "The Buzz",
+        "source": "Fold ’N Fly, The Buzz #3",
+        "url": "https://www.foldnfly.com/3.html",
+        "note": "Full A4 landscape adaptation, 13 operations and approximately 13 mm nose return. No tape. Optional rear tabs are neutral."
+      }
+    },
+    {
+      "path": "covers/raised.svg",
+      "sha256": "41fc8dc5462c5aa8ce62b66724c5fa39bf4875c3ee0b2841105fd066f3844109",
+      "bytes": 3317,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": {
+        "label": "Rapier +5 degrees",
+        "source": "The Rapier, with project trim modification",
+        "url": "https://www.paperairplanes.co.uk/rapier-paper-airplane/",
+        "note": "The same nose folds as Rapier, with final wing rotations changed from 90 to 85 degrees, giving symmetric 5 degree dihedral. The exact setting is a project modification."
+      }
+    },
+    {
+      "path": "covers/rapier.svg",
+      "sha256": "6cf28b5fe40a371a8d1753306827c5df0671d3b1f8cb46d506a6466593c558b4",
+      "bytes": 3411,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": {
+        "label": "Rapier",
+        "source": "The Rapier, paperairplanes.co.uk",
+        "url": "https://www.paperairplanes.co.uk/rapier-paper-airplane/",
+        "note": "A4 reconstruction from the illustrated source. Eleven nose rolls use 10 mm, resolving the source’s inconsistent 10 mm/half-inch wording. The sloping wing-root line was dimensioned from its diagram."
+      }
+    },
+    {
+      "path": "covers/raven.svg",
+      "sha256": "363c975bfd9db2b2d940b94ce5ca70f0d9fd3eda789cc0a696fe1ab09ec9a703",
+      "bytes": 7322,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": {
+        "label": "The Raven",
+        "source": "Fold ’N Fly, The Raven #50",
+        "url": "https://www.foldnfly.com/50.html",
+        "note": "A4 reconstruction with 14 operations. The nose stops 20 mm short of the tail. The keel is 30 mm and the wings open flat. No tear, tape, staple or ballast."
+      }
+    },
+    {
+      "path": "covers/stable.svg",
+      "sha256": "b584cf0af83e883c67ad8f7b1097a20835816f0d58a494e0d57a67ee93c85082",
+      "bytes": 4729,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": {
+        "label": "The Stable",
+        "source": "Fold ’N Fly, The Stable #2",
+        "url": "https://www.foldnfly.com/2.html",
+        "note": "A4 adaptation with a nose-layer lock and an explicitly chosen 40 mm keel. No optional tape or staple."
+      }
+    },
+    {
+      "path": "covers/v.svg",
+      "sha256": "67bde991c2e4229ec5c886758a57c149b84d28670268823ea405e18fd8a60b3b",
+      "bytes": 6258,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": {
+        "label": "V-Wing",
+        "source": "Fold ’N Fly, V-Wing #39",
+        "url": "https://www.foldnfly.com/39.html",
+        "note": "A4 reconstruction with a square-cut nose and 20 mm rear keel. Wings opened flat. Suggested staple omitted. Several launch settings share this exact folding geometry."
+      }
+    },
+    {
+      "path": "covers/wide.svg",
+      "sha256": "dc99080de6ad93f05b78da54924622b2f9d8522499059a8e3a6da23c8801d25c",
+      "bytes": 3836,
+      "record": "Project-generated presentation retained from release14",
+      "underlying_fold_source": {
+        "label": "Wide Dart",
+        "source": "Project Wide Dart authoring preset",
+        "url": null,
+        "note": "The explicitly dimensioned 10 mm keel/body preset matches this construction. It is a reference adaptation, with no claim of a world-record replica or new invention."
+      }
+    }
+  ]
+}

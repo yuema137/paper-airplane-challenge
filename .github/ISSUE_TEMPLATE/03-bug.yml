@@ -1,0 +1,23 @@
+name: Report a bug
+description: Report a problem with the website, folds or evaluator.
+title: "[Bug] "
+body:
+- type: markdown
+  attributes:
+    value: Thanks for helping test Paper Airplanes! This is a public discussion. Official
+      competition entries and rankings are closed.
+- type: textarea
+  id: observation
+  attributes:
+    label: How can we reproduce the problem?
+    description: Include a link, browser or evaluator version, and the steps or smallest
+      input that reproduces it.
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: What happened and what did you expect?
+    description: Include error messages or screenshots with private information removed.
+  validations:
+    required: false

@@ -1,49 +1,29 @@
-# Paper Airplane Challenge
+# Paper Airplanes
 
-Remember racing paper airplanes as a kid? Start with one sheet of A4 paper. Choose the folds, cuts and throw. Can you beat **53.5535 m** across three slightly different releases?
+Remember racing paper airplanes as a kid? Fold one sheet of A4, pick a throw and see where it lands. Try the same design on screen and in your living room or gym.
 
-This is an independent research preview for a proposed Physics Commons problem. The leaderboard contains reference flights only. The score measures performance in the supplied simulation. It does not establish a real-world distance record.
+**[Play with the flight viewer](https://yuema137.github.io/paper-airplane-challenge/) · [Fold a plane](https://yuema137.github.io/paper-airplane-challenge/folds.html) · [Share an experiment or idea](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose)**
 
-[Problem and sources](PROBLEM.md) · [Download the replay kit](docs/paper-airplanes-8c9de42da519.zip) · [Build your first design](kit/baseline/files/participant-guide.md) · [Badge rules](kit/baseline/files/challenges.md)
+This is an independent community project. **Feedback is open. Official entries and rankings are closed** pending [Physics Commons review](https://github.com/OpenRSI-Foundation/physics-commons/issues/1919) and organizer approval. Issues are public discussions. Posting a design does not enter a competition.
 
-## Replay the Basic Dart
+## Try a flight
 
-Use Python 3.12.14 on macOS or Linux. From this repository, start in `kit/`. If you downloaded the ZIP alone, start in its extracted directory and skip the first line.
+1. Choose a plane on the reference board. Select any of its five throws to replay it.
+2. Open the full viewer and choose **Compare flights** to see up to four flights together.
+3. Try the [illustrated folds](docs/folds.html) with real paper. Tell us what you observed, even if the plane dives straight into the floor.
 
-```sh
-cd kit
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r baseline/files/requirements.txt
-python -I baseline/smoke.py
-python -I ensemble/run_ensemble.py baseline/files/examples/basic-30 --kit baseline --output results
-```
+The v0.1 examples cover **9 designs, 15 launch settings and 75 simulated flights**. V-Wing averaged **59.00 m** with a 40 m/s release and both angles set to 25°. At 35° it averaged **56.53 m**. These are simulation results. The speed cap is a simulation limit, not a suggested throwing speed.
 
-Look for `aggregate.score` in `results/result.json`. Use a fresh output directory for every run. A submitted design supplies `design.json` and optionally `extra.json`. The evaluator reconstructs the aircraft and recomputes the flights.
+## Run your own design
 
-| Basic Dart, 40 m/s | −0.5° | 0° | +0.5° | Mean |
-| --- | ---: | ---: | ---: | ---: |
-| Horizontal displacement | 51.0143 m | 58.6317 m | 51.0144 m | 53.5535 m |
+[Read the problem](PROBLEM.md) · [Download the evaluator](docs/paper-airplanes-v0.1.zip) · [Installation and commands](kit/README.md) · [Reference inputs](docs/inputs) · [Results](docs/results.json)
 
-The wind is zero, the air temperature is 25°C and the release height is 1.5 m. The shape stays fixed in flight. See the [model and limitations](kit/baseline/task.md) and [14 reference throws](kit/README.md). Only the primary throw contributes to distance.
+The evaluator reconstructs the folds and cuts. It flies the rigid shape five times in still air at 25 °C. Roll, nose angle and throw angle vary with standard deviations of 3°, 3° and 1°. Speed stays fixed. Each flight must reach confirmed ground contact within 45 simulated seconds. An incomplete set gets no score.
 
-## Explore the page
+Distance is the five-flight average. Ordinary achievements use a single qualifying flight. Stability achievements require five successes out of five. See [Flight lab](https://yuema137.github.io/paper-airplane-challenge/#lab) for the calibration comparison and known model limitations.
 
-Open [docs/index.html](docs/index.html) locally after downloading the repository, or serve the `docs/` directory from any static web server. The page includes flight replays, nine aircraft designs, challenges and comparisons with measured data. It accepts no uploads. No competition entries are being collected.
+## Join the community
 
-## Check the release
+We welcome new designs, real flight measurements, bug reports, stunt ideas and physics improvements. [Choose a topic](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose) or read [how to contribute](CONTRIBUTING.md). A sketch or a small observation is enough to start.
 
-From the repository root with the environment above activated, run the scoring tests and eight deliberately invalid designs.
-
-```sh
-(cd kit/ensemble && python -m unittest test_aggregate)
-python -I tests/reject.py docs/paper-airplanes-8c9de42da519.zip
-```
-
-[Expected input diagnostics](tests/controls.json) · [Release checks](tests/checks.json) · [Preparation summary](kit/baseline/preparation.md)
-
-The replay ZIP is identical to the kit used for the reference flights. SHA-256: `8c9de42da519a6783a73b4854da99001770d624a9545f96750a649f384f06e1f`. Use an isolated environment for independent evaluation. A public intake service would need separate resource controls and review.
-
-## Credits
-
-Developed by Yue Ma with AI assistance. The [references](PROBLEM.md#sources) and [design notes](kit/baseline/task.md) identify the published folds, experiments and software used. Third-party dependencies are installed separately and retain their respective licenses.
+[Sources](docs/SOURCES.md) · [Licences](docs/LICENSING.md) · [Previous three-release preview](https://github.com/yuema137/paper-airplane-challenge/tree/10ae107913ea04446620f699e0e0d96ce52953af)

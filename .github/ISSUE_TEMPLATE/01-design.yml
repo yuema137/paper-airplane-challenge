@@ -1,0 +1,23 @@
+name: Share a paper airplane
+description: Show a new fold, cut or variation.
+title: "[Design] "
+body:
+- type: markdown
+  attributes:
+    value: Thanks for helping test Paper Airplanes! This is a public discussion. Official
+      competition entries and rankings are closed.
+- type: textarea
+  id: observation
+  attributes:
+    label: How do you make it?
+    description: Describe your paper, creases, layers, cuts and final settings. A
+      sketch or a link to your own steps helps.
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: What did you change or observe?
+    description: Credit any source and include throw settings if known.
+  validations:
+    required: false

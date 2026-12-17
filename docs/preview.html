@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Five throws per entry | Paper Airplanes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173842;background:#f8f8f3;font:17px/1.55 system-ui,sans-serif}main{max-width:790px;padding:32px 5% 66px;margin:auto}h1,h2{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(33px,6vw,52px);margin:.3em 0}h2{font-size:23px;margin:1.3em 0 .3em}p{margin:.4em 0 1.15em}small{color:#855433;letter-spacing:.07em;font-weight:650}a{color:#0b625b;text-underline-offset:4px}a:focus-visible{outline:3px solid #c65f30;outline-offset:4px}.button{display:inline-block;padding:13px 19px;border-radius:24px;background:#0f414a;color:white;font-weight:600;text-decoration:none}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:1.5em 0}aside{padding:20px 22px;background:#e2f0ec;border-radius:18px}aside p{margin:0}details{margin:24px 0}summary{font-weight:650;cursor:pointer}details a{display:block;padding:.5em 0}
+.local-site-nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem;max-width:1100px;box-sizing:border-box;width:92%;margin:.65rem auto;padding:.5rem 1rem;background:#eaf1ee;border:1px solid #cbdcd6;border-radius:12px;line-height:1.5;font:600 .9rem/1.5 system-ui,sans-serif}.local-site-nav a{color:#145b53;text-decoration:underline;text-underline-offset:.2em;padding:.3rem 0;overflow-wrap:anywhere}.local-site-nav a:focus-visible{outline:3px solid #ad610d;outline-offset:4px}.local-demo-note{max-width:1100px;width:92%;margin:1rem auto;padding:1rem;background:#fff1d8;border:1px solid #e2c28b;border-radius:12px;color:#5c431c;font:1rem/1.5 system-ui,sans-serif}</style><style>:root{--ink:#153646;--green:#12685f;--line:#d7e3df;--muted:#536d73}
+body{font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f6f8f5;font-variant-numeric:tabular-nums}
+.local-site-nav{margin:0 auto;padding:12px 0;width:92%;max-width:1160px;gap:6px;display:flex;align-items:center;flex-wrap:wrap;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.local-site-nav a{font:600 14px/1.45 system-ui,sans-serif;color:#365862;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;padding:9px 14px}
+.local-site-nav a:first-child{margin-right:auto;color:var(--ink);font-weight:760}
+.local-site-nav a[aria-current],.local-site-nav a:hover{background:#e0efeb;color:#0c635d}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ad571f;outline-offset:3px}
+@media(max-width:590px){.local-site-nav{gap:2px;justify-content:space-between}.local-site-nav a{font-size:12px;padding:9px 5px}.local-site-nav a:first-child{margin-right:0}}
+:root{--reading-shell-width:1160px}
+body>div.local-site-nav a:first-child{padding-left:0}
+body>div.local-site-nav a:last-child:not([aria-current]){padding-right:0}
+/* Fold gallery + author guide only. No navigation, content or script changes.
+   The shell width can be supplied by the host via --reading-shell-width. */
+body:has(main > .grid) main,
+body:has(main > .actions) main {
+  box-sizing: border-box;
+  width: 92%;
+  max-width: var(--reading-shell-width, 1100px);
+  margin: 26px auto 56px;
+  padding: 0;
+  color: #1b3940;
+}
+body:has(main > .grid) main h1,
+body:has(main > .actions) main h1 {
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+/* Consistent, compact picture cards; generous targets without empty panels. */
+body:has(main > .grid) main .intro {
+  margin: 10px 0 22px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #587076;
+}
+body:has(main > .grid) main .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+body:has(main > .grid) main .card {
+  display: grid;
+  grid-template-rows: 156px auto;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #d9e3df;
+  border-radius: 18px;
+  background: #fffefa;
+  box-shadow: 0 2px 3px #193e361f;
+}
+body:has(main > .grid) main .card img {
+  width: 100%;
+  height: 156px;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+body:has(main > .grid) main .card span {
+  min-width: 0;
+  margin: 0;
+  gap: 10px;
+  align-items: baseline;
+}
+body:has(main > .grid) main .card b {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+body:has(main > .grid) main .card small {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #477469;
+}
+body:has(main > .grid) main .card:hover {
+  border-color: #7da89a;
+  background: #fff;
+  box-shadow: 0 5px 15px #173f3610;
+}
+/* Readable instructions with aligned section labels rather than a narrow
+   text column floating far away from the gallery and site shell. */
+body:has(main > .actions) main {
+  display: grid;
+  grid-template-columns: minmax(170px, .85fr) minmax(0, 2.65fr);
+  column-gap: clamp(26px, 4vw, 56px);
+  row-gap: 10px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+body:has(main > .actions) main > small,
+body:has(main > .actions) main > h1,
+body:has(main > .actions) main > h1 + p,
+body:has(main > .actions) main > aside,
+body:has(main > .actions) main > .actions,
+body:has(main > .actions) main > details {
+  grid-column: 1 / -1;
+}
+body:has(main > .actions) main > small {
+  margin: 0 0 2px;
+  color: #96613f;
+  font-size: 11px;
+  letter-spacing: .1em;
+  font-weight: 700;
+}
+body:has(main > .actions) main > h1 { margin: 0; }
+body:has(main > .actions) main > h1 + p {
+  max-width: 74ch;
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 2px 0 20px;
+  color: #526e73;
+}
+body:has(main > .actions) main > h2 {
+  grid-column: 1;
+  align-self: start;
+  margin: 2px 0 18px;
+  padding: 2px 0 0 13px;
+  border-left: 3px solid #d59a6a;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+body:has(main > .actions) main > p,
+body:has(main > .actions) main > pre {
+  grid-column: 2;
+  min-width: 0;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+body:has(main > .actions) main > aside {
+  margin: 0;
+  padding: 18px 22px;
+  background: #eaf1eb;
+  border: 1px solid #d6e2d8;
+  border-radius: 16px;
+}
+body:has(main > .actions) main > aside p { margin: 0; }
+body:has(main > .actions) main > .actions {
+  margin: 0 0 22px;
+  gap: 12px 22px;
+  align-items: center;
+}
+body:has(main > .actions) main .button {
+  min-height: 46px;
+  padding: 11px 19px;
+  border-radius: 12px;
+  background: #174a4b;
+  font-size: 15px;
+}
+body:has(main > .actions) main .button:hover { background: #216061; }
+body:has(main > .actions) main > pre {
+  margin-top: -8px;
+  padding: 17px 19px !important;
+  border: 1px solid #dce6e0;
+  border-radius: 12px !important;
+  background: #eff3ed !important;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 13px !important;
+}
+body:has(main > .actions) main > details {
+  margin: 0 0 8px;
+  padding: 0 20px;
+  border: 1px solid #d6e2dc;
+  border-radius: 15px;
+  background: #fffefa;
+}
+body:has(main > .actions) main > details summary {
+  padding: 17px 0;
+  color: #24524c;
+  font-size: 16px;
+}
+body:has(main > .actions) main > details a {
+  padding: 11px 0;
+  border-top: 1px solid #e7ede7;
+  font-size: 15px;
+}
+body:has(main > .actions) main > p:last-child {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 9px;
+  border-top: 1px solid #dfe6df;
+}
+body:has(main > .actions) main > p:last-child small {
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  font-weight: 450;
+  color: #667b7d;
+}
+/* Only the folding dialog; preserve the actual teaching illustration colors. */
+body:has(main > .grid) dialog {
+  width: min(880px, 94vw);
+  max-height: calc(100dvh - 32px);
+  border: 1px solid #d7e4df;
+  border-radius: 20px;
+  box-shadow: 0 22px 80px #123b3c30;
+}
+body:has(main > .grid) dialog section { padding: 20px 26px; }
+body:has(main > .grid) dialog header h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -.03em;
+}
+body:has(main > .grid) dialog .views {
+  gap: 5px;
+  margin: 12px 0 14px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #f0f4ef;
+}
+body:has(main > .grid) dialog .views button {
+  flex: 1;
+  padding: 8px 10px;
+  min-height: 40px;
+  border-radius: 8px;
+}
+body:has(main > .grid) dialog .views [aria-pressed=true] {
+  background: #fff;
+  color: #22584f;
+  box-shadow: 0 1px 4px #17382e12;
+}
+body:has(main > .grid) dialog #count { color: #9e673e; font-size: 11px; }
+body:has(main > .grid) dialog #what {
+  min-height: 0;
+  margin: 5px 0 14px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+body:has(main > .grid) dialog #picture .fold-pair { gap: 16px; }
+body:has(main > .grid) dialog #picture .fold-pair figcaption {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+body:has(main > .grid) dialog #picture .fold-pair svg {
+  border: 1px solid #dce6e4;
+  border-radius: 13px;
+  background: #fcfdfb;
+}
+body:has(main > .grid) dialog .bar { margin: 16px 0; gap: 14px; }
+body:has(main > .grid) dialog footer { padding-top: 13px; line-height: 1.5; }
+@media (max-width: 900px) {
+  body:has(main > .grid) main .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:has(main > .actions) main { grid-template-columns: minmax(140px, .7fr) minmax(0, 2fr); column-gap: 26px; }
+}
+@media (max-width: 680px) {
+  body:has(main > .grid) main,
+  body:has(main > .actions) main { width: calc(100% - 32px); margin-top: 22px; margin-bottom: 38px; }
+  body:has(main > .actions) main { display: block; font-size: 16px; line-height: 1.65; }
+  body:has(main > .actions) main > small { display: block; margin-bottom: 9px; font-size: 10px; }
+  body:has(main > .actions) main > h1 + p { margin: 13px 0 25px; font-size: 17px; }
+  body:has(main > .actions) main > h2 { margin: 23px 0 9px; font-size: 20px; }
+  body:has(main > .actions) main > p { margin-bottom: 17px; }
+  body:has(main > .actions) main > aside { margin: 22px 0 13px; padding: 17px 18px; }
+  body:has(main > .actions) main > .actions { margin: 0 0 26px; gap: 14px; }
+  body:has(main > .actions) main > pre { margin: 12px 0 17px; padding: 14px !important; font-size: 12px !important; }
+  body:has(main > .actions) main > details { margin: 21px 0; padding-inline: 16px; }
+  body:has(main > .grid) main .grid { gap: 12px; }
+  body:has(main > .grid) main .card { grid-template-rows: 118px auto; padding: 12px; gap: 10px; border-radius: 14px; }
+  body:has(main > .grid) main .card img { height: 118px; }
+  body:has(main > .grid) main .card span { flex-direction: column; align-items: flex-start; gap: 3px; }
+  body:has(main > .grid) main .card b { font-size: 16px; }
+  body:has(main > .grid) main .card small { font-size: 11px; }
+  body:has(main > .grid) dialog section { padding: 16px; }
+  body:has(main > .grid) dialog .views { gap: 3px; }
+  body:has(main > .grid) dialog .views button { padding-inline: 5px; font-size: 12px; }
+  body:has(main > .grid) dialog #picture .fold-pair { gap: 9px; }
+  body:has(main > .grid) dialog #picture .fold-pair figcaption { font-size: 11px; min-height: 2.8em; }
+}
+@media (max-width: 359px) {
+  body:has(main > .grid) main .grid { grid-template-columns: 1fr; }
+  body:has(main > .grid) main .card { grid-template-rows: 145px auto; }
+  body:has(main > .grid) main .card img { height: 145px; }
+  body:has(main > .grid) main .card span { flex-direction: row; justify-content: space-between; align-items: baseline; }
+}
+@media(max-width:680px){
+ body:has(main > .grid) main,body:has(main > .actions) main{width:92%}
+}
+</style><style>.runs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,395px),1fr))}.runs article{margin:0;padding:18px;background:white;border:1px solid #cfdfd9;border-radius:16px;min-width:0}.runs .links{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.runs .links a{background:#edf6f2;text-align:center;border-radius:8px;font-size:14px;padding:9px 0;font-variant-numeric:tabular-nums}.runs small{display:block;font-size:11px;letter-spacing:0}.runs h3{margin:0}.runs p{font-size:14px}@media(max-width:530px){.runs .links{grid-template-columns:repeat(3,1fr)}}</style></head><body><div role="navigation" class="local-site-nav" aria-label="Challenge"><a href="index.html">Fly</a><a href="folds.html">Fold a plane</a><a aria-current="page" href="preview.html">Examples</a><a href="guide.html">Your design</a></div><main><small>v0.1 · Reference flights</small><h1>Five throws per entry</h1><p>Choose any distance to replay that throw. Each entry shows the mean of all five.</p><div class="runs"><article><h3><a href="folds.html#v">V-Wing</a> · 59.00 m</h3><p>40 m/s · Throw 25° · Nose 25° · <a href="inputs/v-25.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=v-25&amp;trial=0"><small>Throw 1</small>44.06 m</a><a href="flight.html?run=v-25&amp;trial=1"><small>Throw 2</small>73.99 m</a><a href="flight.html?run=v-25&amp;trial=2"><small>Throw 3</small>46.11 m</a><a href="flight.html?run=v-25&amp;trial=3"><small>Throw 4</small>51.97 m</a><a href="flight.html?run=v-25&amp;trial=4"><small>Throw 5</small>78.87 m</a></div></article><article><h3><a href="folds.html#v">V-Wing</a> · 56.53 m</h3><p>40 m/s · Throw 35° · Nose 35° · <a href="inputs/v-35.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=v-35&amp;trial=0"><small>Throw 1</small>63.03 m</a><a href="flight.html?run=v-35&amp;trial=1"><small>Throw 2</small>57.76 m</a><a href="flight.html?run=v-35&amp;trial=2"><small>Throw 3</small>57.01 m</a><a href="flight.html?run=v-35&amp;trial=3"><small>Throw 4</small>51.87 m</a><a href="flight.html?run=v-35&amp;trial=4"><small>Throw 5</small>52.97 m</a></div></article><article><h3><a href="folds.html#raised">Rapier +5°</a> · 38.60 m</h3><p>40 m/s · Throw 30° · Nose 30° · <a href="inputs/rapier-5deg.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=rapier-5deg&amp;trial=0"><small>Throw 1</small>37.93 m</a><a href="flight.html?run=rapier-5deg&amp;trial=1"><small>Throw 2</small>39.49 m</a><a href="flight.html?run=rapier-5deg&amp;trial=2"><small>Throw 3</small>36.04 m</a><a href="flight.html?run=rapier-5deg&amp;trial=3"><small>Throw 4</small>37.80 m</a><a href="flight.html?run=rapier-5deg&amp;trial=4"><small>Throw 5</small>41.75 m</a></div></article><article><h3><a href="folds.html#basic">Basic Dart</a> · 38.60 m</h3><p>40 m/s · Throw 30° · Nose 30° · <a href="inputs/basic-30.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=basic-30&amp;trial=0"><small>Throw 1</small>37.06 m</a><a href="flight.html?run=basic-30&amp;trial=1"><small>Throw 2</small>39.66 m</a><a href="flight.html?run=basic-30&amp;trial=2"><small>Throw 3</small>37.05 m</a><a href="flight.html?run=basic-30&amp;trial=3"><small>Throw 4</small>37.91 m</a><a href="flight.html?run=basic-30&amp;trial=4"><small>Throw 5</small>41.32 m</a></div></article><article><h3><a href="folds.html#rapier">Rapier</a> · 30.46 m</h3><p>40 m/s · Throw 30° · Nose 30° · <a href="inputs/rapier-30.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=rapier-30&amp;trial=0"><small>Throw 1</small>29.23 m</a><a href="flight.html?run=rapier-30&amp;trial=1"><small>Throw 2</small>31.85 m</a><a href="flight.html?run=rapier-30&amp;trial=2"><small>Throw 3</small>28.32 m</a><a href="flight.html?run=rapier-30&amp;trial=3"><small>Throw 4</small>29.50 m</a><a href="flight.html?run=rapier-30&amp;trial=4"><small>Throw 5</small>33.42 m</a></div></article><article><h3><a href="folds.html#rapier">Rapier</a> · 23.95 m</h3><p>40 m/s · Throw 45° · Nose 45° · <a href="inputs/rapier-v40-e45-p45.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=rapier-v40-e45-p45&amp;trial=0"><small>Throw 1</small>22.92 m</a><a href="flight.html?run=rapier-v40-e45-p45&amp;trial=1"><small>Throw 2</small>25.58 m</a><a href="flight.html?run=rapier-v40-e45-p45&amp;trial=2"><small>Throw 3</small>21.86 m</a><a href="flight.html?run=rapier-v40-e45-p45&amp;trial=3"><small>Throw 4</small>23.96 m</a><a href="flight.html?run=rapier-v40-e45-p45&amp;trial=4"><small>Throw 5</small>25.43 m</a></div></article><article><h3><a href="folds.html#v">V-Wing</a> · 16.37 m</h3><p>40 m/s · Throw 60° · Nose 55° · <a href="inputs/v-wing-fast40.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=v-wing-fast40&amp;trial=0"><small>Throw 1</small>14.65 m</a><a href="flight.html?run=v-wing-fast40&amp;trial=1"><small>Throw 2</small>16.54 m</a><a href="flight.html?run=v-wing-fast40&amp;trial=2"><small>Throw 3</small>20.01 m</a><a href="flight.html?run=v-wing-fast40&amp;trial=3"><small>Throw 4</small>16.32 m</a><a href="flight.html?run=v-wing-fast40&amp;trial=4"><small>Throw 5</small>14.34 m</a></div></article><article><h3><a href="folds.html#buzz">The Buzz</a> · 16.14 m</h3><p>40 m/s · Throw 45° · Nose 45° · <a href="inputs/3-v40-e45-p45.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=3-v40-e45-p45&amp;trial=0"><small>Throw 1</small>13.66 m</a><a href="flight.html?run=3-v40-e45-p45&amp;trial=1"><small>Throw 2</small>17.09 m</a><a href="flight.html?run=3-v40-e45-p45&amp;trial=2"><small>Throw 3</small>12.73 m</a><a href="flight.html?run=3-v40-e45-p45&amp;trial=3"><small>Throw 4</small>15.62 m</a><a href="flight.html?run=3-v40-e45-p45&amp;trial=4"><small>Throw 5</small>21.60 m</a></div></article><article><h3><a href="folds.html#arrow">Bailey Arrow</a> · 10.16 m</h3><p>40 m/s · Throw 45° · Nose 45° · <a href="inputs/bailey-arrow-v40-e45-p45.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=bailey-arrow-v40-e45-p45&amp;trial=0"><small>Throw 1</small>8.18 m</a><a href="flight.html?run=bailey-arrow-v40-e45-p45&amp;trial=1"><small>Throw 2</small>11.51 m</a><a href="flight.html?run=bailey-arrow-v40-e45-p45&amp;trial=2"><small>Throw 3</small>6.88 m</a><a href="flight.html?run=bailey-arrow-v40-e45-p45&amp;trial=3"><small>Throw 4</small>10.00 m</a><a href="flight.html?run=bailey-arrow-v40-e45-p45&amp;trial=4"><small>Throw 5</small>14.26 m</a></div></article><article><h3><a href="folds.html#wide">Wide dart</a> · 9.36 m</h3><p>10 m/s · Throw 15° · Nose 20° · <a href="inputs/wide-dart-10.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=wide-dart-10&amp;trial=0"><small>Throw 1</small>6.71 m</a><a href="flight.html?run=wide-dart-10&amp;trial=1"><small>Throw 2</small>8.35 m</a><a href="flight.html?run=wide-dart-10&amp;trial=2"><small>Throw 3</small>9.45 m</a><a href="flight.html?run=wide-dart-10&amp;trial=3"><small>Throw 4</small>9.45 m</a><a href="flight.html?run=wide-dart-10&amp;trial=4"><small>Throw 5</small>12.82 m</a></div></article><article><h3><a href="folds.html#v">V-Wing</a> · 8.48 m</h3><p>5 m/s · Throw 0° · Nose 4° · <a href="inputs/v-wing-gentle.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=v-wing-gentle&amp;trial=0"><small>Throw 1</small>8.09 m</a><a href="flight.html?run=v-wing-gentle&amp;trial=1"><small>Throw 2</small>8.71 m</a><a href="flight.html?run=v-wing-gentle&amp;trial=2"><small>Throw 3</small>8.19 m</a><a href="flight.html?run=v-wing-gentle&amp;trial=3"><small>Throw 4</small>8.57 m</a><a href="flight.html?run=v-wing-gentle&amp;trial=4"><small>Throw 5</small>8.84 m</a></div></article><article><h3><a href="folds.html#arrow">Bailey Arrow</a> · 7.83 m</h3><p>30 m/s · Throw 45° · Nose 45° · <a href="inputs/bailey-arrow-v30-e45-p45.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=bailey-arrow-v30-e45-p45&amp;trial=0"><small>Throw 1</small>6.45 m</a><a href="flight.html?run=bailey-arrow-v30-e45-p45&amp;trial=1"><small>Throw 2</small>8.79 m</a><a href="flight.html?run=bailey-arrow-v30-e45-p45&amp;trial=2"><small>Throw 3</small>6.24 m</a><a href="flight.html?run=bailey-arrow-v30-e45-p45&amp;trial=3"><small>Throw 4</small>7.80 m</a><a href="flight.html?run=bailey-arrow-v30-e45-p45&amp;trial=4"><small>Throw 5</small>9.85 m</a></div></article><article><h3><a href="folds.html#raven">The Raven</a> · 6.91 m</h3><p>40 m/s · Throw 30° · Nose 30° · <a href="inputs/raven-30.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=raven-30&amp;trial=0"><small>Throw 1</small>6.02 m</a><a href="flight.html?run=raven-30&amp;trial=1"><small>Throw 2</small>7.57 m</a><a href="flight.html?run=raven-30&amp;trial=2"><small>Throw 3</small>5.96 m</a><a href="flight.html?run=raven-30&amp;trial=3"><small>Throw 4</small>6.88 m</a><a href="flight.html?run=raven-30&amp;trial=4"><small>Throw 5</small>8.10 m</a></div></article><article><h3><a href="folds.html#buzz">The Buzz</a> · 6.43 m</h3><p>5 m/s · Throw 0° · Nose 4° · <a href="inputs/buzz-gentle.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=buzz-gentle&amp;trial=0"><small>Throw 1</small>4.73 m</a><a href="flight.html?run=buzz-gentle&amp;trial=1"><small>Throw 2</small>7.58 m</a><a href="flight.html?run=buzz-gentle&amp;trial=2"><small>Throw 3</small>5.44 m</a><a href="flight.html?run=buzz-gentle&amp;trial=3"><small>Throw 4</small>5.85 m</a><a href="flight.html?run=buzz-gentle&amp;trial=4"><small>Throw 5</small>8.55 m</a></div></article><article><h3><a href="folds.html#stable">The Stable</a> · 3.68 m</h3><p>5 m/s · Throw 0° · Nose 4° · <a href="inputs/public-2-gentle.json" download>Design ↓</a></p><div class="links"><a href="flight.html?run=public-2-gentle&amp;trial=0"><small>Throw 1</small>3.12 m</a><a href="flight.html?run=public-2-gentle&amp;trial=1"><small>Throw 2</small>4.06 m</a><a href="flight.html?run=public-2-gentle&amp;trial=2"><small>Throw 3</small>3.25 m</a><a href="flight.html?run=public-2-gentle&amp;trial=3"><small>Throw 4</small>3.44 m</a><a href="flight.html?run=public-2-gentle&amp;trial=4"><small>Throw 5</small>4.51 m</a></div></article></div></main></body></html>

@@ -1,0 +1,23 @@
+name: Suggest a stunt or badge
+description: Invent a challenge people can try with real paper.
+title: "[Stunt] "
+body:
+- type: markdown
+  attributes:
+    value: Thanks for helping test Paper Airplanes! This is a public discussion. Official
+      competition entries and rankings are closed.
+- type: textarea
+  id: observation
+  attributes:
+    label: What should the plane do?
+    description: Describe the motion and how a spectator would recognize it.
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: How could we score it?
+    description: Suggest a threshold or a near miss. Should it work once or on all
+      five throws?
+  validations:
+    required: false

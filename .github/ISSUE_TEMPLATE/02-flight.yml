@@ -1,0 +1,23 @@
+name: Share a real flight test
+description: Compare real flights with the simulator.
+title: "[Flight] "
+body:
+- type: markdown
+  attributes:
+    value: Thanks for helping test Paper Airplanes! This is a public discussion. Official
+      competition entries and rankings are closed.
+- type: textarea
+  id: observation
+  attributes:
+    label: What did you fly and what distances did you measure?
+    description: List each throw, units and how you measured the landing point.
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: What were the conditions?
+    description: Paper, release height, indoor or outdoor conditions, wind and any
+      matching simulation. Estimates are welcome.
+  validations:
+    required: false

@@ -1,18 +1,16 @@
-"""Run from the unpacked organizer package with Python 3.12 and the kit dependencies."""
+"""Run with the pinned evaluator environment from the project root."""
 from pathlib import Path
-import json,sys,subprocess,zipfile,tempfile,hashlib,concurrent.futures
+import concurrent.futures,json,sys,subprocess,tempfile
+kit=Path(__file__).resolve().parents[1]/'kit'
 def check(case):
     key,change=case
     obj=json.loads(raw)
     change(obj)
-    sub=root/key/'submission';sub.mkdir(parents=True)
-    (sub/'design.json').write_text(json.dumps(obj))
-    out=sub.parent/'results'
-    p=subprocess.run([sys.executable,'-I',str(root/'ensemble/run_ensemble.py'),str(sub),'--kit',str(root/'baseline'),'--output',str(out)],capture_output=True,text=True,timeout=100)
-    verdict=json.loads(p.stdout.splitlines()[-1])
-    worker=json.loads((out/'planning/worker-result.json').read_text())
-    assert p.returncode==4 and verdict['status']=='unresolved' and worker['status']=='unresolved' and worker.get('reason') and not worker.get('success') and not (out/'run-plan.json').exists(),key
-    return dict(case=key,cli=verdict['status'],worker=worker.get('reason',''),score=None)
+    design=root/(key+'.json')
+    design.write_text(json.dumps(obj))
+    proc=subprocess.run([sys.executable,'-I',str(kit/'validate.py'),str(design)],capture_output=True,text=True,timeout=100)
+    assert proc.returncode==2 and json.loads(proc.stdout)['status']=='invalid-input',key
+    return key
 cases={
  'overspeed':lambda d:d['launch'].update(speed_m_s=40.01),
  'initial-spin':lambda d:d['launch'].update(angular_velocity_body_rad_s=[1,0,0]),
@@ -22,11 +20,11 @@ cases={
  'moved-vertex':lambda d:d['final_material_map']['spatial_xyz_m'][0].__setitem__(1,.24),
  'missing-final-fold':lambda d:d['operations'].pop(),
  'duplicate-triangle':lambda d:d['final_material_map']['triangles'].append(d['final_material_map']['triangles'][0])}
+
 if __name__=='__main__':
- kit=Path(sys.argv[1])
- assert hashlib.sha256(kit.read_bytes()).hexdigest()=='8c9de42da519a6783a73b4854da99001770d624a9545f96750a649f384f06e1f'
- with tempfile.TemporaryDirectory()as tmp:
-    root=Path(tmp)
-    with zipfile.ZipFile(kit) as z:z.extractall(root)
-    raw=(root/'baseline/files/examples/basic-30/design.json').read_text()
-    with concurrent.futures.ThreadPoolExecutor(3) as pool:print(json.dumps(list(pool.map(check,cases.items())),indent=2))
+    with tempfile.TemporaryDirectory()as tmp:
+        root=Path(tmp)
+        raw=(kit/'examples/stable.json').read_text()
+        good=subprocess.run([sys.executable,'-I',str(kit/'validate.py'),str(kit/'examples/stable.json')],check=True,capture_output=True,text=True)
+        assert json.loads(good.stdout)['status']=='input-replay-verified'
+        with concurrent.futures.ThreadPoolExecutor(3)as pool:print('Rejected',list(pool.map(check,cases.items())))

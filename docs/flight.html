@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flight viewer · Paper Airplanes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:#193740;background:#f6f7f3;font-variant-numeric:tabular-nums}
+main{width:min(1200px,94%);margin:0 auto 50px}button,select,input,a{font:inherit;color:inherit;cursor:pointer;accent-color:#16685f}button,select,a{background:white;border:1px solid #ccdcd7;min-height:42px;border-radius:11px;padding:9px 14px;font-weight:600;text-decoration:none}button:hover,a:hover{border-color:#257d73}button[aria-pressed=true],#play{background:#164f50;color:white;border-color:transparent}
+header,.tools,.controls,.switch,#planes,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{position:sticky;top:0;z-index:6;background:#f6f7f3;justify-content:space-between;padding:13px 0}h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-.04em}h2{font-size:18px}.tools{justify-content:space-between;margin-bottom:12px}.switch{gap:4px}.switch button{border-color:transparent}
+#world{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;background:#d6e8f0}canvas{display:block}
+.controls{padding:14px 0;gap:15px}#play{min-width:86px}#timebar{flex:1;min-width:60px}#stamp{font-weight:600}
+#planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));margin:7px 0 20px}
+#planes button{text-align:left;padding:11px 15px;border-left:5px solid var(--paint);min-width:0}
+#planes button[aria-pressed=true]{background:white;color:#193740;box-shadow:0 0 0 1px var(--paint)}
+#errors{font-size:13px;margin:0 0 10px;color:#46666d;line-height:1.6}#planes b,#planes span{display:block}#planes span{color:#51686b;font-size:14px;font-weight:450;margin-top:4px}
+#planes output{display:block;font-size:13px;margin-top:9px;font-weight:600}
+p{color:#526d70;margin:5px 0 12px}.row{justify-content:space-between}
+.stage{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(265px,30%);gap:16px;height:clamp(350px,53vh,670px)}
+#world{height:100%;min-width:0}
+aside{min-height:0;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px;background:#fff;border:1px solid #dbe4de;border-radius:18px}
+#nearTitle{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+#closeup{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:12px}
+aside p{font-size:13px;line-height:1.42;margin:0}
+#fold{display:inline-flex;align-items:center;border:none;padding:0;min-height:32px;font-size:14px;color:#14675e}
+#fold:hover{text-decoration:underline}
+@media(max-width:850px){.stage{grid-template-columns:minmax(0,1fr) 32%;gap:10px}aside{padding:10px;gap:7px}#nearTitle{font-size:15px}}
+@media(max-width:650px){h1{font-size:18px}header button,button,select,a{padding:8px 10px;font-size:14px}.stage{height:clamp(246px,35svh,340px);grid-template-columns:minmax(0,1fr) 36%;gap:7px}aside{padding:6px;border-radius:12px}#nearTitle{font-size:13px}aside p{display:none}#fold{font-size:12px;min-height:28px}#world{border-radius:12px}.controls{gap:8px}#stamp{order:5;font-size:13px}#planes{gap:8px;grid-template-columns:1fr}#planes button{padding:8px 12px}#planes output{margin-top:5px}.tools{gap:8px}.switch button{padding:7px 8px}}
+</style></head><body><main>
+<header><a id="back" href="index.html">← Back</a><h1>Flight viewer</h1><button id="compare">Compare flights</button></header>
+<div class="tools"><div class="switch" aria-label="Camera angle"><button data-view="side" aria-pressed="true">Side</button><button data-view="three">3D</button><button data-view="top">Top</button></div>
+<div class="row"><select id="framing" aria-label="Camera framing"><option value="follow">Follow selected</option><option value="all">Whole flight</option></select>
+<select id="tilt" aria-label="Release trial"><option value="0">Trial 1</option><option value="1">Trial 2</option><option value="2">Trial 3</option><option value="3">Trial 4</option><option value="4">Trial 5</option></select></div></div>
+<p id="errors" aria-live="polite"></p><div class="stage">
+<div id="world" aria-label="Flight replay"></div>
+<aside aria-labelledby="nearTitle">
+<h2 id="nearTitle">Close-up</h2>
+<div id="closeup"></div>
+<div><p>Pause to rotate. Click the plane, then scroll to zoom.</p><a id="fold" href="folds.html">How to fold it →</a></div>
+</aside></div>
+<div class="controls"><button id="play">Play</button><input type="range" step="any" min="0" value="0" id="timebar" aria-label="Flight time"><output id="stamp"></output>
+<select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select><button id="replay">Restart</button></div>
+<div id="planes"></div>
+<p id="status" role="status">Loading flight data…</p></main>
+<script src="fold_inspect.js"></script><script src="flight_tracks.js"></script><script src="flight_view.js"></script><script src="flight_picker.js"></script><script src="flight_close.js"></script><script src="player.js"></script></body></html>

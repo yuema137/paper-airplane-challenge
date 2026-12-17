@@ -1,0 +1,765 @@
+{
+  "scope": "Exact local installed-distribution licence and notice files. No third-party re-licensing.",
+  "records": [
+    {
+      "distribution": "AeroSandbox",
+      "version": "4.2.10",
+      "installed_path": "aerosandbox-4.2.10.dist-info/licenses/LICENSE.txt",
+      "copied_path": "third-party-licenses/AeroSandbox-4.2.10/01-LICENSE.txt",
+      "sha256": "336ee4b3b0c6c751668c3d86bbc01478fbed288cc4acbc4f35c817d7cae4cdf3",
+      "bytes": 1074
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/CSparse/Doc/License.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/01-License.txt",
+      "sha256": "6ae48b5901a40db5952fb9efebf8537288db382314f0d36e9d67f32808efc4c8",
+      "bytes": 900
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/FMI-Standard-2.0.2/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/02-LICENSE.txt",
+      "sha256": "556454be7c7e0ae60a03e95615a060fda0b3ca6c64292a84d7c4304941d4330b",
+      "bytes": 23119
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/FMI-Standard-3.0/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/03-LICENSE.txt",
+      "sha256": "e95981dfdc77107e8bdb475b67ca8cda087e377cc60dde1fa2b213fad65e9dd7",
+      "bytes": 21935
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/LICENSE.bzip2.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/04-LICENSE.bzip2.txt",
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+      "bytes": 1896
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/blasfeo-external/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/05-LICENSE.txt",
+      "sha256": "03bf34700337cb892d143a84398e43319a11cab1494fd78aa047b55972129542",
+      "bytes": 1456
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/bonmin-external/Bonmin/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/06-LICENSE",
+      "sha256": "29e7b414f74c59a451641f757d830da1d0a4ab62a6f968e6ce9eb68933aa6429",
+      "bytes": 11249
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/bonmin-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/07-LICENSE",
+      "sha256": "75512a9a60082bb4a57923dbc81213faa6f32f4037c8b6d68226ab822fe80380",
+      "bytes": 211
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/casadi-sundials/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/08-LICENSE",
+      "sha256": "143af3839b9381a05f790ec83c56736c3da23ca97a017fc57b4fdeb7ac4cdb87",
+      "bytes": 3054
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/casadi-sundials/cvodes/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/09-LICENSE",
+      "sha256": "4915668a75fa96761bcf2c873a54af37bbb2acef75d77b609c6a800f5b6f11fe",
+      "bytes": 2912
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/casadi-sundials/idas/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/10-LICENSE",
+      "sha256": "13ff7e5e3ee962e45e92f043bf39df4dc1377967a9101cf1d0686daca0d9be52",
+      "bytes": 2858
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/casadi-sundials/kinsol/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/11-LICENSE",
+      "sha256": "7efdbd7c966e1a16e87c212addf6a785e7ddb344cfa62a59f3de55ae45cea509",
+      "bytes": 2891
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/casadi-sundials/sundials/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/12-LICENSE",
+      "sha256": "e370e97c66d151eeb23b4f2c5042a6ca2064b16d10aafcec627a674c3aa64ec1",
+      "bytes": 3217
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/casadi/LICENSE/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/13-LICENSE.txt",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "bytes": 7651
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/cbc-external/Cbc/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/14-LICENSE",
+      "sha256": "0076749b626931ea5aaee25ddd5019fbfd96da78243cc0d5bd24fe246500981f",
+      "bytes": 11415
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/cbc-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/15-LICENSE",
+      "sha256": "5af94e656b0a51f0694901e8ee715dfb738ab65b88e8e2b9c52fa80340fa1500",
+      "bytes": 13673
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/cgl-external/Cgl/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/16-LICENSE",
+      "sha256": "0076749b626931ea5aaee25ddd5019fbfd96da78243cc0d5bd24fe246500981f",
+      "bytes": 11415
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/cgl-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/17-LICENSE",
+      "sha256": "5af94e656b0a51f0694901e8ee715dfb738ab65b88e8e2b9c52fa80340fa1500",
+      "bytes": 13673
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/clp-external/Clp/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/18-LICENSE",
+      "sha256": "0076749b626931ea5aaee25ddd5019fbfd96da78243cc0d5bd24fe246500981f",
+      "bytes": 11415
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/clp-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/19-LICENSE",
+      "sha256": "5af94e656b0a51f0694901e8ee715dfb738ab65b88e8e2b9c52fa80340fa1500",
+      "bytes": 13673
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/coinutils-external/CoinUtils/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/20-LICENSE",
+      "sha256": "0076749b626931ea5aaee25ddd5019fbfd96da78243cc0d5bd24fe246500981f",
+      "bytes": 11415
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/coinutils-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/21-LICENSE",
+      "sha256": "5af94e656b0a51f0694901e8ee715dfb738ab65b88e8e2b9c52fa80340fa1500",
+      "bytes": 13673
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/daqp-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/22-LICENSE",
+      "sha256": "7cdcdca1aa7718d09d527371aadc387d5685e8460b9f9b7827a54118efbb2d1e",
+      "bytes": 1073
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/fatrop-external/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/23-LICENSE.txt",
+      "sha256": "ea8af5e789cb2d4e9b10bce3874982ade163b749b6bfbdb32e2df21c4d106de1",
+      "bytes": 7650
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/fatrop-external/external/blasfeo/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/24-LICENSE.txt",
+      "sha256": "03bf34700337cb892d143a84398e43319a11cab1494fd78aa047b55972129542",
+      "bytes": 1456
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/fatrop-external/external/pybind11/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/25-LICENSE",
+      "sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb",
+      "bytes": 1684
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/fatrop-external/misc/license_header.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/26-license_header.txt",
+      "sha256": "ecf184634e50b9822645bf19fbfe6d716de9545b9ebcdb831ab6c2b3e84387c6",
+      "bytes": 767
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/ghc-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/27-LICENSE",
+      "sha256": "1b265537c97cfb422ffb52492c96979943f54fab8746a6dd38d8329953d487cc",
+      "bytes": 1086
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/highs-external/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/28-LICENSE.txt",
+      "sha256": "10b39dba7b7731175f0705398b6db4320b64add1bd2ed9f9ec5b512a9ef1bd95",
+      "bytes": 1062
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/highs-external/extern/filereaderlp/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/29-LICENSE",
+      "sha256": "4374bb8064e5302f5ac6b82fd3e153a36670f04d0a6ee1bc55b3dc3faee923cc",
+      "bytes": 1061
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/highs-external/extern/pdqsort/license.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/30-license.txt",
+      "sha256": "323fc18e35fcf058d69d684022ef844f206cb8fefb2bac1298fa1767e0b9ae38",
+      "bytes": 874
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/ipopt-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/31-LICENSE",
+      "sha256": "fe33d31053be0fbea60137ee7234291049d68c72f4f6880d13c03243c684e0a6",
+      "bytes": 13430
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/libz-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/32-LICENSE",
+      "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+      "bytes": 1002
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/libz-external/contrib/dotzlib/LICENSE_1_0.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/33-LICENSE_1_0.txt",
+      "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951",
+      "bytes": 1359
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/libzip-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/34-LICENSE",
+      "sha256": "01c022eca6d566e2e8792fd0f091a28653b2a608319922bcd4de91c49d1438e1",
+      "bytes": 1454
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/metis-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/35-LICENSE",
+      "sha256": "29e7b414f74c59a451641f757d830da1d0a4ab62a6f968e6ce9eb68933aa6429",
+      "bytes": 11249
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/metis-external/metis-4.0/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/36-LICENSE",
+      "sha256": "2ecd4c415834a03b26950118da215aded2698b10836ea0e8235ed557a380dc1e",
+      "bytes": 889
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/mockups-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/37-LICENSE",
+      "sha256": "bd6747c8f97941c4f1eb581caf7d1eeced95d2fc42bf7594cfa318265bc1ef07",
+      "bytes": 1067
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/mumps-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/38-LICENSE",
+      "sha256": "29e7b414f74c59a451641f757d830da1d0a4ab62a6f968e6ce9eb68933aa6429",
+      "bytes": 11249
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/mumps-external/MUMPS/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/39-LICENSE",
+      "sha256": "01508c8d4239e1a8b7e37c0274c22873df30fc5cac37b27c41a65f32caff345f",
+      "bytes": 2568
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/osi-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/40-LICENSE",
+      "sha256": "5af94e656b0a51f0694901e8ee715dfb738ab65b88e8e2b9c52fa80340fa1500",
+      "bytes": 13673
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/osi-external/Osi/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/41-LICENSE",
+      "sha256": "0076749b626931ea5aaee25ddd5019fbfd96da78243cc0d5bd24fe246500981f",
+      "bytes": 11415
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/osqp-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/42-LICENSE",
+      "sha256": "ae5e69b1fea4c316b80e4bc2cb49ac82c0e9b34785415e128e00c975bd10f687",
+      "bytes": 11391
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/osqp-external/lin_sys/direct/qdldl/amd/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/43-LICENSE",
+      "sha256": "09d5c2e5ee64fd5fd338ca8d0fce940385ef61bb0d36b855531a675a46176f00",
+      "bytes": 1924
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/osqp-external/lin_sys/direct/qdldl/qdldl_sources/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/44-LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/proxqp-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/45-LICENSE",
+      "sha256": "95ba47ba29c4f19e69e30ea36fea8e9848ae8bd384c94932b2e6399ffe35112e",
+      "bytes": 1320
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/proxqp-external/bindings/python/external/pybind11/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/46-LICENSE",
+      "sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb",
+      "bytes": 1684
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/proxqp-external/cmake-module/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/47-LICENSE",
+      "sha256": "12ff64a7549f77bd49e99bcda4651ed31c7d58560f88bb9796c9141b0d665ebd",
+      "bytes": 190
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/proxqp-external/cmake-module/doxygen/MathJax/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/48-LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/proxqp-external/external/cereal/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/49-LICENSE",
+      "sha256": "58604a126af6a671ea390ee3d5b3e42228aa59b2858fb7af1d5b20b31739ccbb",
+      "bytes": 1542
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/proxqp-external/external/cereal/include/cereal/external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/50-LICENSE",
+      "sha256": "642e7003561473f4f1f3dd09e053ee2a6ecfb0563e961a3392e914295f9d350c",
+      "bytes": 921
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/proxqp-external/external/cereal/include/cereal/external/rapidjson/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/51-LICENSE",
+      "sha256": "dc2ef044e52a4c0ea784f9b54229775ce5275505cc09f21283dfa301e9c962fa",
+      "bytes": 678
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/proxqp-external/external/cereal/include/cereal/external/rapidjson/msinttypes/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/52-LICENSE",
+      "sha256": "bf3c9bf6a176c890c7387c71f9ae5bcaf9d33324b9d4a5f8524a6f8bf3063097",
+      "bytes": 1569
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/proxqp-external/external/cereal/include/cereal/external/rapidxml/license.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/53-license.txt",
+      "sha256": "794bf3b2ecf5cf0c740ac6c524d66ce6284c4b1de1f983d21a242b8abbeb9720",
+      "bytes": 2804
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/qpOASES/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/54-LICENSE.txt",
+      "sha256": "b673293d21e887eaa9b971696b33f0f9141839900c65c83e560afa469d291ba6",
+      "bytes": 26435
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/sleqp-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/55-LICENSE",
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "bytes": 7652
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/superscs-external/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/56-LICENSE.txt",
+      "sha256": "08f771ceb0ecb7222247379ba8d2f415cbdaa34cefcb4fe46c010187c8e49e59",
+      "bytes": 1349
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/tinyxml2-9.0.0/LICENSE.txt",
+      "copied_path": "third-party-licenses/casadi-3.7.2/57-LICENSE.txt",
+      "sha256": "9332252e9b9e46db8285d4a3f0bf25f139bf1dca6781b956d57f2302efca6432",
+      "bytes": 808
+    },
+    {
+      "distribution": "casadi",
+      "version": "3.7.2",
+      "installed_path": "casadi/include/licenses/trlib-external/LICENSE",
+      "copied_path": "third-party-licenses/casadi-3.7.2/58-LICENSE",
+      "sha256": "3652a54dc588bf6a9dda7323b1dfd17381e8f703d9da44f06877b16549784b6d",
+      "bytes": 1076
+    },
+    {
+      "distribution": "contourpy",
+      "version": "1.4.0",
+      "installed_path": "contourpy-1.4.0.dist-info/licenses/LICENSE",
+      "copied_path": "third-party-licenses/contourpy-1.4.0/01-LICENSE",
+      "sha256": "11401c428c7014a75728e8679f9c000aacf262015aaba65a760d41aa1130b3af",
+      "bytes": 1534
+    },
+    {
+      "distribution": "cycler",
+      "version": "0.12.1",
+      "installed_path": "cycler-0.12.1.dist-info/LICENSE",
+      "copied_path": "third-party-licenses/cycler-0.12.1/01-LICENSE",
+      "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408",
+      "bytes": 1497
+    },
+    {
+      "distribution": "dill",
+      "version": "0.4.1",
+      "installed_path": "dill-0.4.1.dist-info/LICENSE",
+      "copied_path": "third-party-licenses/dill-0.4.1/01-LICENSE",
+      "sha256": "f669d63bebf765baaa0b20d8b0c1193296a7e0ea0c22c50a308b74d76ab3939c",
+      "bytes": 1790
+    },
+    {
+      "distribution": "fonttools",
+      "version": "4.69.1",
+      "installed_path": "fonttools-4.69.1.dist-info/licenses/LICENSE",
+      "copied_path": "third-party-licenses/fonttools-4.69.1/01-LICENSE",
+      "sha256": "6787208f83f659ccbc2223b2fde952ffa6f7e8aca62f1a8a2bf5bc51bb1b2383",
+      "bytes": 1072
+    },
+    {
+      "distribution": "fonttools",
+      "version": "4.69.1",
+      "installed_path": "fonttools-4.69.1.dist-info/licenses/LICENSE.external",
+      "copied_path": "third-party-licenses/fonttools-4.69.1/02-LICENSE.external",
+      "sha256": "94a83aaee0729a0f302d34acc4acecbd9d58366f262429075fe557e4a54b2e69",
+      "bytes": 20022
+    },
+    {
+      "distribution": "kiwisolver",
+      "version": "1.5.1",
+      "installed_path": "kiwisolver-1.5.1.dist-info/licenses/LICENSE",
+      "copied_path": "third-party-licenses/kiwisolver-1.5.1/01-LICENSE",
+      "sha256": "529c40e5f67f2f88904657a9f7879ae2f8dc76bc9bfef9cb10d988b48804ed61",
+      "bytes": 3289
+    },
+    {
+      "distribution": "matplotlib",
+      "version": "3.10.7",
+      "installed_path": "matplotlib-3.10.7.dist-info/LICENSE",
+      "copied_path": "third-party-licenses/matplotlib-3.10.7/01-LICENSE",
+      "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc",
+      "bytes": 4830
+    },
+    {
+      "distribution": "matplotlib",
+      "version": "3.10.7",
+      "installed_path": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+      "copied_path": "third-party-licenses/matplotlib-3.10.7/02-LICENSE_DEJAVU",
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e",
+      "bytes": 4816
+    },
+    {
+      "distribution": "matplotlib",
+      "version": "3.10.7",
+      "installed_path": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+      "copied_path": "third-party-licenses/matplotlib-3.10.7/03-LICENSE_STIX",
+      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959",
+      "bytes": 5476
+    },
+    {
+      "distribution": "NeuralFoil",
+      "version": "0.3.3",
+      "installed_path": "neuralfoil-0.3.3.dist-info/licenses/LICENSE.txt",
+      "copied_path": "third-party-licenses/NeuralFoil-0.3.3/01-LICENSE.txt",
+      "sha256": "f3a3857f0bfab1733bcea48be8b6f1ad2c43176f855362cdd6c334a360a93450",
+      "bytes": 1074
+    },
+    {
+      "distribution": "numpy",
+      "version": "2.3.5",
+      "installed_path": "numpy-2.3.5.dist-info/LICENSE.txt",
+      "copied_path": "third-party-licenses/numpy-2.3.5/01-LICENSE.txt",
+      "sha256": "d84715000c6b3fd8719b2027238b6f6457cb853b2eb7023821a585949387f7bf",
+      "bytes": 47800
+    },
+    {
+      "distribution": "numpy",
+      "version": "2.3.5",
+      "installed_path": "numpy/_core/include/numpy/random/LICENSE.txt",
+      "copied_path": "third-party-licenses/numpy-2.3.5/02-LICENSE.txt",
+      "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+      "bytes": 1018
+    },
+    {
+      "distribution": "numpy",
+      "version": "2.3.5",
+      "installed_path": "numpy/ma/LICENSE",
+      "copied_path": "third-party-licenses/numpy-2.3.5/03-LICENSE",
+      "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+      "bytes": 1593
+    },
+    {
+      "distribution": "numpy",
+      "version": "2.3.5",
+      "installed_path": "numpy/random/LICENSE.md",
+      "copied_path": "third-party-licenses/numpy-2.3.5/04-LICENSE.md",
+      "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+      "bytes": 3511
+    },
+    {
+      "distribution": "packaging",
+      "version": "26.4",
+      "installed_path": "packaging-26.4.dist-info/licenses/LICENSE",
+      "copied_path": "third-party-licenses/packaging-26.4/01-LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "bytes": 197
+    },
+    {
+      "distribution": "packaging",
+      "version": "26.4",
+      "installed_path": "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+      "copied_path": "third-party-licenses/packaging-26.4/02-LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174
+    },
+    {
+      "distribution": "packaging",
+      "version": "26.4",
+      "installed_path": "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+      "copied_path": "third-party-licenses/packaging-26.4/03-LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "bytes": 1344
+    },
+    {
+      "distribution": "pandas",
+      "version": "2.3.3",
+      "installed_path": "pandas-2.3.3.dist-info/LICENSE",
+      "copied_path": "third-party-licenses/pandas-2.3.3/01-LICENSE",
+      "sha256": "1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216",
+      "bytes": 62399
+    },
+    {
+      "distribution": "pillow",
+      "version": "13.0.0",
+      "installed_path": "pillow-13.0.0.dist-info/licenses/LICENSE",
+      "copied_path": "third-party-licenses/pillow-13.0.0/01-LICENSE",
+      "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce",
+      "bytes": 70307
+    },
+    {
+      "distribution": "pyparsing",
+      "version": "3.3.3",
+      "installed_path": "pyparsing-3.3.3.dist-info/licenses/LICENSE",
+      "copied_path": "third-party-licenses/pyparsing-3.3.3/01-LICENSE",
+      "sha256": "a5425f9dc14ac74d4c5f0b679e941f2442e32cca7452a4418d5b1a49893ebe4e",
+      "bytes": 1062
+    },
+    {
+      "distribution": "python-dateutil",
+      "version": "4.0.0",
+      "installed_path": "python_dateutil-4.0.0.dist-info/licenses/LICENSE",
+      "copied_path": "third-party-licenses/python-dateutil-4.0.0/01-LICENSE",
+      "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e",
+      "bytes": 2889
+    },
+    {
+      "distribution": "pytz",
+      "version": "2026.6",
+      "installed_path": "pytz-2026.6.dist-info/LICENSE.txt",
+      "copied_path": "third-party-licenses/pytz-2026.6/01-LICENSE.txt",
+      "sha256": "be8b1a37ebe26c592a90f6c0eb33103a7f383ce2f4d7498c0af9a526990a07b8",
+      "bytes": 1088
+    },
+    {
+      "distribution": "scipy",
+      "version": "1.15.3",
+      "installed_path": "scipy-1.15.3.dist-info/LICENSE.txt",
+      "copied_path": "third-party-licenses/scipy-1.15.3/01-LICENSE.txt",
+      "sha256": "7552d2566b7098980454bb7883385d227fbb4dfa1d622cc5c85c3e8a3f23606f",
+      "bytes": 46848
+    },
+    {
+      "distribution": "scipy",
+      "version": "1.15.3",
+      "installed_path": "scipy/_lib/_uarray/LICENSE",
+      "copied_path": "third-party-licenses/scipy-1.15.3/02-LICENSE",
+      "sha256": "c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4",
+      "bytes": 1514
+    },
+    {
+      "distribution": "scipy",
+      "version": "1.15.3",
+      "installed_path": "scipy/fft/_pocketfft/LICENSE.md",
+      "copied_path": "third-party-licenses/scipy-1.15.3/03-LICENSE.md",
+      "sha256": "c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789",
+      "bytes": 1498
+    },
+    {
+      "distribution": "scipy",
+      "version": "1.15.3",
+      "installed_path": "scipy/sparse/linalg/_eigen/arpack/COPYING",
+      "copied_path": "third-party-licenses/scipy-1.15.3/04-COPYING",
+      "sha256": "0926566f9f406178d1214f8cc796e166b1213dd7c05e0c5b461a8b8ac9e50bbe",
+      "bytes": 1892
+    },
+    {
+      "distribution": "scipy",
+      "version": "1.15.3",
+      "installed_path": "scipy/spatial/qhull_src/COPYING.txt",
+      "copied_path": "third-party-licenses/scipy-1.15.3/05-COPYING.txt",
+      "sha256": "34db0c0c4f931861d720555c9cd7a2e228d1290ba29af0f2ee80c41bb2038afb",
+      "bytes": 1635
+    },
+    {
+      "distribution": "seaborn",
+      "version": "0.13.2",
+      "installed_path": "seaborn-0.13.2.dist-info/LICENSE.md",
+      "copied_path": "third-party-licenses/seaborn-0.13.2/01-LICENSE.md",
+      "sha256": "357ad276e086fab501163d4e9a0ae13c2fd0647eb08d2305fbc0ca3813892601",
+      "bytes": 1491
+    },
+    {
+      "distribution": "sortedcontainers",
+      "version": "2.4.0",
+      "installed_path": "sortedcontainers-2.4.0.dist-info/LICENSE",
+      "copied_path": "third-party-licenses/sortedcontainers-2.4.0/01-LICENSE",
+      "sha256": "1db7cae7fce6452e2e608e401a0f953e0133e4c2d75db69fb8ae851d2086f5b6",
+      "bytes": 557
+    },
+    {
+      "distribution": "tqdm",
+      "version": "4.70.2",
+      "installed_path": "tqdm-4.70.2.dist-info/licenses/LICENCE",
+      "copied_path": "third-party-licenses/tqdm-4.70.2/01-LICENCE",
+      "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de",
+      "bytes": 1985
+    },
+    {
+      "distribution": "tzdata",
+      "version": "2026.6",
+      "installed_path": "tzdata-2026.6.dist-info/licenses/LICENSE",
+      "copied_path": "third-party-licenses/tzdata-2026.6/01-LICENSE",
+      "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+      "bytes": 625
+    },
+    {
+      "distribution": "tzdata",
+      "version": "2026.6",
+      "installed_path": "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+      "copied_path": "third-party-licenses/tzdata-2026.6/02-LICENSE_APACHE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "distribution": "shapely",
+      "version": "2.2.0",
+      "installed_path": "shapely-2.2.0.dist-info/licenses/LICENSE.txt",
+      "copied_path": "third-party-licenses/shapely-2.2.0/01-LICENSE.txt",
+      "sha256": "4a207eac9bf257ed286e1c6f0fce253d1abfdb134fc61ec855e37f5692a3f754",
+      "bytes": 1583
+    },
+    {
+      "distribution": "shapely",
+      "version": "2.2.0",
+      "installed_path": "shapely-2.2.0.dist-info/licenses/LICENSE_GEOS",
+      "copied_path": "third-party-licenses/shapely-2.2.0/02-LICENSE_GEOS",
+      "sha256": "81d9aaf9ab7e3e6184568a70f27ee3e138d8d1e543b46dad5af88cff61cf1b36",
+      "bytes": 26787
+    },
+    {
+      "distribution": "mpmath",
+      "version": "1.3.0",
+      "installed_path": "mpmath-1.3.0.dist-info/LICENSE",
+      "copied_path": "third-party-licenses/mpmath-1.3.0/01-LICENSE",
+      "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7",
+      "bytes": 1537
+    },
+    {
+      "distribution": "trimesh",
+      "version": "4.11.3",
+      "installed_path": "trimesh-4.11.3.dist-info/licenses/LICENSE.md",
+      "copied_path": "third-party-licenses/trimesh-4.11.3/01-LICENSE.md",
+      "sha256": "fe27b5ef8710676cc85255da28a32f394e2ef3f4ce47075a1c732a9ea1d7bd03",
+      "bytes": 1090
+    }
+  ]
+}
