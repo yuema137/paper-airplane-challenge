@@ -14,6 +14,8 @@ Rank by the unrounded mean, highest first. Exact ties share a place. A missing f
 
 Once the independent review is complete, a maintainer appends a record to [community-results.json](community-results.json) in verification order. Include `issue` (number), `author` (GitHub handle), `name` (numbered configuration), `speed` (m/s), `elevation` and `pitch` (degrees), `distances` (five evaluator measurements in metres), `input_sha256`, `kit_sha256` and `verified` set to true. Use the organizer run and its public review record. Run `python tools/leaderboard.py` and `python tools/leaderboard.py --check` and commit both files. Posting an issue alone cannot change the standings.
 
+For stunt highlights, save the reviewed evaluator output as `reviewed/<issue>/awards.json` before rebuilding the tables. Check the input hash, all five throws and the event evidence against the public review. An entry without this file appears only in the distance rankings if it qualifies.
+
 ## Possible future transfer
 
 Participation here is independent of Physics Commons. The optional checkbox permits forwarding this entry for OpenPhysics review. Leaving it blank has no effect on local ranking. To change permission, comment on your issue before transfer. The public issue remains visible.

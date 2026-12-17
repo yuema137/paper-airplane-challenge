@@ -19,3 +19,10 @@ for bad in (dict(verified=False),dict(distances=[150]*4),dict(kit_sha256='old'),
     raise AssertionError(bad)
 assert render(ref).count('[Replay]')==10
 print('Top 10, new leader, cutoff, ties, incomplete and unverified records passed.')
+
+assert 'docs/inputs/' not in render(ref)
+assert render(ref).count('.pdf)') == 10
+for cover in {r['cover'] for r in data['records'].values()}:
+    guide=root/'assets/guides'/f'{cover}.pdf'
+    assert guide.read_bytes().startswith(b'%PDF-'), guide
+print('All reference guides are present and leaderboard links point to PDFs.')

@@ -20,7 +20,8 @@ def records(data, community):
             raise ValueError(key)
         name = 'Wide Dart' if r['name']=='Wide dart' else r['name']
         image = f'<img src="docs/covers/{r["cover"]}.svg" width="44" alt="">'
-        link = f'[{image}]({SITE}/folds.html#{r["cover"]}) [{name}](docs/inputs/{key}.json)'
+        guide = f'assets/guides/{r["cover"]}.pdf'
+        link = f'[{image} {name}]({guide})'
         replay = f'[Replay]({SITE}/flight.html?run={key}&trial=0)'
         throw = f'{r["speed"]:g} m/s · {r["elevation"]:g}° / {r["pitch"]:g}°'
         rows.append((score,link,'Reference',throw,replay))
@@ -62,7 +63,9 @@ if __name__ == '__main__':
     data=json.loads((ROOT/'docs/results.json').read_text())
     if hashlib.sha256((ROOT/'docs/paper-airplanes-v0.1.zip').read_bytes()).hexdigest()!=data['competition_kit_sha256']:
         raise ValueError('Evaluator hash differs')
-    table=render(records(data,json.loads((ROOT/'community-results.json').read_text())))
+    from stunts import render_stunts
+    community=json.loads((ROOT/'community-results.json').read_text())
+    table=render(records(data,community))+'\n\n'+render_stunts(data,community)
     readme=ROOT/'README.md'
     old=readme.read_text()
     before,tail=old.split(START)

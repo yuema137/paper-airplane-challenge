@@ -1,29 +1,58 @@
-[![Paper Airplane Challenge — an orange paper dart loops over green hills](assets/paper-airplane-challenge.png)](https://yuema137.github.io/paper-airplane-challenge/)
+[![Paper Airplane Challenge — an orange paper dart loops over green hills](assets/paper-airplane-challenge.webp)](https://yuema137.github.io/paper-airplane-challenge/)
 
 Remember racing paper airplanes as a kid? Fold one sheet of A4, pick a throw and see where it lands. Try the same design on screen and in your living room or gym.
 
 **[Enter your plane](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) · [Watch flights](https://yuema137.github.io/paper-airplane-challenge/) · [Learn the folds](https://yuema137.github.io/paper-airplane-challenge/folds.html) · [Share feedback](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose)**
 
+[Distance](#top-10) · [Stunt highlights](#stunt-highlights) · [All 18 medals](#medal-collection) · [Join the community](#join-the-community)
+
 ## Top 10
 
-Each row is one design and throw setting. We rank by the mean of all five flights. Verified community entries compete alongside the reference flights.
+Click a reference plane for its illustrated folding guide (PDF), or **Replay** to see it fly. We rank by the mean of all five flights. Verified community entries compete alongside the reference flights.
 
 <!-- top-ten:start -->
 | Rank | Aircraft | Five-throw mean | Speed · Throw / nose | Credit | Flight |
 |:---:|:---|---:|:---|:---|:---|
-| 🥇 | [<img src="docs/covers/v.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#v) [V-Wing](docs/inputs/v-25.json) | **58.9993 m** | 40 m/s · 25° / 25° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-25&trial=0) |
-| 🥈 | [<img src="docs/covers/v.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#v) [V-Wing](docs/inputs/v-35.json) | **56.5302 m** | 40 m/s · 35° / 35° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-35&trial=0) |
-| 🥉 | [<img src="docs/covers/raised.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#raised) [Rapier +5°](docs/inputs/rapier-5deg.json) | **38.6012 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-5deg&trial=0) |
-| 4 | [<img src="docs/covers/basic.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#basic) [Basic Dart](docs/inputs/basic-30.json) | **38.5976 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0) |
-| 5 | [<img src="docs/covers/rapier.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#rapier) [Rapier](docs/inputs/rapier-30.json) | **30.4649 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-30&trial=0) |
-| 6 | [<img src="docs/covers/rapier.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#rapier) [Rapier](docs/inputs/rapier-v40-e45-p45.json) | **23.9510 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-v40-e45-p45&trial=0) |
-| 7 | [<img src="docs/covers/v.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#v) [V-Wing](docs/inputs/v-wing-fast40.json) | **16.3731 m** | 40 m/s · 60° / 55° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-fast40&trial=0) |
-| 8 | [<img src="docs/covers/buzz.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#buzz) [The Buzz](docs/inputs/3-v40-e45-p45.json) | **16.1395 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=3-v40-e45-p45&trial=0) |
-| 9 | [<img src="docs/covers/arrow.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#arrow) [Bailey Arrow](docs/inputs/bailey-arrow-v40-e45-p45.json) | **10.1648 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=bailey-arrow-v40-e45-p45&trial=0) |
-| 10 | [<img src="docs/covers/wide.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#wide) [Wide Dart](docs/inputs/wide-dart-10.json) | **9.3570 m** | 10 m/s · 15° / 20° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=wide-dart-10&trial=0) |
+| 🥇 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **58.9993 m** | 40 m/s · 25° / 25° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-25&trial=0) |
+| 🥈 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **56.5302 m** | 40 m/s · 35° / 35° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-35&trial=0) |
+| 🥉 | [<img src="docs/covers/raised.svg" width="44" alt=""> Rapier +5°](assets/guides/raised.pdf) | **38.6012 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-5deg&trial=0) |
+| 4 | [<img src="docs/covers/basic.svg" width="44" alt=""> Basic Dart](assets/guides/basic.pdf) | **38.5976 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0) |
+| 5 | [<img src="docs/covers/rapier.svg" width="44" alt=""> Rapier](assets/guides/rapier.pdf) | **30.4649 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-30&trial=0) |
+| 6 | [<img src="docs/covers/rapier.svg" width="44" alt=""> Rapier](assets/guides/rapier.pdf) | **23.9510 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-v40-e45-p45&trial=0) |
+| 7 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **16.3731 m** | 40 m/s · 60° / 55° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-fast40&trial=0) |
+| 8 | [<img src="docs/covers/buzz.svg" width="44" alt=""> The Buzz](assets/guides/buzz.pdf) | **16.1395 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=3-v40-e45-p45&trial=0) |
+| 9 | [<img src="docs/covers/arrow.svg" width="44" alt=""> Bailey Arrow](assets/guides/arrow.pdf) | **10.1648 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=bailey-arrow-v40-e45-p45&trial=0) |
+| 10 | [<img src="docs/covers/wide.svg" width="44" alt=""> Wide Dart](assets/guides/wide.pdf) | **9.3570 m** | 10 m/s · 15° / 20° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=wide-dart-10&trial=0) |
+
+## Stunt highlights
+
+Best single throw per setting. Counts never carry over between throws. Select a result to watch the flight or open its review. **E** marks experimental events that do not award medals.
+
+| Event | 1st | 2nd | 3rd |
+|:---|:---|:---|:---|
+| <img src="assets/medals/full-roll.svg" width="40" alt=""> **Full roll** · E | **[4 turns](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0)**<br>[Basic Dart](assets/guides/basic.pdf) · 30°<br>Throw 1 · 5/5 hits | **[3 turns](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-30&trial=1)**<br>[Rapier](assets/guides/rapier.pdf) · 30°<br>Throw 2 · 5/5 hits | **[2 turns](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-5deg&trial=0)**<br>[Rapier +5°](assets/guides/raised.pdf) · 30°<br>Throw 1 · 5/5 hits |
+| <img src="assets/medals/horizontal-orbit.svg" width="40" alt=""> **Horizontal orbit** · E | [Set the first record](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) | — | — |
+| <img src="assets/medals/vertical-loop.svg" width="40" alt=""> **Vertical loop** | [Set the first record](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) | — | — |
+| <img src="assets/medals/inverted-flight.svg" width="40" alt=""> **Inverted flight** · E | **[7.74 s](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-v40-e45-p45&trial=4)**<br>[Rapier](assets/guides/rapier.pdf) · 45°<br>Throw 5 · 5/5 hits | **[6.41 s](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-30&trial=1)**<br>[Rapier](assets/guides/rapier.pdf) · 30°<br>Throw 2 · 5/5 hits | **[6.26 s](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-5deg&trial=2)**<br>[Rapier +5°](assets/guides/raised.pdf) · 30°<br>Throw 3 · 5/5 hits |
+| <img src="assets/medals/s-shaped-flight.svg" width="40" alt=""> **S-turns** · E | **[1 S-turn](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0&view=top&framing=all)**<br>[Basic Dart](assets/guides/basic.pdf) · 30°<br>Throw 1 · 3/5 hits | — | — |
+
+Angles show the throw elevation. Inverted time adds upside-down intervals within one qualifying flight. Ties are displayed in entry order.
+
+## Medal collection
+
+The counter shows the most successful throws in any one set of five. A **5/5** target needs five successes from that same setting. [Explore the illustrated rules](https://yuema137.github.io/paper-airplane-challenge/#stunts).
+
+| Flight performance | Precision & returns | Aerobatics & skywriting |
+|:---:|:---:|:---:|
+| <img src="assets/medals/distance.svg" width="40" alt=""><br>**Distance**<br>Earned<br>[Best 5/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=4) | <img src="assets/medals/target-landing.svg" width="40" alt=""><br>**Target landing**<br>Open · needs 5/5<br>Best 0/5 | <img src="assets/medals/full-roll.svg" width="40" alt=""><br>**Full roll**<br>Experimental<br>[Best 5/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0) |
+| <img src="assets/medals/hang-time.svg" width="40" alt=""><br>**Hang time**<br>Earned<br>[Best 5/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-35&trial=0) | <img src="assets/medals/clear-the-fence-and-land.svg" width="40" alt=""><br>**Fence landing**<br>Open · needs 5/5<br>[Best 4/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-gentle&trial=1) | <img src="assets/medals/horizontal-orbit.svg" width="40" alt=""><br>**Horizontal orbit**<br>Experimental<br>Best 0/5 |
+| <img src="assets/medals/gentle-throw.svg" width="40" alt=""><br>**Gentle throw**<br>Earned<br>[Best 5/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=buzz-gentle&trial=4) | <img src="assets/medals/single-hoop.svg" width="40" alt=""><br>**Single hoop**<br>Open · needs 5/5<br>Best 0/5 | <img src="assets/medals/vertical-loop.svg" width="40" alt=""><br>**Vertical loop**<br>Open<br>Best 0/5 |
+| <img src="assets/medals/soft-landing.svg" width="40" alt=""><br>**Soft landing**<br>Experimental<br>[Best 5/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-30&trial=0) | <img src="assets/medals/thread-three-hoops.svg" width="40" alt=""><br>**Thread three hoops**<br>Open · needs 5/5<br>[Best 1/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-gentle&trial=1) | <img src="assets/medals/inverted-flight.svg" width="40" alt=""><br>**Inverted flight**<br>Experimental<br>[Best 5/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=2) |
+| <img src="assets/medals/low-flight.svg" width="40" alt=""><br>**Low flight**<br>Experimental<br>[Best 1/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-gentle&trial=4) | <img src="assets/medals/boomerang.svg" width="40" alt=""><br>**Boomerang**<br>Experimental · needs 5/5<br>Best 0/5 | <img src="assets/medals/s-shaped-flight.svg" width="40" alt=""><br>**S-turns**<br>Experimental<br>[Best 3/5](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0) |
+| <img src="assets/medals/straight-flight.svg" width="40" alt=""><br>**Straight flight**<br>Experimental · needs 5/5<br>Best 0/5 | <img src="assets/medals/single-arch.svg" width="40" alt=""><br>**Single arch**<br>Open<br>Best 0/5 | <img src="assets/medals/wave.svg" width="40" alt=""><br>**Wave**<br>Experimental<br>Best 0/5 |
 <!-- top-ten:end -->
 
-[Competition rules](PROBLEM.md) · [Community entries and review](COMMUNITY.md) · [All reference flights](https://yuema137.github.io/paper-airplane-challenge/preview.html)
+[Competition rules](PROBLEM.md) · [Community entries and review](COMMUNITY.md) · [Design files](docs/inputs) · [All reference flights](https://yuema137.github.io/paper-airplane-challenge/preview.html)
 
 Share a numbered design with complete folds and a throw. We independently replay every eligible entry before ranking it. You can also opt in to a future transfer for OpenPhysics review. The [Physics Commons proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/1919) is separate. Official intake and rankings await organizer approval.
 
@@ -46,6 +75,8 @@ The evaluator reconstructs the folds and cuts. It flies the rigid shape five tim
 Distance is the five-flight average. Ordinary achievements use a single qualifying flight. Stability achievements require five successes out of five. See [Flight lab](https://yuema137.github.io/paper-airplane-challenge/#lab) for the calibration comparison and known model limitations.
 
 ## Join the community
+
+**[Join our Discord](https://discord.gg/CTv9tMf2X)** to swap folding tips, share flight videos and plan your next stunt.
 
 We welcome new designs, real flight measurements, bug reports, stunt ideas and physics improvements. [Choose a topic](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose) or read [how to contribute](CONTRIBUTING.md). A sketch or a small observation is enough to start.
 
