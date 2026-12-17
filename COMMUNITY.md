@@ -4,14 +4,15 @@
 
 Anyone with a GitHub account can enter. Give each parameter setting its own number and public issue. The maintainer checks originality and reproducibility, then runs the pinned evaluator. Use a new number for a changed design after review. A self-reported result cannot earn a place.
 
-## Verified community standings
+## [Top 10](README.md#top-10)
 
-No verified entries yet. The website's 15 examples are separate from this board.
-
-| Rank | Entry and issue | Credit | Mean of five (m) | Achievements | Evaluation record |
-|---|---|---|---:|---|---|
+The homepage combines reference flights and verified community entries. Each numbered configuration has one score. The ten highest means appear on the homepage. Exact ties share a rank. At the cutoff, the earlier listed entry keeps the place. [All community reviews](https://github.com/yuema137/paper-airplane-challenge/issues?q=is%3Aissue%20label%3Acommunity-entry) stay accessible even if an entry leaves the top ten.
 
 Rank by the unrounded mean, highest first. Exact ties share a place. A missing flight leaves the whole attempt unranked. The reviewer posts the five distances, mean, award evidence, input SHA-256 and evaluator SHA-256 on the issue before updating this board. The first community edition uses the 100-second evaluator identified in [results.json](docs/results.json) by competition_kit_sha256.
+
+### Updating the standings
+
+Once the independent review is complete, a maintainer appends a record to [community-results.json](community-results.json) in verification order. Include `issue` (number), `author` (GitHub handle), `name` (numbered configuration), `speed` (m/s), `elevation` and `pitch` (degrees), `distances` (five evaluator measurements in metres), `input_sha256`, `kit_sha256` and `verified` set to true. Use the organizer run and its public review record. Run `python tools/leaderboard.py` and `python tools/leaderboard.py --check` and commit both files. Posting an issue alone cannot change the standings.
 
 ## Possible future transfer
 

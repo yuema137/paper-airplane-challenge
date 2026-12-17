@@ -1,0 +1,21 @@
+"""Simulated leaderboard changes stay in memory and are never published."""
+from pathlib import Path
+import json,sys
+root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root))
+from tools.leaderboard import records,render
+data=json.loads((root/'docs/results.json').read_text())
+ref=records(data,[])
+assert len(ref)==10 and ref[0][0]>ref[1][0] and ref[2][0]>ref[3][0]
+example=dict(issue=1,name='Test #01',author='test',verified=True,speed=15,elevation=20,pitch=15,
+             distances=[64,65,66,67,68],input_sha256='0'*64,kit_sha256=data['competition_kit_sha256'])
+new=records(data,[example])
+assert len(new)==10 and new[0][0]==66 and new[1:]==ref[:9]
+assert records(data,[dict(example,distances=[1]*5)])==ref
+assert records(data,[dict(example,distances=[ref[-1][0]]*5)])==ref
+for bad in (dict(verified=False),dict(distances=[150]*4),dict(kit_sha256='old'),dict(distances=[float('nan')]*5)):
+    try:records(data,[dict(example,**bad)])
+    except ValueError:continue
+    raise AssertionError(bad)
+assert render(ref).count('[Replay]')==10
+print('Top 10, new leader, cutoff, ties, incomplete and unverified records passed.')

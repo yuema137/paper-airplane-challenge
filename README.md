@@ -2,9 +2,28 @@
 
 Remember racing paper airplanes as a kid? Fold one sheet of A4, pick a throw and see where it lands. Try the same design on screen and in your living room or gym.
 
-**[Play with the flight viewer](https://yuema137.github.io/paper-airplane-challenge/) · [Fold a plane](https://yuema137.github.io/paper-airplane-challenge/folds.html) · [Share an experiment or idea](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose)**
+**[Enter your plane](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) · [Watch flights](https://yuema137.github.io/paper-airplane-challenge/) · [Learn the folds](https://yuema137.github.io/paper-airplane-challenge/folds.html) · [Share feedback](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose)**
 
-**[Enter the GitHub community competition](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) · [Community standings](COMMUNITY.md)**
+## Top 10
+
+Each row is one design and throw setting. We rank by the mean of all five flights. Verified community entries compete alongside the reference flights.
+
+<!-- top-ten:start -->
+| Rank | Aircraft | Five-throw mean | Speed · Throw / nose | Credit | Flight |
+|:---:|:---|---:|:---|:---|:---|
+| 🥇 | [<img src="docs/covers/v.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#v) [V-Wing](docs/inputs/v-25.json) | **58.9993 m** | 40 m/s · 25° / 25° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-25&trial=0) |
+| 🥈 | [<img src="docs/covers/v.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#v) [V-Wing](docs/inputs/v-35.json) | **56.5302 m** | 40 m/s · 35° / 35° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-35&trial=0) |
+| 🥉 | [<img src="docs/covers/raised.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#raised) [Rapier +5°](docs/inputs/rapier-5deg.json) | **38.6012 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-5deg&trial=0) |
+| 4 | [<img src="docs/covers/basic.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#basic) [Basic Dart](docs/inputs/basic-30.json) | **38.5976 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0) |
+| 5 | [<img src="docs/covers/rapier.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#rapier) [Rapier](docs/inputs/rapier-30.json) | **30.4649 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-30&trial=0) |
+| 6 | [<img src="docs/covers/rapier.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#rapier) [Rapier](docs/inputs/rapier-v40-e45-p45.json) | **23.9510 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-v40-e45-p45&trial=0) |
+| 7 | [<img src="docs/covers/v.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#v) [V-Wing](docs/inputs/v-wing-fast40.json) | **16.3731 m** | 40 m/s · 60° / 55° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-fast40&trial=0) |
+| 8 | [<img src="docs/covers/buzz.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#buzz) [The Buzz](docs/inputs/3-v40-e45-p45.json) | **16.1395 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=3-v40-e45-p45&trial=0) |
+| 9 | [<img src="docs/covers/arrow.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#arrow) [Bailey Arrow](docs/inputs/bailey-arrow-v40-e45-p45.json) | **10.1648 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=bailey-arrow-v40-e45-p45&trial=0) |
+| 10 | [<img src="docs/covers/wide.svg" width="44" alt="">](https://yuema137.github.io/paper-airplane-challenge/folds.html#wide) [Wide Dart](docs/inputs/wide-dart-10.json) | **9.3570 m** | 10 m/s · 15° / 20° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=wide-dart-10&trial=0) |
+<!-- top-ten:end -->
+
+[Competition rules](PROBLEM.md) · [Community entries and review](COMMUNITY.md) · [All reference flights](https://yuema137.github.io/paper-airplane-challenge/preview.html)
 
 Share a numbered design with complete folds and a throw. We independently replay every eligible entry before ranking it. You can also opt in to a future transfer for OpenPhysics review. The [Physics Commons proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/1919) is separate. Official intake and rankings await organizer approval.
 
