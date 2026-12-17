@@ -1,4 +1,4 @@
-# Paper Airplanes
+[![Paper Airplane Challenge — an orange paper dart loops over green hills](assets/paper-airplane-challenge.png)](https://yuema137.github.io/paper-airplane-challenge/)
 
 Remember racing paper airplanes as a kid? Fold one sheet of A4, pick a throw and see where it lands. Try the same design on screen and in your living room or gym.
 
