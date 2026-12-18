@@ -8,9 +8,9 @@ Remember racing paper airplanes as a kid? Fold one sheet of A4, pick a throw and
 
 ## Top 10
 
-At first ground contact, measure the horizontal distance from release to the plane’s centre of mass in any direction. Average those five distances. [Scoring example](PROBLEM.md#score-five-releases)
+At first ground contact, measure the horizontal distance from release to the plane’s centre of mass in any direction. Average those five distances. All distances are simulation scores until designs have been thrown and measured. [Scoring example](PROBLEM.md#score-five-releases)
 
-Click a reference plane for its illustrated folding guide (PDF), or **Replay** to see it fly. We rank by the mean of all five flights. Verified community entries compete alongside the reference flights.
+Click a reference plane for its illustrated folding guide (PDF), or **Replay** to see it fly. This board uses the five public practice draws. Verified community entries compete alongside the reference flights; differences below 0.05 m are ties. Rankings use the mean over [10 public ranking draws](COMMUNITY.md#ranking-draws) shared by every design.
 
 <!-- top-ten:start -->
 | Rank | Aircraft | Five-throw mean | Speed · Throw / nose | Credit | Flight |
@@ -18,7 +18,7 @@ Click a reference plane for its illustrated folding guide (PDF), or **Replay** t
 | 🥇 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **58.9993 m** | 40 m/s · 25° / 25° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-25&trial=0) |
 | 🥈 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **56.5302 m** | 40 m/s · 35° / 35° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-35&trial=0) |
 | 🥉 | [<img src="docs/covers/raised.svg" width="44" alt=""> Rapier +5°](assets/guides/raised.pdf) | **38.6012 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-5deg&trial=0) |
-| 4 | [<img src="docs/covers/basic.svg" width="44" alt=""> Basic Dart](assets/guides/basic.pdf) | **38.5976 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0) |
+| 🥉 | [<img src="docs/covers/basic.svg" width="44" alt=""> Basic Dart](assets/guides/basic.pdf) | **38.5976 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0) |
 | 5 | [<img src="docs/covers/rapier.svg" width="44" alt=""> Rapier](assets/guides/rapier.pdf) | **30.4649 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-30&trial=0) |
 | 6 | [<img src="docs/covers/rapier.svg" width="44" alt=""> Rapier](assets/guides/rapier.pdf) | **23.9510 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-v40-e45-p45&trial=0) |
 | 7 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **16.3731 m** | 40 m/s · 60° / 55° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-fast40&trial=0) |
@@ -60,7 +60,7 @@ The counter shows the most successful throws in any one set of five. A **5/5** t
 
 [Competition rules](PROBLEM.md) · [Community entries and review](COMMUNITY.md) · [Design files](docs/inputs) · [All reference flights](https://yuema137.github.io/paper-airplane-challenge/preview.html)
 
-Share a numbered design with complete folds and a throw. We independently replay every eligible entry before ranking it. You can also opt in to a future transfer for OpenPhysics review. The [Physics Commons proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/1919) is separate. Official intake and rankings await organizer approval.
+Share a numbered design with complete folds and a throw. We independently replay every eligible entry before ranking it. The competition is always open, with no rounds or deadlines. You can also opt in to a future transfer for OpenPhysics review. The [Physics Commons proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/1919) is separate.
 
 ## Try a flight
 
@@ -70,7 +70,7 @@ Share a numbered design with complete folds and a throw. We independently replay
 
 The reference flights all landed in under 14 seconds with the earlier 45-second limit. The current evaluator allows 100 seconds. V-Wing at 25° and The Stable were run again at the new limit. All ten distances matched. Original replay hashes are preserved.
 
-The v0.1 examples cover **9 designs, 15 launch settings and 75 simulated flights**. V-Wing averaged **59.00 m** with a 40 m/s release and both angles set to 25°. At 35° it averaged **56.53 m**. These are simulation results. The speed cap is a simulation limit, not a suggested throwing speed.
+The v1.0 examples cover **9 designs, 15 launch settings and 75 simulated flights**. V-Wing averaged **<<TBD-score>>** with a 40 m/s release and both angles set to 25°. At 35° it averaged **<<TBD-score>>**. These are simulation scores. The speed cap is a simulation limit, not a suggested throwing speed.
 
 ## Run your own design
 
@@ -78,7 +78,7 @@ The v0.1 examples cover **9 designs, 15 launch settings and 75 simulated flights
 
 The evaluator reconstructs the folds and cuts. It flies the rigid shape five times in still air at 25 °C. Roll, nose angle and throw angle vary with standard deviations of 3°, 3° and 1°. Speed stays fixed. Each flight must reach confirmed ground contact within 100 simulated seconds. An incomplete set gets no score.
 
-Distance is the five-flight average. Ordinary achievements use a single qualifying flight. Stability achievements require five successes out of five. See [Flight lab](https://yuema137.github.io/paper-airplane-challenge/#lab) for the calibration comparison and known model limitations.
+Distance is the five-flight average on the practice draws; rankings use the mean over 10 public ranking draws. Reviewers also run a [shape check](PROBLEM.md#shape-range-of-the-flight-model): thick narrow stacks, compact packets, balls and tubes fall outside the range where the thin-wing model is valid and are held for review before scoring. Ordinary achievements use a single qualifying flight. Stability achievements require five successes out of five. See [Flight lab](https://yuema137.github.io/paper-airplane-challenge/#lab) for the calibration comparison and known model limitations.
 
 ## Join the community
 
@@ -86,4 +86,4 @@ Distance is the five-flight average. Ordinary achievements use a single qualifyi
 
 We welcome new designs, real flight measurements, bug reports, stunt ideas and physics improvements. [Choose a topic](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose) or read [how to contribute](CONTRIBUTING.md). A sketch or a small observation is enough to start.
 
-[Sources](docs/SOURCES.md) · [Licences](docs/LICENSING.md) · [Previous three-release preview](https://github.com/yuema137/paper-airplane-challenge/tree/10ae107913ea04446620f699e0e0d96ce52953af)
+[Sources](docs/SOURCES.md) · [Licences](docs/LICENSING.md) · [Earlier three-release edition](https://github.com/yuema137/paper-airplane-challenge/tree/10ae107913ea04446620f699e0e0d96ce52953af)

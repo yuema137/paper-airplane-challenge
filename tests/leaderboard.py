@@ -8,16 +8,21 @@ data=json.loads((root/'docs/results.json').read_text())
 ref=records(data,[])
 assert len(ref)==10 and ref[0][0]>ref[1][0] and ref[2][0]>ref[3][0]
 example=dict(issue=1,name='Test #01',author='test',verified=True,speed=15,elevation=20,pitch=15,
-             distances=[64,65,66,67,68],input_sha256='0'*64,kit_sha256=data['competition_kit_sha256'])
+             distances=[64,65,66,67,68],input_sha256='0'*64,shape_check='eligible',kit_sha256=data['competition_kit_sha256'])
 new=records(data,[example])
 assert len(new)==10 and new[0][0]==66 and new[1:]==ref[:9]
 assert records(data,[dict(example,distances=[1]*5)])==ref
+assert records(data,[dict(example,shape_check='cleared-after-review')])==new
 assert records(data,[dict(example,distances=[ref[-1][0]]*5)])==ref
-for bad in (dict(verified=False),dict(distances=[150]*4),dict(kit_sha256='old'),dict(distances=[float('nan')]*5)):
+for bad in (dict(shape_check='held-for-review'),dict(shape_check=None),dict(verified=False),dict(distances=[150]*4),dict(kit_sha256='old'),dict(distances=[float('nan')]*5)):
     try:records(data,[dict(example,**bad)])
     except ValueError:continue
     raise AssertionError(bad)
 assert render(ref).count('[Replay]')==10
+tie=render(records(data,[dict(example,distances=[ref[0][0]-.049]*5)])).splitlines()
+assert tie[2].startswith('| 🥇 |') and tie[3].startswith('| 🥇 |') and tie[4].startswith('| 🥉 |')
+apart=render(records(data,[dict(example,distances=[ref[0][0]-.051]*5)])).splitlines()
+assert apart[3].startswith('| 🥈 |')
 print('Top 10, new leader, cutoff, ties, incomplete and unverified records passed.')
 
 assert 'docs/inputs/' not in render(ref)

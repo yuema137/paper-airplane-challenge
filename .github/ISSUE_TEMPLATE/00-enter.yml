@@ -1,12 +1,12 @@
 name: Enter the community challenge
-description: Enter one paper airplane configuration for a five-flight review.
+description: Enter one paper airplane configuration for review and ranking.
 title: "[Entry] "
 labels: ["community-entry"]
 body:
   - type: markdown
     attributes:
       value: |
-        This is the independent GitHub competition. [Read the rules](https://github.com/yuema137/paper-airplane-challenge/blob/main/PROBLEM.md). One public issue per numbered setting. No claimed score is needed.
+        The GitHub community competition is always open, with no rounds or deadlines. [Read the rules](https://github.com/yuema137/paper-airplane-challenge/blob/main/PROBLEM.md). One public issue per numbered setting. No claimed score is needed.
   - type: input
     id: aircraft
     attributes:
@@ -47,7 +47,7 @@ body:
     attributes:
       label: Community publication
       options:
-        - label: I have permission to share this material and authorize this project to display my credited entry, folding guide, settings, simulation results and replays.
+        - label: I have permission to share this material and authorize this project to display my credited entry, folding guide, settings, simulation scores and replays.
           required: true
   - type: checkboxes
     id: transfer

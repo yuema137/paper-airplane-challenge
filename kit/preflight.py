@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,importlib.metadata,json,re,sys
 ROOT=Path(__file__).resolve().parent
 def check():
- if sys.version_info[:3]!=(3,12,14):raise ValueError('Use Python 3.12.14')
+ if sys.version_info[:2]!=(3,12):raise ValueError('Use Python 3.12 (replays byte-identical on 3.12.0, 3.12.13, 3.12.14)')
  rows=(ROOT/'SHA256SUMS').read_text().splitlines()
  for row in rows:
   h,name=row.split('  ',1);p=ROOT/name

@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://yuema137.github.io/paper-airplane-challenge'
 REPO = 'https://github.com/yuema137/paper-airplane-challenge'
 START, END = '<!-- top-ten:start -->', '<!-- top-ten:end -->'
+TIE_M = 0.05  # COMMUNITY.md: differences below 0.05 m are ties
 
 def mean(ds):
     if len(ds) != 5 or not all(type(x) in (float, int) and math.isfinite(x) and x >= 0 for x in ds):
@@ -33,6 +34,8 @@ def records(data, community):
         seen.add(issue)
         if r['kit_sha256'] != data['competition_kit_sha256'] or not re.fullmatch('[0-9a-f]{64}',r['input_sha256']):
             raise ValueError('Check the reviewer input and evaluator hashes')
+        if r.get('shape_check') not in ('eligible', 'cleared-after-review'):
+            raise ValueError('Run tools/shape_guard.py; a held shape is not scored until reviewed')
         if r['verified'] is not True or not re.fullmatch(r'[\w .+#°-]{1,64}',r['name']) or not re.fullmatch('[a-zA-Z0-9-]{1,39}',r['author']):
             raise ValueError('Review the entry and public credit')
         if not all(type(r[k]) in (float,int) and math.isfinite(r[k]) for k in ('speed','elevation','pitch')):
@@ -49,7 +52,8 @@ def render(rows):
              '|:---:|:---|---:|:---|:---|:---|']
     previous = None
     for n,(score,name,author,throw,flight) in enumerate(rows,1):
-        if score != previous:
+        # Differences below 0.05 m are ties: share the place of the entry above.
+        if previous is None or previous - score >= TIE_M:
             rank = n
         previous = score
         place = {1:'🥇',2:'🥈',3:'🥉'}.get(rank,str(rank))
