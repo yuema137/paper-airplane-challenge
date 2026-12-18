@@ -13,12 +13,13 @@
 
 ### Evaluator
 
-- Added spanwise skin friction (Blasius and Prandtl–Schlichting flat plate) on the true wetted area, and blunt-edge pressure drag on the edges and ends of folded stacks using the real stack thickness (110 µm per layer, C_pair = 1.0). Both are a separate compiled force term (`stack_drag.py`).
+- Added spanwise skin friction (Blasius and Prandtl–Schlichting flat plate) where two or more paper layers overlap, and blunt-edge pressure drag on the edges and ends of folded stacks using the real stack thickness (110 µm per layer, C_pair = 1.0). Both are a separate compiled force term (`stack_drag.py`).
+- Single-sheet regions still get no spanwise skin friction, as in v0.1. This is a known omission. Applying the friction to single sheets made long-glide designs such as the V-Wing jump between flight modes (single draws from 50 to 108 m in a sensitivity sweep), so v1.0 keeps it to stacked regions. `kit/MODEL.md` gives the sweep.
 - The finite-wing factors use a yawed-wing aspect ratio, which equals the v0.1 aspect ratio in chordwise flow and never exceeds it.
 - Fixed coplanar overlapping layers being counted twice in the aerodynamic surface (37.25 mm² on one side in the 45° wingtip test). Triangles are now grouped into planes independently of normal orientation (`tests/coplanar_grouping.py`). `tools/surface_guard.py` stays as an independent cross-check.
 - Added a flight-validity diagnostic (`kit/validity.py`). `result.json` reports `model_validity`: for each of the five flights, the fraction of flight time with body angle of attack above 20° (`high_alpha_fractions`), with spanwise-dominant flow beyond 60° sweep over more than half the planform (`spanwise_flow_fractions`), or either (`outside_validity_fractions`), plus their five-flight mean (`mean_outside_validity_fraction`). `validity.json` has the per-flight details. The diagnostic is reported for information only (`advisory`). It never holds, unranks or changes a score. Shape eligibility (`tools/shape_guard.py`) is the only hold mechanism. `tools/ranking.py` records the same fractions for the 10 ranking draws, also advisory only.
 - `kit/MODEL.md` documents the force model, the v1.0 changes, their sources and the remaining limitations.
-- Evaluator download: `docs/paper-airplanes-v1.0.zip`, SHA-256 `c9002a4c1bf3a4daa907d742ce462b64630b78ec1fe18f8faf13e25e7c81ff65` (deterministic; rebuild with `python tools/build_kit.py`). The v0.1 download stays available as an archive.
+- Evaluator download: `docs/paper-airplanes-v1.0.zip`, SHA-256 `b1777a3a64bee1fb2524c79a3bcb10c7d940f6b770976596f3ddc492ab3cae8c` (deterministic; rebuild with `python tools/build_kit.py`). The v0.1 download stays available as an archive.
 
 ### Score changes
 
@@ -28,26 +29,27 @@ Reference scores were regenerated with the v1.0 evaluator. They are not comparab
 
 | Design | Speed (m/s) | Elevation / pitch | v0.1 mean (m) | v1.0 mean (m) | Change (m) |
 |:---|---:|:---|---:|---:|---:|
-| V-Wing | 40 | 25° / 25° | 59.00 | 103.90 | +44.90 |
-| V-Wing | 40 | 35° / 35° | 56.53 | 98.64 | +42.11 |
-| V-Wing | 40 | 60° / 55° | 16.37 | 18.86 | +2.48 |
-| V-Wing | 5 | 0° / 4° | 8.48 | 8.32 | -0.16 |
-| Basic Dart | 40 | 30° / 30° | 38.60 | 38.03 | -0.57 |
-| Rapier +5° | 40 | 30° / 30° | 38.60 | 36.58 | -2.02 |
-| Rapier | 40 | 30° / 30° | 30.46 | 27.87 | -2.59 |
-| Rapier | 40 | 45° / 45° | 23.95 | 21.48 | -2.48 |
-| The Buzz | 40 | 45° / 45° | 16.14 | 14.76 | -1.38 |
-| The Buzz | 5 | 0° / 4° | 6.43 | 6.57 | +0.14 |
-| The Raven | 40 | 30° / 30° | 6.91 | 7.07 | +0.16 |
-| Bailey Arrow | 40 | 45° / 45° | 10.16 | 10.84 | +0.67 |
-| Bailey Arrow | 30 | 45° / 45° | 7.83 | 6.91 | -0.92 |
-| Wide dart | 10 | 15° / 20° | 9.36 | 10.12 | +0.76 |
-| The Stable | 5 | 0° / 4° | 3.68 | 3.68 | 0.00 |
+| V-Wing | 40 | 25° / 25° | 59.00 | 56.09 | -2.91 |
+| V-Wing | 40 | 35° / 35° | 56.53 | 62.00 | +5.47 |
+| V-Wing | 40 | 60° / 55° | 16.37 | 19.49 | +3.12 |
+| V-Wing | 5 | 0° / 4° | 8.48 | 8.09 | -0.39 |
+| Basic Dart | 40 | 30° / 30° | 38.60 | 35.83 | -2.77 |
+| Rapier +5° | 40 | 30° / 30° | 38.60 | 34.45 | -4.15 |
+| Rapier | 40 | 30° / 30° | 30.46 | 26.63 | -3.83 |
+| Rapier | 40 | 45° / 45° | 23.95 | 20.80 | -3.15 |
+| The Buzz | 40 | 45° / 45° | 16.14 | 14.43 | -1.71 |
+| The Buzz | 5 | 0° / 4° | 6.43 | 6.30 | -0.13 |
+| The Raven | 40 | 30° / 30° | 6.91 | 6.99 | +0.08 |
+| Bailey Arrow | 40 | 45° / 45° | 10.16 | 9.26 | -0.90 |
+| Bailey Arrow | 30 | 45° / 45° | 7.83 | 7.12 | -0.71 |
+| Wide dart | 10 | 15° / 20° | 9.36 | 8.77 | -0.59 |
+| The Stable | 5 | 0° / 4° | 3.68 | 3.65 | -0.03 |
 
-- V-Wing 40 m/s, 25°/25°: 59.00 m → 103.90 m. V-Wing 40 m/s, 35°/35°: 56.53 m → 98.64 m. Spanwise skin friction gives a small side force in sideslip at the low-speed apex, so the flight turns once and glides straight instead of spiralling down (single-term ablations in `kit/MODEL.md`). <<TBD-vwing>> (decision on spanwise friction for single-sheet wings pending a sensitivity study).
-- Other references change by a few metres, mostly downwards from the added drag (Basic Dart 38.60 → 38.03 m, Rapier +5° 38.60 → 36.58 m, Rapier 30.46 → 27.87 m).
-- Changes in Top 10 order and stunt or medal results: <<TBD>>.
-- Community entries: <<TBD>> (replayed under v1.0, with the v0.1 results recorded separately).
+- V-Wing 40 m/s, 25°/25°: 59.00 m → 56.09 m (draws 42.5, 65.0, 51.9, 52.7 and 68.3 m). V-Wing 40 m/s, 35°/35°: 56.53 m → 62.00 m, so the 35° throw now leads the board. The V-Wing is a flat single-sheet wing and is very sensitive to small side forces near the low-speed apex of its climb. With spanwise skin friction on single sheets as well, its 25° mean was 103.9 m. In a sensitivity sweep, that single-sheet friction scaled by ×0.25, ×0.5, ×1 and ×2 gave 25° means of 67.1, 85.6, 103.9 and 99.2 m, against 56.1 m with friction on stacked regions only. Basic Dart moved only between 35.8 and 39.3 m. v1.0 therefore applies spanwise friction to stacked regions only (`kit/MODEL.md`).
+- Other references change by a few metres, mostly downwards from the added edge drag and the friction on folded keels and other stacked layers (Basic Dart 38.60 → 35.83 m, Rapier +5° 38.60 → 34.45 m, Rapier 30.46 → 26.63 m).
+- Top 10: V-Wing 35° moves to first (62.00 m) and V-Wing 25° to second (56.09 m). Basic Dart (35.83 m) is now third, ahead of Rapier +5° (34.45 m); in v0.1 the two were tied within 0.05 m. Places 5 to 10 keep their v0.1 order and designs.
+- Stunts and medals: the earned medals are unchanged (Distance, Hang time and Gentle throw). Full roll best falls from 4 to 3 turns (Basic Dart 30°). Inverted flight best rises from 7.74 s to 8.45 s (Rapier 45°). Best counts fall for Thread three hoops (1/5 → 0/5), Low flight (1/5 → 0/5) and S-turns (3/5 → 2/5). Vertical loop and Horizontal orbit remain open.
+- Community entries: none. `community-results.json` has no verified entries, so no community scores change.
 
 ### Site and documentation
 

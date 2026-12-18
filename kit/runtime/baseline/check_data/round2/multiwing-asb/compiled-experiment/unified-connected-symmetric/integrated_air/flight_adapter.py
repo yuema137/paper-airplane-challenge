@@ -10,7 +10,7 @@ import importlib.util
 VERSION='paper-v1.0-section-angle-shared-span-v6-stack-drag'
 SOURCES={'section_angle.py':'da26a5135d5a7f8ada060d1fd313459c715522a30ddb346606f2010a9231b2ee',
          'trim_v6.py':'23f310f74dea7d1e04c6363604c2f1b9da7ec6b713cfaa37fdc1194afd3675ef',
-         'stack_drag.py':'5620b406f7e617c083da203c36b8514bda2f401b98c58291de85eeb7bf73068d'}
+         'stack_drag.py':'ac1acd8c745fbb8163bb34c3f650e958376a0eaaf4cc734d7131a50f12462444'}
 
 def _load(filename):
     path=Path(__file__).resolve().parent/'flight_sources'/filename

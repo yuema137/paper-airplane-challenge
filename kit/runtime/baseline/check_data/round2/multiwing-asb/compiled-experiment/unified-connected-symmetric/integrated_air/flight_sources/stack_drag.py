@@ -21,6 +21,10 @@ Formulas (SI, air relative velocity w at each element, geometry axes):
   spanwise extents of the connected footprint containing the element.
   Added force per element of footprint area A (two wetted sides):
       F = 0.5 rho (2 A) Cf |w_t| w_s s_hat,   |w_t| = sqrt(w_c^2 + w_s^2)
+  The friction elements cover only the stacked part of each footprint, where
+  two or more paper layers overlap (coverage >= 2). Single-sheet regions get
+  no spanwise friction, as in v0.1: adding it there made long-glide designs
+  switch between flight modes (see kit/MODEL.md).
 * Blunt edge face of height h (stack layers exposed at that boundary times
   110 um) and length l, in-plane unit normal n_hat:
       F = 0.5 rho (C_pair / 2) h l |v_n| v_n n_hat
@@ -117,12 +121,20 @@ def elements(groups):
     for index, P in enumerate(planes):
         c, s, n, d = P['chord'], P['span'], P['n'], P['d']
         to3 = lambda u, v: u * c + v * s + d * n
+        # Spanwise friction only where two or more layers overlap (S_2); the
+        # Reynolds lengths stay those of the whole connected footprint.
+        stacked = P['levels'][1] if len(P['levels']) > 1 else Polygon()
         for part in _parts(P['levels'][0]):
             u0, v0, u1, v1 = part.bounds
             Lc, Ls = u1 - u0, v1 - v0
+            if stacked.is_empty:
+                continue
+            spart = _areal(shapely.intersection(part, stacked, grid_size=GRID))
+            if spart.is_empty:
+                continue
             for i in range(int(np.floor(u0 / CELL_M)), int(np.ceil(u1 / CELL_M))):
                 for j in range(int(np.floor(v0 / CELL_M)), int(np.ceil(v1 / CELL_M))):
-                    cell = part.intersection(box(i * CELL_M, j * CELL_M, (i + 1) * CELL_M, (j + 1) * CELL_M))
+                    cell = spart.intersection(box(i * CELL_M, j * CELL_M, (i + 1) * CELL_M, (j + 1) * CELL_M))
                     if cell.area <= 1e-12:
                         continue
                     centroid = cell.centroid

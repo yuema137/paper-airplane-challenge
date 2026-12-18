@@ -18,6 +18,28 @@ Reviewers run `python tools/ranking.py evaluate design.json --output NEW_DIR` in
 
 **Ties.** Differences below 0.05 m are ties. Two entries are also tied when the paired difference of their distances over the 10 shared ranking draws has a 95% t-interval that contains zero (`python tools/ranking.py compare A/ranking.json B/ranking.json`). In the standings, an entry tied with the one directly above shares its place.
 
+**Reference designs, v1.0.** Ranking means over the 10 public ranking draws, with places from the tie rule above. Practice means are the five-draw scores on the Top 10 board.
+
+| Place | Design | Speed · Throw / nose | Practice mean (m) | Ranking mean (m) |
+|:---:|:---|:---|---:|---:|
+| 1 | V-Wing | 40 m/s · 35° / 35° | 62.00 | 57.07 |
+| 1 | V-Wing | 40 m/s · 25° / 25° | 56.09 | 55.78 |
+| 3 | Basic Dart | 40 m/s · 30° / 30° | 35.83 | 35.53 |
+| 4 | Rapier +5° | 40 m/s · 30° / 30° | 34.45 | 33.81 |
+| 5 | Rapier | 40 m/s · 30° / 30° | 26.63 | 26.05 |
+| 6 | Rapier | 40 m/s · 45° / 45° | 20.80 | 20.24 |
+| 7 | V-Wing | 40 m/s · 60° / 55° | 19.49 | 19.18 |
+| 8 | The Buzz | 40 m/s · 45° / 45° | 14.43 | 13.18 |
+| 9 | Bailey Arrow | 40 m/s · 45° / 45° | 9.26 | 9.30 |
+| 9 | Wide Dart | 10 m/s · 15° / 20° | 8.77 | 8.57 |
+| 9 | V-Wing | 5 m/s · 0° / 4° | 8.09 | 8.15 |
+| 12 | Bailey Arrow | 30 m/s · 45° / 45° | 7.12 | 7.10 |
+| 13 | The Raven | 40 m/s · 30° / 30° | 6.99 | 6.61 |
+| 14 | The Buzz | 5 m/s · 0° / 4° | 6.30 | 6.16 |
+| 15 | The Stable | 5 m/s · 0° / 4° | 3.65 | 3.55 |
+
+Places 1 and 9 are shared: the two 40 m/s V-Wing throws are tied, and so are Bailey Arrow 40 m/s, Wide Dart and V-Wing 5 m/s (each tied with the entry directly above).
+
 ### Check the shape range before scoring
 
 The flight model treats folded paper as thin wings. Shapes far outside that range (thick narrow stacks, compact packets, crumpled balls, tubes) are held for review. The question is whether the simulator's model is valid for the shape, not whether the design looks like a plane. Flat sheets, V folds and a sheet folded once lengthwise pass.

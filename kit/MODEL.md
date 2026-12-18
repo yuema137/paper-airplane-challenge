@@ -11,7 +11,7 @@ Relevant files, under `runtime/baseline/check_data/round2/`:
 - `multisection-pilot/surfaces.py`: plane grouping (`planar_groups`, `plane_of`) and the chord/span axes of each plane.
 - `multiwing-asb/.../integrated_air/flight_sources/section_angle.py`: the section-plane projection of the flow, and the v1.0 yawed-wing aspect ratio.
 - `multiwing-asb/.../integrated_air/flight_sources/trim_v6.py`: near-coplanar blending of planes.
-- `multiwing-asb/.../integrated_air/flight_sources/stack_drag.py`: the v1.0 spanwise friction and stack-edge drag.
+- `multiwing-asb/.../integrated_air/flight_sources/stack_drag.py`: the v1.0 spanwise friction on stacked regions and the stack-edge drag.
 - `multiwing-asb/.../integrated_air/flight_adapter.py`: installs the three pieces in that order and sums the section function and the stack-drag function.
 
 ## Why v0.1 gave a folded stick almost no drag
@@ -28,17 +28,19 @@ With the v1.0 drag, the aligned stick decelerates from 40 m/s to about 15 m/s in
 
 ## v1.0 changes
 
-### 1. Spanwise skin friction on the true wetted area
+### 1. Spanwise skin friction where layers are stacked
 
-For every skin element of a plane footprint, of area A with two wetted sides and air velocity w relative to the element, the chordwise and spanwise components are w_c and w_s. The added force is
+Spanwise skin friction is applied only where two or more paper layers overlap (layer coverage ≥ 2, the stacked part of a fold). Single-sheet regions get none, as in v0.1. This is a known omission, explained below under *Why single sheets get no spanwise friction*.
+
+For every skin element of the stacked part of a plane footprint, of area A with two wetted sides and air velocity w relative to the element, the chordwise and spanwise components are w_c and w_s. The added force is
 
     F = ½ ρ (2A) C_f(Re) |w_t| w_s ŝ,   |w_t| = √(w_c² + w_s²)
 
     C_f = max(1.328 / √Re, 0.074 / Re^0.2 − 1742 / Re),   Re = max(10³, (|w_c| L_c + |w_s| L_s) / ν)
 
-These are the Blasius laminar plate and the Prandtl–Schlichting transitional plate with transition at Re = 5 × 10⁵ (Hoerner, *Fluid-Dynamic Drag*, 1965, chapter 2; Schlichting, *Boundary-Layer Theory*). L_c and L_s are the chordwise and spanwise extents of the connected footprint, so the run length follows the flow direction. Only the spanwise component is added, because the section polar already contains the chordwise skin friction. For an 8-layer stick at 40 m/s with chordwise flow, v0.1 gives 0.0736 N and a two-sided Blasius plate gives 0.0754 N.
+These are the Blasius laminar plate and the Prandtl–Schlichting transitional plate with transition at Re = 5 × 10⁵ (Hoerner, *Fluid-Dynamic Drag*, 1965, chapter 2; Schlichting, *Boundary-Layer Theory*). L_c and L_s are the chordwise and spanwise extents of the whole connected footprint (including its single-sheet part), so the run length follows the flow direction. Only the spanwise component is added, because the section polar already contains the chordwise skin friction. For an 8-layer stick at 40 m/s with chordwise flow, v0.1 gives 0.0736 N and a two-sided Blasius plate gives 0.0754 N.
 
-Elements are the intersections of the footprint with a fixed 20 mm grid, so the force is distributed and gives the correct rotational damping.
+Elements are the intersections of the stacked footprint with a fixed 20 mm grid, so the force is distributed and gives the correct rotational damping.
 
 ### 2. Blunt-edge pressure drag with the real stack thickness
 
@@ -71,21 +73,29 @@ v0.1 chose each triangle's normal sign by its largest component. At exactly 45°
 
 `result.json` lists the fractions as `model_validity` and repeats the note in `advisory`. The diagnostic is reported for information only. It never holds, unranks or changes a score. Shape eligibility (`tools/shape_guard.py` in the community repository) is the only hold mechanism.
 
+## Why single sheets get no spanwise friction
+
+The first v1.0 candidate applied spanwise friction to every footprint, single sheets included. On the V-Wing, a flat single-sheet wing, that friction is a side force of a few per cent of the weight near the low-speed apex of the climb, where v0.1 had no wing side force at all. With it, the flight could leave the apex in one turn and glide straight instead of spiralling down. In steady symmetric flight the term changes forces by less than 0.1 %. The distance then depended on which of these flight modes a release fell into, not on a smooth trend.
+
+A sensitivity sweep scaled the single-sheet friction while keeping all other v1.0 terms. Five-draw means for V-Wing 40 m/s, 25°/25°:
+
+| Single-sheet spanwise friction | V-Wing 25° mean (m) |
+|---|---:|
+| ×0.25 | 67.1 |
+| ×0.5 | 85.6 |
+| ×1 | 103.9 |
+| ×2 | 99.2 |
+| none (stacked regions only, v1.0) | 56.1 |
+
+Single draws ranged from 50 to 108 m across the sweep. Basic Dart moved only between 35.8 and 39.3 m. The response of the long glide is not monotonic in the friction and is dominated by a mode switch, so v1.0 keeps the v0.1 behaviour on single sheets and applies spanwise friction only where layers are stacked. **Open:** single-sheet spanwise friction is physically present. Adding it needs a lateral model that is trustworthy near the apex, which is outside v1.0.
+
 ## Effect on the reference designs
 
-Most references change by a few metres. The V-Wing at 40 m/s rises from 59.0 m to 103.9 m (25°) and from 56.5 m to 98.6 m (35°). Single-term ablations of one V-Wing release (44.1 m in v0.1) gave the following:
-
-| Model variant | Distance (m) |
-|---|---:|
-| Full v1.0 | 96.9 |
-| v1.0 without the yawed aspect ratio | 97.1 |
-| v1.0 without edge drag | 91.9 |
-| v1.0 without spanwise friction | 37.2 |
-
-The increase comes from spanwise skin friction on the flat wing in sideslip. That force is a few per cent of the weight near the low-speed apex, where v0.1 had no wing side force at all. With it, the flight leaves the apex in one turn and glides straight, instead of spiralling down. In steady symmetric flight the term changes forces by less than 0.1 %. The V-Wing distance is therefore very sensitive to lateral dynamics at the apex. **Uncertain:** that sensitivity is a property of this rigid model, not a measured behaviour.
+Most references change by a few metres, mostly downwards from the edge drag and the friction on folded keels and stacked layers (Basic Dart 38.60 → 35.83 m). The V-Wing at 40 m/s goes from 59.0 m to 56.1 m (25°) and from 56.5 m to 62.0 m (35°). `CHANGELOG.md` lists all 15 reference settings. **Uncertain:** the V-Wing's sensitivity to lateral dynamics at the apex is a property of this rigid model, not a measured behaviour.
 
 ## Limitations that remain
 
+- Single-sheet regions have no spanwise skin friction (see above).
 - The section polars come from NeuralFoil for an attached, symmetric 110 µm section. They are extrapolations at high angle of attack, and the model has no dynamic stall or tumbling (autorotation) physics.
 - Stacked layers thicken the section only through the added edge drag. The NeuralFoil section still uses one sheet, so lift and moment changes due to thickness are not modelled.
 - The edge-drag coefficient and the yawed aspect ratio are standard engineering estimates, not calibrated against paper experiments.
