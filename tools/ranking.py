@@ -2,7 +2,9 @@
 
 The five public draws (seed openphysics-paper-airplane/preview-01) stay the
 practice set. Rankings use N = 10 release draws from a second fixed public
-seed, the same for every design. Tuning to particular draws then gains little.
+seed. Every design gets the same ten draws (seed and index); a velocity
+elevation outside the allowed range is redrawn, so realized perturbations can
+differ near the elevation limits. Tuning to particular draws then gains little.
 
 Ranking draws reuse kit/protocol.py unchanged. Draw k (0-based) is
 protocol.draw(design, k % 5, seed=f'{RANKING_SEED}/block-{k // 5}'), so each
@@ -104,8 +106,9 @@ def audit(output):
 def validity(output):
     """Advisory model-validity fractions for the ranking draws (kit/validity.py).
 
-    Reported for information only. They never hold, unrank or change a score;
-    shape eligibility (tools/shape_guard.py) is the only hold mechanism.
+    Reported for information only. They never make a design ineligible, unrank
+    it or change a score; shape eligibility (tools/shape_guard.py) is the only
+    model-range rule.
     """
     sys.path.insert(0, str(KIT))
     import validity as kit_validity

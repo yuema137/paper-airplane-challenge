@@ -1,4 +1,4 @@
-"""Render only maintainer-reviewed records. Never read issue text or run submissions."""
+"""Render only maintainer-verified, shape-eligible records. Never read issue text or run submissions."""
 from pathlib import Path
 import argparse, hashlib, json, math, re
 
@@ -33,11 +33,11 @@ def records(data, community):
             raise ValueError('One numbered entry per issue')
         seen.add(issue)
         if r['kit_sha256'] != data['competition_kit_sha256'] or not re.fullmatch('[0-9a-f]{64}',r['input_sha256']):
-            raise ValueError('Check the reviewer input and evaluator hashes')
-        if r.get('shape_check') not in ('eligible', 'cleared-after-review'):
-            raise ValueError('Run tools/shape_guard.py; a held shape is not scored until reviewed')
+            raise ValueError('Check the input and evaluator hashes')
+        if r.get('shape_check') != 'eligible':
+            raise ValueError('Run tools/shape_guard.py; only an eligible shape is ranked')
         if r['verified'] is not True or not re.fullmatch(r'[\w .+#°-]{1,64}',r['name']) or not re.fullmatch('[a-zA-Z0-9-]{1,39}',r['author']):
-            raise ValueError('Review the entry and public credit')
+            raise ValueError('Verify the entry and public credit')
         if not all(type(r[k]) in (float,int) and math.isfinite(r[k]) for k in ('speed','elevation','pitch')):
             raise ValueError('Missing launch parameters')
         if not 0 < r['speed'] <= 40 or max(abs(r['elevation']),abs(r['pitch'])) > 90:

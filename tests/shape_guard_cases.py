@@ -61,6 +61,14 @@ class Checks(unittest.TestCase):
     def test_strip(self):
         self.assertEqual(geometry(rectangle(297, 26.25))['flags'], ['compact envelope', 'small', 'slender'])
 
+    def test_slender_margin(self):
+        # 0.18 x length: a quarter-width A4 strip (ratio 0.1768) stays slender,
+        # while a Basic Dart-like 50.39 mm over 267.97 mm (ratio 0.1881) passes.
+        self.assertIn('slender', geometry(rectangle(297, 52.5))['flags'])
+        self.assertNotIn('slender', geometry(rectangle(267.97, 50.39))['flags'])
+        self.assertNotIn('slender', geometry(rectangle(300, 54.01))['flags'])
+        self.assertIn('slender', geometry(rectangle(300, 53.99))['flags'])
+
     def test_packet(self):
         for x in [74.25, 148.5]:
             self.assertEqual(geometry(rectangle(x, 52.5))['flags'], ['compact envelope'])

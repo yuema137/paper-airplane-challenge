@@ -1,12 +1,12 @@
 name: Enter the community challenge
-description: Enter one paper airplane configuration for review and ranking.
+description: Enter one paper airplane configuration for evaluation and ranking.
 title: "[Entry] "
 labels: ["community-entry"]
 body:
   - type: markdown
     attributes:
       value: |
-        The GitHub community competition is always open, with no rounds or deadlines. [Read the rules](https://github.com/yuema137/paper-airplane-challenge/blob/main/PROBLEM.md). One public issue per numbered setting. No claimed score is needed.
+        The GitHub community competition is always open, with no rounds or deadlines. [Read the rules](https://github.com/yuema137/paper-airplane-challenge/blob/main/PROBLEM.md). One public issue per numbered setting. No claimed score is needed. Eligibility is mechanical: a complete form, a design.json that replays in the pinned evaluator, all ranking flights completed, and an `eligible` result from tools/shape_guard.py. A design the shape check flags is ineligible and not ranked.
   - type: input
     id: aircraft
     attributes:
@@ -39,7 +39,7 @@ body:
     id: design
     attributes:
       label: Exact design.json
-      description: Link a public file at a fixed commit or paste its contents in a JSON code block. The reviewer runs the evaluator. Never submit credentials or executable files.
+      description: Link a public file at a fixed commit or paste its contents in a JSON code block. The maintainer runs the evaluator. Never submit credentials or executable files.
     validations:
       required: true
   - type: checkboxes

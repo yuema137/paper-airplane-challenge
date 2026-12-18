@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.0.1
+
+Documentation, review-tool and test changes only. The evaluator and every score are unchanged: the v1.0 evaluator download `docs/paper-airplanes-v1.0.zip` (SHA-256 `b1777a3a64bee1fb2524c79a3bcb10c7d940f6b770976596f3ddc492ab3cae8c`), `kit/` and `docs/results.json` are byte-identical to v1.0. Thanks to the Physics Commons maintainers for their offline retest.
+
+- Shape-check margin: the `slender` flag in `tools/shape_guard.py` now fires below 0.18 × the equivalent length (was 0.19). The v1.0 limit flagged ordinary darts: the maintainers' Basic Dart has an equivalent width of 50.39 mm over 267.97 mm (ratio 0.188), 0.52 mm short of the old limit. A flat strip a quarter of the A4 width (ratio 0.177) and all thick sticks and compact stacks stay flagged. The `compact envelope`, `small` and `round section` limits are unchanged. New fixtures cover the maintainers' Basic Dart and V-Wing designs (eligible) and two of their compact stacks (ineligible).
+- Mechanical eligibility: a design flagged by `tools/shape_guard.py` is ineligible and not ranked. There is no hold for review, no case-by-case clearance and no originality or instruction-matching check. The tool reports `ineligible` (exit 3) instead of `held-for-review`; `tools/leaderboard.py` accepts only `shape_check: "eligible"` (`cleared-after-review` is removed). The rules note that the evaluator download's `kit/README.md`, kept byte-identical, still describes the v1.0 check (0.19, "held for review") and is superseded by `PROBLEM.md` and `tools/shape_guard.py`. `tools/surface_guard.py` is described as a diagnostic that does not affect eligibility, in line with v1.0's statement that shape eligibility is the only model-range rule.
+- Test tolerance: `tests/ranking.py` compares stored release noise with recomputed draws to 1e-12° instead of exact float equality, since the inverse normal CDF can differ in the last digit across platforms. The acceptance check in the kit is unchanged.
+- Redraw wording: rules and docs now say every design gets the same ten ranking draws (seed and index), and that a velocity elevation outside the allowed range is redrawn, so realized perturbations can differ near the elevation limits. `kit/protocol.py` is unchanged; `kit/README.md` already notes the redraw and is unchanged.
+- `COMMUNITY.md` lists the best known results from the Physics Commons maintainers' documented short optimization.
+
 ## v1.0
 
 ### Competition policy

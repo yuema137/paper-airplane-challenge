@@ -8,7 +8,7 @@
 - **Stunts.** Describe what a spectator should see and how to tell a near miss from a success.
 - **Physics.** Link the measurement or paper behind your idea. A simple test that could contradict the model is especially useful.
 
-Issues are public. Only post material you have permission to share. Link to other people's instructions rather than copying them. Only the [competition form](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) enters the community challenge. Reviewers verify permission and rerun eligible designs before publishing results. [Standings and transfer policy](COMMUNITY.md).
+Issues are public. Only post material you have permission to share. Link to other people's instructions rather than copying them. Only the [competition form](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) enters the community challenge. The form's permission checkbox is required. The maintainer reruns every entry and publishes only results that meet the mechanical eligibility rule in [COMMUNITY.md](COMMUNITY.md). [Standings and transfer policy](COMMUNITY.md).
 
 ## Code changes
 

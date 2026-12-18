@@ -9,6 +9,25 @@ import protocol, check_trials
 
 data = json.loads((root / 'docs/results.json').read_text())
 
+
+def same_noise(a, b, tol=1e-12):
+    """Stored release noise against a recomputed draw: integers exact, angles within tol degrees.
+
+    The inverse normal CDF can differ in the last binary digit across platforms
+    (e.g. -5.659015230509655 vs -5.659015230509656 deg), so floats use a tolerance.
+    """
+    if set(a) != set(b):
+        return False
+    for k in a:
+        x, y = a[k], b[k]
+        if type(x) is int and type(y) is int:
+            if x != y:
+                return False
+        elif abs(float(x) - float(y)) > tol:
+            return False
+    return True
+
+
 # Practice draws: the public seed is untouched and matches every published draw.
 assert protocol.SEED == check_trials.SEED == data['seed'] == ranking.PRACTICE_SEED
 for key, record in data['records'].items():
@@ -16,7 +35,7 @@ for key, record in data['records'].items():
     for i in range(5):
         a = protocol.draw(design, i)
         assert a == protocol.draw(design, i, seed=protocol.SEED) == check_trials.expected(design, i)
-        assert a[1] == record['draws'][i], (key, i)
+        assert same_noise(a[1], record['draws'][i]), (key, i)
 
 # Ranking draws: N fixed public draws in blocks of five through the same protocol.
 doc = json.loads((root / 'docs/inputs/v-25.json').read_text())
@@ -30,7 +49,8 @@ for k, b, i, actual, noise in rows:
     check_trials.SEED = ranking.block_seed(b)
     assert check_trials.expected(doc, i) == (actual, noise)
 check_trials.SEED = protocol.SEED
-# The draws depend only on the seed, not on the design.
+# The draws depend only on the seed and index, not on the design (a velocity
+# elevation outside the allowed range would be redrawn; none is near the limits here).
 other = json.loads((root / 'docs/inputs/basic-30.json').read_text())
 assert [r[4] for r in ranking.draws(other)] == [r[4] for r in rows]
 

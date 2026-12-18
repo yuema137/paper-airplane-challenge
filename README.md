@@ -10,7 +10,7 @@ Remember racing paper airplanes as a kid? Fold one sheet of A4, pick a throw and
 
 At first ground contact, measure the horizontal distance from release to the plane’s centre of mass in any direction. Average those five distances. All distances are simulation scores until designs have been thrown and measured. [Scoring example](PROBLEM.md#score-five-releases)
 
-Click a reference plane for its illustrated folding guide (PDF), or **Replay** to see it fly. This board uses the five public practice draws. Verified community entries compete alongside the reference flights; differences below 0.05 m are ties. Rankings use the mean over [10 public ranking draws](COMMUNITY.md#ranking-draws) shared by every design.
+Click a reference plane for its illustrated folding guide (PDF), or **Replay** to see it fly. This board uses the five public practice draws. Verified community entries compete alongside the reference flights; differences below 0.05 m are ties. Rankings use the mean over [10 public ranking draws](COMMUNITY.md#ranking-draws): every design gets the same ten draws (seed and index); a velocity elevation outside the allowed range is redrawn, so realized perturbations can differ near the elevation limits.
 
 <!-- top-ten:start -->
 | Rank | Aircraft | Five-throw mean | Speed · Throw / nose | Credit | Flight |
@@ -58,7 +58,7 @@ The counter shows the most successful throws in any one set of five. A **5/5** t
 <img src="assets/medals/big-loop.svg" width="40" alt=""> **[Big Loop](COMMUNITY.md#big-loop)** · Close a loop in the best-fitting vertical view. Even its narrowest span must exceed **20 cm**. One throw can earn both loop medals.
 <!-- top-ten:end -->
 
-[Competition rules](PROBLEM.md) · [Community entries and review](COMMUNITY.md) · [Design files](docs/inputs) · [All reference flights](https://yuema137.github.io/paper-airplane-challenge/preview.html)
+[Competition rules](PROBLEM.md) · [Community entries and eligibility](COMMUNITY.md) · [Design files](docs/inputs) · [All reference flights](https://yuema137.github.io/paper-airplane-challenge/preview.html)
 
 Share a numbered design with complete folds and a throw. We independently replay every eligible entry before ranking it. The competition is always open, with no rounds or deadlines. You can also opt in to a future transfer for OpenPhysics review. The [Physics Commons proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/1919) is separate.
 
@@ -78,7 +78,7 @@ The v1.0 examples cover **9 designs, 15 launch settings and 75 simulated flights
 
 The evaluator reconstructs the folds and cuts. It flies the rigid shape five times in still air at 25 °C. Roll, nose angle and throw angle vary with standard deviations of 3°, 3° and 1°. Speed stays fixed. Each flight must reach confirmed ground contact within 100 simulated seconds. An incomplete set gets no score.
 
-Distance is the five-flight average on the practice draws; rankings use the mean over 10 public ranking draws. Reviewers also run a [shape check](PROBLEM.md#shape-range-of-the-flight-model): thick narrow stacks, compact packets, balls and tubes fall outside the range where the thin-wing model is valid and are held for review before scoring. Ordinary achievements use a single qualifying flight. Stability achievements require five successes out of five. See [Flight lab](https://yuema137.github.io/paper-airplane-challenge/#lab) for the calibration comparison and known model limitations.
+Distance is the five-flight average on the practice draws; rankings use the mean over 10 public ranking draws. Every entry also goes through a mechanical [shape check](PROBLEM.md#shape-range-of-the-flight-model): thick narrow stacks, compact packets, balls and tubes fall outside the range where the thin-wing model is valid, and a design the check flags is ineligible and not ranked. Ordinary achievements use a single qualifying flight. Stability achievements require five successes out of five. See [Flight lab](https://yuema137.github.io/paper-airplane-challenge/#lab) for the calibration comparison and known model limitations.
 
 ## Join the community
 

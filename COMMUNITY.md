@@ -2,21 +2,21 @@
 
 [Enter a plane](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) · [View entries](https://github.com/yuema137/paper-airplane-challenge/issues?q=is%3Aissue%20label%3Acommunity-entry) · [Rules](PROBLEM.md) · [Flight viewer](https://yuema137.github.io/paper-airplane-challenge/)
 
-Anyone with a GitHub account can enter. Give each parameter setting its own number and public issue. The maintainer checks originality, reproducibility and shape range, then runs the pinned evaluator. All distances are simulation scores until designs have been thrown and measured. Use a new number for a changed design after review. A self-reported result cannot earn a place.
+Anyone with a GitHub account can enter. Give each parameter setting its own number and public issue. Whether an entry counts follows mechanically from the rules and code: the entry form is complete, the exact `design.json` replays in the pinned evaluator, every ranking flight reaches confirmed first contact and passes `check_trials.py`, and `tools/shape_guard.py` reports `eligible` for the same input hash. The maintainer runs these steps; there is no originality, appearance or instruction-matching judgement. All distances are simulation scores until designs have been thrown and measured. Use a new number for a changed design after evaluation. A self-reported result cannot earn a place.
 
 ## [Top 10](README.md#top-10)
 
-The homepage combines reference flights and verified community entries on the five public practice draws. Each numbered configuration has one score. The ten highest means appear on the homepage. Differences below 0.05 m are ties and share a rank. At the cutoff, the earlier listed entry keeps the place. [All community reviews](https://github.com/yuema137/paper-airplane-challenge/issues?q=is%3Aissue%20label%3Acommunity-entry) stay accessible even if an entry leaves the top ten.
+The homepage combines reference flights and verified community entries on the five public practice draws. Each numbered configuration has one score. The ten highest means appear on the homepage. Differences below 0.05 m are ties and share a rank. At the cutoff, the earlier listed entry keeps the place. [All community entries](https://github.com/yuema137/paper-airplane-challenge/issues?q=is%3Aissue%20label%3Acommunity-entry) stay accessible even if an entry leaves the top ten.
 
 Rank by the unrounded mean, highest first. A missing flight leaves the whole attempt unranked. The reviewer posts the five distances, mean, award evidence, input SHA-256 and evaluator SHA-256 on the issue before updating this board. Entries are evaluated with the v1.0 evaluator (100-second flight limit) identified in [results.json](docs/results.json) by competition_kit_sha256.
 
 ### Ranking draws
 
-The competition stays open. Entries are ranked on 10 public release draws from the fixed seed `openphysics-paper-airplane/ranking-v1`, shared by every design. The five practice draws (`openphysics-paper-airplane/preview-01`) remain for quick checks. Ten draws halve the variance of the five-draw practice mean while keeping a full ranking run short.
+The competition stays open. Entries are ranked on 10 public release draws from the fixed seed `openphysics-paper-airplane/ranking-v1`. Every design gets the same ten draws (seed and index); a velocity elevation outside the allowed range is redrawn, so realized perturbations can differ near the elevation limits. The five practice draws (`openphysics-paper-airplane/preview-01`) remain for quick checks. Ten draws halve the variance of the five-draw practice mean while keeping a full ranking run short.
 
 Reviewers run `python tools/ranking.py evaluate design.json --output NEW_DIR` in the kit environment. Draw *k* is the kit's own release protocol with seed `openphysics-paper-airplane/ranking-v1/block-⌊k/5⌋` and index *k* mod 5, so `check_trials.py` audits each block of five. The ranking score is the mean of all 10 distances. If any ranking flight lacks confirmed first contact, the entry is unranked.
 
-**Ties.** Differences below 0.05 m are ties. Two entries are also tied when the paired difference of their distances over the 10 shared ranking draws has a 95% t-interval that contains zero (`python tools/ranking.py compare A/ranking.json B/ranking.json`). In the standings, an entry tied with the one directly above shares its place.
+**Ties.** Differences below 0.05 m are ties. Two entries are also tied when the difference of their distances, paired by draw index over the 10 ranking draws, has a 95% t-interval that contains zero (`python tools/ranking.py compare A/ranking.json B/ranking.json`). In the standings, an entry tied with the one directly above shares its place.
 
 **Reference designs, v1.0.** Ranking means over the 10 public ranking draws, with places from the tie rule above. Practice means are the five-draw scores on the Top 10 board.
 
@@ -40,30 +40,32 @@ Reviewers run `python tools/ranking.py evaluate design.json --output NEW_DIR` in
 
 Places 1 and 9 are shared: the two 40 m/s V-Wing throws are tied, and so are Bailey Arrow 40 m/s, Wide Dart and V-Wing 5 m/s (each tied with the entry directly above).
 
+**Best known results.** The Physics Commons maintainers documented a short optimization with the v1.0 evaluator ([171 attempts, about 3.4 CPU-hours](https://gist.github.com/Schuture/c0d42abecb21d8449e9fd6088159f61f)). It reached a 10-draw ranking mean of **77.888 m** with an eligible V-Wing (v-25 fold vector, 40 m/s, 25.680° velocity elevation, 31.609° nose-up) and **54.666 m** with an eligible Basic Dart. Their prior joint Basic Dart scored **60.489 m** on the ranking draws (per the maintainers' replay); it is eligible under the v1.0.1 shape check, which makes it the best eligible Basic Dart known. These are not community entries. Credit: Physics Commons maintainers.
+
 ### Check the shape range before scoring
 
-The flight model treats folded paper as thin wings. Shapes far outside that range (thick narrow stacks, compact packets, crumpled balls, tubes) are held for review. The question is whether the simulator's model is valid for the shape, not whether the design looks like a plane. Flat sheets, V folds and a sheet folded once lengthwise pass.
+The flight model treats folded paper as thin wings. Shapes far outside that range (thick narrow stacks, compact packets, crumpled balls, tubes) are ineligible. The question is whether the simulator's model is valid for the shape, not whether the design looks like a plane. Flat sheets, V folds and a sheet folded once lengthwise pass.
 
-Run `python tools/shape_guard.py design.json` in the kit environment and compare its `source_sha256` with the evaluator's input digest. It reports `eligible` (exit 0) or `held-for-review` (exit 3) with the triggered flags:
+Run `python tools/shape_guard.py design.json` in the kit environment and compare its `source_sha256` with the evaluator's input digest. It reports `eligible` (exit 0) or `ineligible` (exit 3) with the triggered flags:
 
 - `compact envelope`: convex-hull surface of the paper mid-surface below 207.9 cm² (a flat shape counts both faces);
 - `small`: area-weighted equivalent width below 35 mm;
-- `slender`: equivalent width below 0.19 × equivalent length;
+- `slender`: equivalent width below 0.18 × equivalent length;
 - `round section`: depth above 0.8 × width with scattered surface normals (largest eigenvalue of the area-weighted mean n nᵀ at most 0.55).
 
-**A held design is not scored on the leaderboard until reviewed.** The reviewer posts the shape-check output on the issue, examines the flight for physically implausible behaviour, and records the decision in `shape_check`: `eligible` (no flags) or `cleared-after-review`. `tools/leaderboard.py` rejects any other value. The v1.0 evaluator models stack-thickness drag (edge and axial drag on folded stacks), so a held shape is not excluded automatically: each is reviewed case by case, and it is ranked only once a reviewer records `cleared-after-review`.
+**A flagged design is ineligible and is not ranked.** A design the check cannot replay (exit 1, `unresolved`) is not ranked either. The maintainer posts the shape-check output on the issue and records `shape_check: "eligible"` only when the tool reports `eligible`; `tools/leaderboard.py` rejects any other value. The rule is mechanical: no maintainer decision can clear a flagged design or exclude an unflagged one. The slender limit, 0.18, lies between a flat strip a quarter of the A4 width (ratio 0.177, ineligible) and an ordinary Basic Dart (0.188, eligible).
 
-**Flight-validity diagnostic (advisory only).** The v1.0 evaluator reports `model_validity` in `result.json`, and `tools/ranking.py` records the same fractions for the 10 ranking draws in `ranking.json`: the fraction of each flight's time with body angle of attack above 20° or with mostly spanwise flow, where the thin-wing section model is outside its intended range. Reviewers may quote it on the issue for information. It never holds, unranks or changes a score. Shape eligibility (`tools/shape_guard.py`) is the only hold mechanism.
+**Flight-validity diagnostic (advisory only).** The v1.0 evaluator reports `model_validity` in `result.json`, and `tools/ranking.py` records the same fractions for the 10 ranking draws in `ranking.json`: the fraction of each flight's time with body angle of attack above 20° or with mostly spanwise flow, where the thin-wing section model is outside its intended range. Reviewers may quote it on the issue for information. It never makes a design ineligible, unranks it or changes a score. Shape eligibility (`tools/shape_guard.py`) is the only model-range rule.
 
 ### Check the wing area before accepting a result
 
 When folded layers lie on top of one another, their mass counts separately but their shared aerodynamic surface counts once. In a 45° wingtip test, v0.1 counted 37.25 mm² of coplanar layers twice on one side; the v1.0 evaluator counts it once. The [supplemental surface check](https://github.com/yuema137/paper-airplane-challenge/blob/main/tools/surface_guard.py) remains an independent cross-check: it compares each plane's paper footprint with the aerodynamic strips and checks for overlaps and gaps. This works for asymmetric designs too.
 
-From a checkout of the community repository in the kit environment, run `python tools/surface_guard.py design.json`. Compare its `source_sha256` with the evaluator's input digest. Hold any mismatch or unresolved result for review. This check runs outside the evaluator download. It does not change the flight equations or any score.
+From a checkout of the community repository in the kit environment, run `python tools/surface_guard.py design.json`. Compare its `source_sha256` with the evaluator's input digest. Since v1.0 the evaluator counts coplanar layers once itself, so this check is a diagnostic: report any mismatch or unresolved result as a possible bug. It runs outside the evaluator download and does not change eligibility, the flight equations or any score.
 
 ### Updating the standings
 
-Once the independent review is complete, a maintainer appends a record to [community-results.json](community-results.json) in verification order. Include `issue` (number), `author` (GitHub handle), `name` (numbered configuration), `speed` (m/s), `elevation` and `pitch` (degrees), `distances` (five evaluator measurements in metres on the practice draws), `input_sha256`, `kit_sha256`, `shape_check` and `verified` set to true. Use the organizer run and its public review record. Run `python tools/leaderboard.py` and `python tools/leaderboard.py --check` and commit both files. Posting an issue alone cannot change the standings.
+Once the evaluation and the eligibility checks above are complete, a maintainer appends a record to [community-results.json](community-results.json) in verification order. Include `issue` (number), `author` (GitHub handle), `name` (numbered configuration), `speed` (m/s), `elevation` and `pitch` (degrees), `distances` (five evaluator measurements in metres on the practice draws), `input_sha256`, `kit_sha256`, `shape_check` and `verified` set to true. Use the organizer run and its public review record. Run `python tools/leaderboard.py` and `python tools/leaderboard.py --check` and commit both files. Posting an issue alone cannot change the standings.
 
 For stunt highlights, save the reviewed evaluator output as `reviewed/<issue>/awards.json` before rebuilding the tables. Check the input hash, all five throws and the event evidence against the public review. An entry without this file appears only in the distance rankings if it qualifies.
 

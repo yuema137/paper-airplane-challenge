@@ -1,0 +1,1179 @@
+{
+  "schema": "openphysics:paper-submission-v0",
+  "name": "Audit variation of Basic Dart",
+  "launch": {
+    "speed_m_s": 40.0,
+    "elevation_deg": 35.8412287,
+    "attitude_quaternion_wxyz": [
+      0.9606986589625764,
+      0.0,
+      -0.2775933836882773,
+      0.0
+    ],
+    "angular_velocity_body_rad_s": [
+      0,
+      0,
+      0
+    ]
+  },
+  "operations": [
+    {
+      "id": "center-precrease",
+      "kind": "hinge_rotate",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "delta_angle_deg": 180,
+      "resolved_region_ids": [
+        "sheet/right"
+      ],
+      "selected_material_half": 1,
+      "selection_rule": "all_regions_of_half",
+      "selection_plane": null
+    },
+    {
+      "id": "center-unfold",
+      "kind": "hinge_rotate",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "delta_angle_deg": -180,
+      "resolved_region_ids": [
+        "sheet/right"
+      ],
+      "selected_material_half": 1,
+      "selection_rule": "all_regions_of_half",
+      "selection_plane": null
+    },
+    {
+      "id": "right-corner-1",
+      "kind": "hinge_rotate",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        0.7071067811865476,
+        0.7071067811865475,
+        0.0
+      ],
+      "delta_angle_deg": 180.0,
+      "resolved_region_ids": [
+        "sheet/right/right-corner-1~move"
+      ],
+      "selected_material_half": 1,
+      "selection_rule": "all_current_positive_halfspace_layers_of_half",
+      "selection_plane": {
+        "normal": [
+          -0.7071067811865475,
+          0.7071067811865476,
+          0.0
+        ],
+        "offset_m": 0.0
+      }
+    },
+    {
+      "id": "left-corner-1",
+      "kind": "hinge_rotate",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        0.7071067811865476,
+        -0.7071067811865475,
+        0.0
+      ],
+      "delta_angle_deg": -180.0,
+      "resolved_region_ids": [
+        "sheet/left/left-corner-1~move"
+      ],
+      "selected_material_half": -1,
+      "selection_rule": "all_current_positive_halfspace_layers_of_half",
+      "selection_plane": {
+        "normal": [
+          -0.7071067811865475,
+          -0.7071067811865476,
+          0.0
+        ],
+        "offset_m": 0.0
+      }
+    },
+    {
+      "id": "right-corner-2",
+      "kind": "hinge_rotate",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        0.9238795325112867,
+        0.3826834323650898,
+        0.0
+      ],
+      "delta_angle_deg": 180.0,
+      "resolved_region_ids": [
+        "sheet/right/right-corner-1~stay/right-corner-2~move",
+        "sheet/right/right-corner-1~move/right-corner-2~move"
+      ],
+      "selected_material_half": 1,
+      "selection_rule": "all_current_positive_halfspace_layers_of_half",
+      "selection_plane": {
+        "normal": [
+          -0.3826834323650898,
+          0.9238795325112867,
+          0.0
+        ],
+        "offset_m": 0.0
+      }
+    },
+    {
+      "id": "left-corner-2",
+      "kind": "hinge_rotate",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        0.9238795325112867,
+        -0.3826834323650898,
+        0.0
+      ],
+      "delta_angle_deg": -180.0,
+      "resolved_region_ids": [
+        "sheet/left/left-corner-1~stay/left-corner-2~move",
+        "sheet/left/left-corner-1~move/left-corner-2~move"
+      ],
+      "selected_material_half": -1,
+      "selection_rule": "all_current_positive_halfspace_layers_of_half",
+      "selection_plane": {
+        "normal": [
+          -0.3826834323650898,
+          -0.9238795325112867,
+          0.0
+        ],
+        "offset_m": 0.0
+      }
+    },
+    {
+      "id": "center-close",
+      "kind": "hinge_rotate",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "delta_angle_deg": 180,
+      "resolved_region_ids": [
+        "sheet/right/right-corner-1~stay/right-corner-2~stay",
+        "sheet/right/right-corner-1~stay/right-corner-2~move",
+        "sheet/right/right-corner-1~move/right-corner-2~stay",
+        "sheet/right/right-corner-1~move/right-corner-2~move"
+      ],
+      "selected_material_half": 1,
+      "selection_rule": "all_regions_of_half",
+      "selection_plane": null
+    },
+    {
+      "id": "stand-body",
+      "kind": "whole_sheet_rigid_pose",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        1,
+        0,
+        0
+      ],
+      "delta_angle_deg": -90,
+      "resolved_region_ids": [
+        "sheet/right/right-corner-1~stay/right-corner-2~stay",
+        "sheet/right/right-corner-1~stay/right-corner-2~move",
+        "sheet/right/right-corner-1~move/right-corner-2~stay",
+        "sheet/right/right-corner-1~move/right-corner-2~move",
+        "sheet/left/left-corner-1~stay/left-corner-2~stay",
+        "sheet/left/left-corner-1~stay/left-corner-2~move",
+        "sheet/left/left-corner-1~move/left-corner-2~stay",
+        "sheet/left/left-corner-1~move/left-corner-2~move"
+      ],
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "right-wing-open",
+      "kind": "hinge_rotate",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        1.02749e-05
+      ],
+      "axis_world_direction": [
+        0.9695183424125926,
+        0,
+        0.2450187415801876
+      ],
+      "delta_angle_deg": -90.0,
+      "resolved_region_ids": [
+        "sheet/right/right-corner-1~stay/right-corner-2~stay/right-wing-open~move",
+        "sheet/right/right-corner-1~stay/right-corner-2~move/right-wing-open~move",
+        "sheet/right/right-corner-1~move/right-corner-2~stay/right-wing-open~move",
+        "sheet/right/right-corner-1~move/right-corner-2~move/right-wing-open~move"
+      ],
+      "selected_material_half": 1,
+      "selection_rule": "all_current_positive_halfspace_layers_of_half",
+      "selection_plane": {
+        "normal": [
+          -0.2450187415801876,
+          0,
+          0.9695183424125926
+        ],
+        "offset_m": 9.961704016455149e-06
+      }
+    },
+    {
+      "id": "left-wing-open",
+      "kind": "hinge_rotate",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        1.02749e-05
+      ],
+      "axis_world_direction": [
+        0.9695183424125926,
+        0,
+        0.2450187415801876
+      ],
+      "delta_angle_deg": 90.0,
+      "resolved_region_ids": [
+        "sheet/left/left-corner-1~stay/left-corner-2~stay/left-wing-open~move",
+        "sheet/left/left-corner-1~stay/left-corner-2~move/left-wing-open~move",
+        "sheet/left/left-corner-1~move/left-corner-2~stay/left-wing-open~move",
+        "sheet/left/left-corner-1~move/left-corner-2~move/left-wing-open~move"
+      ],
+      "selected_material_half": -1,
+      "selection_rule": "all_current_positive_halfspace_layers_of_half",
+      "selection_plane": {
+        "normal": [
+          -0.2450187415801876,
+          0,
+          0.9695183424125926
+        ],
+        "offset_m": 9.961704016455149e-06
+      }
+    },
+    {
+      "id": "align-wing-reference",
+      "kind": "whole_sheet_rigid_pose",
+      "axis_world_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_world_direction": [
+        0,
+        1,
+        0
+      ],
+      "delta_angle_deg": 14.1829413,
+      "resolved_region_ids": [
+        "sheet/right/right-corner-1~stay/right-corner-2~stay/right-wing-open~stay",
+        "sheet/right/right-corner-1~stay/right-corner-2~stay/right-wing-open~move",
+        "sheet/right/right-corner-1~stay/right-corner-2~move/right-wing-open~stay",
+        "sheet/right/right-corner-1~stay/right-corner-2~move/right-wing-open~move",
+        "sheet/right/right-corner-1~move/right-corner-2~stay/right-wing-open~stay",
+        "sheet/right/right-corner-1~move/right-corner-2~stay/right-wing-open~move",
+        "sheet/right/right-corner-1~move/right-corner-2~move/right-wing-open~stay",
+        "sheet/right/right-corner-1~move/right-corner-2~move/right-wing-open~move",
+        "sheet/left/left-corner-1~stay/left-corner-2~stay/left-wing-open~stay",
+        "sheet/left/left-corner-1~stay/left-corner-2~stay/left-wing-open~move",
+        "sheet/left/left-corner-1~stay/left-corner-2~move/left-wing-open~stay",
+        "sheet/left/left-corner-1~stay/left-corner-2~move/left-wing-open~move",
+        "sheet/left/left-corner-1~move/left-corner-2~stay/left-wing-open~stay",
+        "sheet/left/left-corner-1~move/left-corner-2~stay/left-wing-open~move",
+        "sheet/left/left-corner-1~move/left-corner-2~move/left-wing-open~stay",
+        "sheet/left/left-corner-1~move/left-corner-2~move/left-wing-open~move"
+      ],
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "final_material_map": {
+    "material_uv_m": [
+      [
+        0.105,
+        0.0
+      ],
+      [
+        0.105,
+        0.297
+      ],
+      [
+        0.02993125218011,
+        0.297
+      ],
+      [
+        0.07997708406004,
+        0.198
+      ],
+      [
+        0.10497364564239,
+        6.362504757e-05
+      ],
+      [
+        0.07996829927417,
+        0.09902120834919
+      ],
+      [
+        0.0,
+        0.297
+      ],
+      [
+        0.0,
+        0.25349242404917
+      ],
+      [
+        0.00997708406004,
+        0.28249747468306
+      ],
+      [
+        0.04496829927417,
+        0.18351868303225
+      ],
+      [
+        0.0,
+        0.17603940933802
+      ],
+      [
+        0.06999121521413,
+        0.05870101146186
+      ],
+      [
+        0.0,
+        0.105
+      ],
+      [
+        0.035,
+        0.09367980311267
+      ],
+      [
+        0.03499121521413,
+        0.14319848614492
+      ],
+      [
+        0.10493637495243,
+        2.635435761e-05
+      ],
+      [
+        0.0,
+        0.02654609865956
+      ],
+      [
+        0.06997879165081,
+        0.00885748433906
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.035,
+        0.00884869955319
+      ],
+      [
+        0.0,
+        0.04349242404918
+      ],
+      [
+        0.03497879165081,
+        0.02335495902211
+      ],
+      [
+        0.0,
+        0.06262334111729
+      ],
+      [
+        0.035,
+        0.0558744470391
+      ],
+      [
+        0.06997879165081,
+        0.02088323182497
+      ],
+      [
+        0.03497879165081,
+        0.03538070650802
+      ],
+      [
+        0.18006874781989,
+        0.297
+      ],
+      [
+        0.13002291593996,
+        0.198
+      ],
+      [
+        0.10502635435761,
+        6.362504757e-05
+      ],
+      [
+        0.13003170072583,
+        0.09902120834919
+      ],
+      [
+        0.21,
+        0.25349242404917
+      ],
+      [
+        0.21,
+        0.297
+      ],
+      [
+        0.20002291593996,
+        0.28249747468306
+      ],
+      [
+        0.16503170072583,
+        0.18351868303225
+      ],
+      [
+        0.21,
+        0.105
+      ],
+      [
+        0.21,
+        0.17603940933802
+      ],
+      [
+        0.17500878478587,
+        0.09370101146186
+      ],
+      [
+        0.14000878478587,
+        0.03502120834919
+      ],
+      [
+        0.17500878478587,
+        0.14319848614492
+      ],
+      [
+        0.21,
+        0.0
+      ],
+      [
+        0.21,
+        0.02654609865956
+      ],
+      [
+        0.10506362504757,
+        2.635435761e-05
+      ],
+      [
+        0.17502120834919,
+        0.00885748433906
+      ],
+      [
+        0.14002120834919,
+        8.78478587e-06
+      ],
+      [
+        0.21,
+        0.04349242404918
+      ],
+      [
+        0.17502120834919,
+        0.02335495902211
+      ],
+      [
+        0.21,
+        0.06262334111729
+      ],
+      [
+        0.175,
+        0.0558744470391
+      ],
+      [
+        0.14002120834919,
+        0.02088323182497
+      ],
+      [
+        0.17502120834919,
+        0.03538070650802
+      ]
+    ],
+    "spatial_xyz_m": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.28794694769653995,
+        0.0,
+        -0.0727705662493157
+      ],
+      [
+        0.30634019781936983,
+        4.596635086681614e-18,
+        9.961704016458988e-06
+      ],
+      [
+        0.19809571517197022,
+        1.5322116955605422e-18,
+        -0.02425353484843308
+      ],
+      [
+        6.814296219272743e-05,
+        1.6137389845405751e-21,
+        9.961704016936421e-06
+      ],
+      [
+        0.1021361135938534,
+        1.5327496085553634e-18,
+        6.641136010972815e-06
+      ],
+      [
+        0.31367391556245966,
+        0.029018897999990065,
+        9.961704016445139e-06
+      ],
+      [
+        0.2714925226442231,
+        0.03967906950866872,
+        9.961704016445139e-06
+      ],
+      [
+        0.297168878675352,
+        0.022899322502885244,
+        9.961704016449765e-06
+      ],
+      [
+        0.19263362114192864,
+        0.013226356502888557,
+        9.961704016453103e-06
+      ],
+      [
+        0.20497529983108548,
+        -5.540010015963203e-19,
+        9.961704016459106e-06
+      ],
+      [
+        0.06834781426442436,
+        -1.8412908753728407e-19,
+        6.641136010971388e-06
+      ],
+      [
+        0.1439661288249839,
+        -6.95912775342824e-18,
+        -0.03638342687472042
+      ],
+      [
+        0.11631380955202253,
+        -2.504376251674852e-18,
+        -0.012124488390234653
+      ],
+      [
+        0.15884532181249963,
+        0.013226356502888554,
+        9.961704016455413e-06
+      ],
+      [
+        6.814296219273866e-05,
+        -1.6137389846190652e-21,
+        9.961704016455147e-06
+      ],
+      [
+        0.1083037176407511,
+        -5.1682833624418535e-18,
+        9.961704016455584e-06
+      ],
+      [
+        0.03612395353431339,
+        -1.723299033808766e-18,
+        6.641136010970231e-06
+      ],
+      [
+        0.1017994259533222,
+        -9.092538590472681e-18,
+        -0.025726967865919718
+      ],
+      [
+        0.0700343811980243,
+        -4.753607317638172e-18,
+        -0.008572335387301087
+      ],
+      [
+        0.11245588496212416,
+        0.016429773301730403,
+        9.961704016459016e-06
+      ],
+      [
+        0.0736092485216877,
+        0.0054765911005751865,
+        9.961704016458886e-06
+      ],
+      [
+        0.12225662662390496,
+        3.3399267480887667e-18,
+        9.961704016455562e-06
+      ],
+      [
+        0.0887409184829629,
+        -1.2064003351131594e-18,
+        -0.012124488390234653
+      ],
+      [
+        0.04077492319536475,
+        1.1149226550140503e-18,
+        6.641136010969415e-06
+      ],
+      [
+        0.07826021818273907,
+        0.00547659110057518,
+        9.961704016450788e-06
+      ],
+      [
+        0.30634019781936983,
+        -4.596635086681407e-18,
+        9.961704012987686e-06
+      ],
+      [
+        0.19809571517197022,
+        -1.5322116955605422e-18,
+        -0.02425353484843308
+      ],
+      [
+        6.814296219274455e-05,
+        -1.6137389845121913e-21,
+        9.961704016455147e-06
+      ],
+      [
+        0.1021361135938534,
+        -1.5327496085553634e-18,
+        6.641136010971388e-06
+      ],
+      [
+        0.27149252264422097,
+        -0.03967906950866687,
+        9.961704016445139e-06
+      ],
+      [
+        0.31367391556245966,
+        -0.029018897999990065,
+        9.961704016445139e-06
+      ],
+      [
+        0.2971688786753521,
+        -0.022899322502885244,
+        9.961704016449765e-06
+      ],
+      [
+        0.19263362114192864,
+        -0.013226356502888554,
+        9.9617040164531e-06
+      ],
+      [
+        0.14396612882498386,
+        6.95912775342824e-18,
+        -0.036383426874720425
+      ],
+      [
+        0.20497529983108545,
+        5.540010015963195e-19,
+        9.961704016459016e-06
+      ],
+      [
+        0.11633652387275233,
+        2.50383833868003e-18,
+        -0.012121167822229164
+      ],
+      [
+        0.04801142392905778,
+        2.3191713381479247e-18,
+        -0.012124488390234651
+      ],
+      [
+        0.15884532181249963,
+        -0.013226356502888557,
+        9.961704016455415e-06
+      ],
+      [
+        0.1017994259533222,
+        9.092538590472681e-18,
+        -0.025726967865919718
+      ],
+      [
+        0.10830371764075108,
+        5.168283362441852e-18,
+        9.961704016459016e-06
+      ],
+      [
+        6.814296219246162e-05,
+        1.6137389847308963e-21,
+        9.96170401569404e-06
+      ],
+      [
+        0.07005709551875412,
+        4.754145230632992e-18,
+        -0.008569014819295602
+      ],
+      [
+        0.033955856305170555,
+        3.031384109819048e-18,
+        -0.00857233538730109
+      ],
+      [
+        0.11245588496212482,
+        -0.016429773301725834,
+        9.961704016459016e-06
+      ],
+      [
+        0.07360924852168768,
+        -0.005476591100575186,
+        9.961704016458886e-06
+      ],
+      [
+        0.12225662662390495,
+        -3.3399267480886773e-18,
+        9.961704016154119e-06
+      ],
+      [
+        0.08874091848296288,
+        1.20640033511316e-18,
+        -0.012124488390234658
+      ],
+      [
+        0.04077492319536475,
+        -1.1149226550140503e-18,
+        6.641136010969076e-06
+      ],
+      [
+        0.07826021818273905,
+        -0.0054765911005751795,
+        9.961704016450788e-06
+      ]
+    ],
+    "triangles": [
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        3,
+        2,
+        0
+      ],
+      [
+        5,
+        0,
+        2
+      ],
+      [
+        5,
+        2,
+        4
+      ],
+      [
+        5,
+        4,
+        0
+      ],
+      [
+        8,
+        2,
+        6
+      ],
+      [
+        8,
+        6,
+        7
+      ],
+      [
+        8,
+        7,
+        2
+      ],
+      [
+        9,
+        2,
+        7
+      ],
+      [
+        9,
+        7,
+        4
+      ],
+      [
+        9,
+        4,
+        2
+      ],
+      [
+        11,
+        0,
+        4
+      ],
+      [
+        11,
+        4,
+        10
+      ],
+      [
+        11,
+        10,
+        0
+      ],
+      [
+        13,
+        0,
+        10
+      ],
+      [
+        13,
+        10,
+        12
+      ],
+      [
+        13,
+        12,
+        0
+      ],
+      [
+        14,
+        4,
+        7
+      ],
+      [
+        14,
+        7,
+        10
+      ],
+      [
+        14,
+        10,
+        4
+      ],
+      [
+        17,
+        0,
+        15
+      ],
+      [
+        17,
+        15,
+        16
+      ],
+      [
+        17,
+        16,
+        0
+      ],
+      [
+        19,
+        0,
+        16
+      ],
+      [
+        19,
+        16,
+        18
+      ],
+      [
+        19,
+        18,
+        0
+      ],
+      [
+        21,
+        15,
+        20
+      ],
+      [
+        21,
+        20,
+        16
+      ],
+      [
+        21,
+        16,
+        15
+      ],
+      [
+        23,
+        0,
+        12
+      ],
+      [
+        23,
+        12,
+        22
+      ],
+      [
+        23,
+        22,
+        0
+      ],
+      [
+        24,
+        0,
+        22
+      ],
+      [
+        24,
+        22,
+        15
+      ],
+      [
+        24,
+        15,
+        0
+      ],
+      [
+        25,
+        22,
+        20
+      ],
+      [
+        25,
+        20,
+        15
+      ],
+      [
+        25,
+        15,
+        22
+      ],
+      [
+        27,
+        26,
+        1
+      ],
+      [
+        27,
+        1,
+        0
+      ],
+      [
+        27,
+        0,
+        26
+      ],
+      [
+        29,
+        26,
+        0
+      ],
+      [
+        29,
+        0,
+        28
+      ],
+      [
+        29,
+        28,
+        26
+      ],
+      [
+        32,
+        30,
+        31
+      ],
+      [
+        32,
+        31,
+        26
+      ],
+      [
+        32,
+        26,
+        30
+      ],
+      [
+        33,
+        30,
+        26
+      ],
+      [
+        33,
+        26,
+        28
+      ],
+      [
+        33,
+        28,
+        30
+      ],
+      [
+        36,
+        34,
+        35
+      ],
+      [
+        36,
+        35,
+        28
+      ],
+      [
+        36,
+        28,
+        34
+      ],
+      [
+        37,
+        34,
+        28
+      ],
+      [
+        37,
+        28,
+        0
+      ],
+      [
+        37,
+        0,
+        34
+      ],
+      [
+        38,
+        35,
+        30
+      ],
+      [
+        38,
+        30,
+        28
+      ],
+      [
+        38,
+        28,
+        35
+      ],
+      [
+        42,
+        39,
+        40
+      ],
+      [
+        42,
+        40,
+        41
+      ],
+      [
+        42,
+        41,
+        39
+      ],
+      [
+        43,
+        39,
+        41
+      ],
+      [
+        43,
+        41,
+        0
+      ],
+      [
+        43,
+        0,
+        39
+      ],
+      [
+        45,
+        40,
+        44
+      ],
+      [
+        45,
+        44,
+        41
+      ],
+      [
+        45,
+        41,
+        40
+      ],
+      [
+        47,
+        46,
+        34
+      ],
+      [
+        47,
+        34,
+        0
+      ],
+      [
+        47,
+        0,
+        46
+      ],
+      [
+        48,
+        46,
+        0
+      ],
+      [
+        48,
+        0,
+        41
+      ],
+      [
+        48,
+        41,
+        46
+      ],
+      [
+        49,
+        44,
+        46
+      ],
+      [
+        49,
+        46,
+        41
+      ],
+      [
+        49,
+        41,
+        44
+      ]
+    ]
+  }
+}

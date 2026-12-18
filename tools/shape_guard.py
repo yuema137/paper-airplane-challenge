@@ -1,14 +1,18 @@
-"""Shape-eligibility review check for community entries.
+"""Mechanical shape-eligibility check for community entries.
 
 The flight model treats the folded paper as thin lifting surfaces. Shapes far
 outside that range (thick narrow stacks, compact packets, crumpled balls and
-tubes) are held for review instead of being scored automatically. The check is
-not a judgement on whether a design "looks like a plane": flat sheets, V folds
-and a sheet folded once lengthwise (a closed V) are all eligible.
+tubes) are ineligible: a design with any flag below is not ranked. The rule is
+deterministic and involves no human judgement. It is not a test of whether a
+design "looks like a plane": flat sheets, V folds and a sheet folded once
+lengthwise (a closed V) are all eligible.
 
 Geometry comes from the evaluator's own fold replay (the same path used by
 kit/evaluate.py and tools/surface_guard.py). Every paper layer counts by area.
 No flight is run and no score is changed.
+
+Exit status: 0 eligible, 3 ineligible (one or more flags), 1 unresolved (the
+design could not be replayed; it is not ranked either).
 """
 import numpy as np
 from scipy.spatial import ConvexHull
@@ -16,7 +20,10 @@ from scipy.spatial import ConvexHull
 # Thresholds (lengths in mm, areas in mm^2).
 MIN_HULL_MM2 = 210 * 297 / 3     # 207.9 cm^2, one third of one face of A4
 MIN_WIDTH_MM = 35.0
-MIN_WIDTH_TO_LENGTH = 0.19
+# A flat strip a quarter of the A4 width (52.5 x 297 mm, ratio 0.1768) must stay
+# slender; an ordinary Basic Dart (50.39 x 267.97 mm, ratio 0.1881) must not.
+# 0.18 sits between them and leaves the dart a 2.2 mm (4.3%) margin.
+MIN_WIDTH_TO_LENGTH = 0.18
 MAX_DEPTH_TO_WIDTH = 0.8
 MAX_ROUND_ALIGNMENT = 0.55
 
@@ -24,13 +31,13 @@ FLAGS = {
     'compact envelope': 'convex-hull area of the paper mid-surface below 207.9 cm^2 '
                         '(a flat sheet counts both faces: twice its planar hull area)',
     'small': 'area-weighted equivalent width below 35 mm',
-    'slender': 'equivalent width below 0.19 x equivalent length',
+    'slender': 'equivalent width below 0.18 x equivalent length',
     'round section': 'depth above 0.8 x width and largest eigenvalue of the '
                      'area-weighted mean n n^T at most 0.55 (scattered surface normals)',
 }
 
-HOLD = ('Held for review: this shape is outside the thin-wing range of the flight model. '
-        'It is not scored on the leaderboard until a maintainer has reviewed it.')
+INELIGIBLE = ('Ineligible: this shape is outside the thin-wing range of the flight model. '
+              'It is not ranked on the leaderboard.')
 
 
 def geometry(t):
@@ -74,11 +81,11 @@ def geometry(t):
 
 
 def verdict(metrics, digest):
-    held = bool(metrics['flags'])
-    return dict(status='held-for-review' if held else 'eligible', source_sha256=digest,
+    flagged = bool(metrics['flags'])
+    return dict(status='ineligible' if flagged else 'eligible', source_sha256=digest,
                 geometry=metrics, reasons=[FLAGS[f] for f in metrics['flags']],
-                leaderboard='not scored until reviewed' if held else 'may be scored',
-                note=HOLD if held else 'Within the shape range of the thin-wing flight model.')
+                leaderboard='not ranked' if flagged else 'may be ranked',
+                note=INELIGIBLE if flagged else 'Within the shape range of the thin-wing flight model.')
 
 
 def replay_geometry(session, source):
@@ -122,7 +129,7 @@ if __name__ == '__main__':
         result = inspect_designs([args.design])[0]
     except Exception as exc:
         print(json.dumps(dict(status='unresolved', reason=str(exc), score_m=None,
-                              leaderboard='not scored until reviewed'), indent=2))
+                              leaderboard='not ranked'), indent=2))
         raise SystemExit(1)
     print(json.dumps(result, allow_nan=False, indent=2))
     if result['status'] != 'eligible':

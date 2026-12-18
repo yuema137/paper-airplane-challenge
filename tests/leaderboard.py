@@ -12,9 +12,8 @@ example=dict(issue=1,name='Test #01',author='test',verified=True,speed=15,elevat
 new=records(data,[example])
 assert len(new)==10 and new[0][0]==110 and new[1:]==ref[:9]
 assert records(data,[dict(example,distances=[1]*5)])==ref
-assert records(data,[dict(example,shape_check='cleared-after-review')])==new
 assert records(data,[dict(example,distances=[ref[-1][0]]*5)])==ref
-for bad in (dict(shape_check='held-for-review'),dict(shape_check=None),dict(verified=False),dict(distances=[150]*4),dict(kit_sha256='old'),dict(distances=[float('nan')]*5)):
+for bad in (dict(shape_check='ineligible'),dict(shape_check='cleared-after-review'),dict(shape_check='held-for-review'),dict(shape_check=None),dict(verified=False),dict(distances=[150]*4),dict(kit_sha256='old'),dict(distances=[float('nan')]*5)):
     try:records(data,[dict(example,**bad)])
     except ValueError:continue
     raise AssertionError(bad)
@@ -23,7 +22,7 @@ tie=render(records(data,[dict(example,distances=[ref[0][0]-.049]*5)])).splitline
 assert tie[2].startswith('| 🥇 |') and tie[3].startswith('| 🥇 |') and tie[4].startswith('| 🥉 |')
 apart=render(records(data,[dict(example,distances=[ref[0][0]-.051]*5)])).splitlines()
 assert apart[3].startswith('| 🥈 |')
-print('Top 10, new leader, cutoff, ties, incomplete and unverified records passed.')
+print('Top 10, new leader, cutoff, ties, ineligible, incomplete and unverified records passed.')
 
 assert 'docs/inputs/' not in render(ref)
 assert render(ref).count('.pdf)') == 10
