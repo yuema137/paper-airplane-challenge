@@ -59,8 +59,9 @@ def _proxy(shape,components,groups,engine,span_divisions):
  face_groups=[]
  for tri in xyz[faces]:
   n=np.cross(tri[1]-tri[0],tri[2]-tri[0]);n/=np.linalg.norm(n)
-  if n[np.argmax(abs(n))]<0:n=-n
-  d=float(n@tri[0]);face_groups.append(next(i for i,g in enumerate(groups)if np.linalg.norm(g['n']-n)<1e-8 and abs(g['d']-d)<1e-8))
+  index=engine.connect_shape.__globals__['plane_of'](groups,n,tri[0])
+  if index is None:raise ValueError('triangle outside every plane group')
+  face_groups.append(index)
  tri=np.array(xyz[faces],copy=True);original=tri.copy();uvtri=uv[faces].reshape(-1,2)
  for component in components:
   if len(component)==1:continue

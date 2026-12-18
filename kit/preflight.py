@@ -15,7 +15,7 @@ def check():
   name,version=line.split('==');actual=importlib.metadata.version(name)
   if actual!=version:raise ValueError('Dependency mismatch: '+name)
   deps.append(dict(package=name,version=actual))
- return dict(status='ready',version='paper-airplanes-v0.1',checked_files=len(rows),dependencies=deps)
+ return dict(status='ready',version='paper-airplanes-v1.0',checked_files=len(rows),dependencies=deps)
 if __name__=='__main__':
  try:print(json.dumps(check(),indent=2))
  except Exception as e:print(json.dumps(dict(status='not-ready',reason=str(e)),indent=2));raise SystemExit(1)

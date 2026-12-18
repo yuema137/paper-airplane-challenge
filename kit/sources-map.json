@@ -2,7 +2,7 @@
   "schema": "paper-v01-source-map-v1",
   "project_credit": "Yue Ma, with AI assistance",
   "reference_designs_are_originality_claims": false,
-  "scope": "Fifteen reference launch entries across nine fold guides, retained from the prior review presentation. Flight scoring must use the v0.1 evaluator.",
+  "scope": "Fifteen reference launch entries across nine fold guides, retained from the prior review presentation. Flight scoring must use the v1.0 evaluator.",
   "entries": [
     {
       "key": "basic-30",

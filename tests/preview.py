@@ -6,8 +6,8 @@ site=root/'docs'
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 data=json.loads((site/'results.json').read_text())
-assert data['version']=='0.1' and not data['intake'] and not data['partial']
-pack=site/'paper-airplanes-v0.1.zip'
+assert data['version']=='1.0' and not data['intake'] and not data['partial']
+pack=site/'paper-airplanes-v1.0.zip'
 assert digest(pack)==data['competition_kit_sha256']
 with zipfile.ZipFile(pack)as z:
     for f in z.namelist():
@@ -24,4 +24,4 @@ for key,r in records.items():
         hits=[t['trial'] for t in d['trials'] if t['target_met']]
         assert hits==d['hit_trials']
         assert (name in r['badges'])==d['awarded']==(not d['pilot'] and len(hits)>=(5 if d['stability_required'] else 1))
-print('Verified v0.1 kit, 9 designs, 15 settings and 75 reference flights.')
+print('Verified v1.0 kit, 9 designs, 15 settings and 75 reference flights.')

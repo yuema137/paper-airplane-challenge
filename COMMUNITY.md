@@ -31,6 +31,8 @@ Run `python tools/shape_guard.py design.json` in the kit environment and compare
 
 **A held design is not scored on the leaderboard until reviewed.** The reviewer posts the shape-check output on the issue, examines the flight for physically implausible behaviour, and records the decision in `shape_check`: `eligible` (no flags) or `cleared-after-review`. `tools/leaderboard.py` rejects any other value. The v1.0 evaluator models stack-thickness drag (edge and axial drag on folded stacks), so a held shape is not excluded automatically: each is reviewed case by case, and it is ranked only once a reviewer records `cleared-after-review`.
 
+**Flight-validity diagnostic (advisory only).** The v1.0 evaluator reports `model_validity` in `result.json`, and `tools/ranking.py` records the same fractions for the 10 ranking draws in `ranking.json`: the fraction of each flight's time with body angle of attack above 20° or with mostly spanwise flow, where the thin-wing section model is outside its intended range. Reviewers may quote it on the issue for information. It never holds, unranks or changes a score. Shape eligibility (`tools/shape_guard.py`) is the only hold mechanism.
+
 ### Check the wing area before accepting a result
 
 When folded layers lie on top of one another, their mass counts separately but their shared aerodynamic surface counts once. In a 45° wingtip test, v0.1 counted 37.25 mm² of coplanar layers twice on one side; the v1.0 evaluator counts it once. The [supplemental surface check](https://github.com/yuema137/paper-airplane-challenge/blob/main/tools/surface_guard.py) remains an independent cross-check: it compares each plane's paper footprint with the aerodynamic strips and checks for overlaps and gaps. This works for asymmetric designs too.

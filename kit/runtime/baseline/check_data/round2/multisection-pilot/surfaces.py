@@ -33,6 +33,17 @@ def normalize(xyz,uv,faces):
  properties=layer_properties(uv,xyz,faces,.080,110e-6);center=np.array(properties['center_m']);B=intrinsic_frame(xyz,uv,faces,center)
  return (xyz-center)@B,properties,center,B
 
+def plane_of(groups,n,point):
+ """v1.0: orientation-independent coplanarity test against existing groups.
+ A triangle belongs to a group when its unit normal is parallel or antiparallel
+ to the group normal and its vertex lies on the group plane, both within 1e-8.
+ The sign convention of the first triangle no longer matters, so roundoff in
+ the largest-component sign rule (e.g. at exactly 45 degrees) cannot split one
+ physical plane into two groups and count its area twice."""
+ for i,g in enumerate(groups):
+  if np.linalg.norm(np.cross(g['n'],n))<1e-8 and abs(float(g['n']@point)-g['d'])<1e-8:return i
+ return None
+
 def planar_groups(xyz,faces):
  groups=[]
  for face in faces:
@@ -40,9 +51,9 @@ def planar_groups(xyz,faces):
   if size<1e-14:raise ValueError('degenerate triangle')
   n/=size
   if n[np.argmax(abs(n))]<0:n=-n
-  d=float(n@t[0]);match=next((g for g in groups if np.linalg.norm(g['n']-n)<1e-8 and abs(g['d']-d)<1e-8),None)
-  if match is None:match=dict(n=n,d=d,triangles=[]);groups.append(match)
-  match['triangles'].append(t)
+  i=plane_of(groups,n,t[0])
+  if i is None:groups.append(dict(n=n,d=float(n@t[0]),triangles=[]));i=len(groups)-1
+  groups[i]['triangles'].append(t)
  return groups
 
 def line_intervals(poly,v,umin,umax):

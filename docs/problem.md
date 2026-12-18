@@ -52,6 +52,10 @@ The [shape check](https://github.com/yuema137/paper-airplane-challenge/blob/main
 
 Run `python tools/shape_guard.py design.json` in the kit environment. A held design is not scored on the leaderboard until a maintainer has reviewed it. The v1.0 evaluator models stack-thickness drag on the edges and ends of folded stacks, so held shapes are reviewed case by case rather than excluded outright.
 
+### Flight-validity diagnostic (advisory only)
+
+The v1.0 evaluator also reports `model_validity` in `result.json`: for each flight, the fraction of flight time with body angle of attack above 20° or with mostly spanwise flow (more than 60° of sweep over more than half the planform), where the thin-wing section model is outside its intended range. This diagnostic is reported for information only. It never holds, unranks or changes a score. Shape eligibility (`tools/shape_guard.py`) is the only hold mechanism.
+
 ## Try it for real
 
 Real folding and flight tests are encouraged. Publish your exact instructions and settings so others can reproduce them. Clearly identify physical measurements and simulation scores.

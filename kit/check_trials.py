@@ -10,7 +10,7 @@ P=Path(__file__).resolve().parent
 KIT=P/'runtime/baseline'
 VERSION='gaussian-5-v1';SEED='openphysics-paper-airplane/preview-01';N=5
 PROTOCOL_SHA='d864db5b06d57dc66a246a56648dec75cb4efb033b2317f714095093b36128cc'
-MODEL='a4-section-angle-shared-span-v6-100s-350k-next26'
+MODEL='a4-paper-v1.0-stack-drag-100s-350k'
 class InvalidTrials(ValueError):pass
 def need(ok,message):
  if not ok:raise InvalidTrials(message)

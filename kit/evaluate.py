@@ -7,6 +7,7 @@ from preflight import check as preflight
 from check_trials import check
 from protocol import draw,N,VERSION,SEED
 from warm_session import ReplaySession,write,digest
+from validity import assess as assess_validity
 
 def evaluate(source,output):
  preflight();source=Path(source);output=Path(output).resolve()
@@ -18,7 +19,7 @@ def evaluate(source,output):
  if len(source_bytes)>4_000_000:raise ValueError('Input exceeds 4 MB')
  output.mkdir(parents=True)
  staged=output/'source.json';staged.write_bytes(source_bytes)
- result=dict(schema='paper-airplanes:result-v0.1',status='running',protocol=VERSION,trial_count=N,model='origin-grid1nm-simplification8nm',source_sha256=hashlib.sha256(source_bytes).hexdigest(),score_m=None,distances_m=None)
+ result=dict(schema='paper-airplanes:result-v1.0',status='running',protocol=VERSION,trial_count=N,model='origin-grid1nm-simplification8nm',source_sha256=hashlib.sha256(source_bytes).hexdigest(),score_m=None,distances_m=None)
  write(output/'result.json',result);started=time.monotonic()
  try:
   session=ReplaySession(ROOT/'runtime/baseline',adapter=ROOT/'origin_adapter.py',font_cache=output/'font-cache')
@@ -33,10 +34,11 @@ def evaluate(source,output):
    if profile['status']!='completed-exploratory-flight' or profile['returncode']!=0:raise ValueError('Flight incomplete: '+str(i+1))
    print(json.dumps(dict(trial=i+1,status=profile['status'],distance_m=profile['distance_m'])),flush=True)
   verified=check(staged,trials);write(output/'verification.json',verified)
+  validity=assess_validity(trials);write(output/'validity.json',validity)
   os.environ['PAPER_AIRPLANE_KIT']=str(ROOT/'runtime/baseline')
   path=ROOT/'awards/awards.py';spec=importlib.util.spec_from_file_location('_five_awards',path);awards=importlib.util.module_from_spec(spec);spec.loader.exec_module(awards)
   badges=awards.score(trials);write(output/'awards.json',badges)
-  result.update(status='complete',score_m=verified['mean_distance_m'],distances_m=verified['distances_m'],awarded=badges['awarded'])
+  result.update(status='complete',score_m=verified['mean_distance_m'],distances_m=verified['distances_m'],awarded=badges['awarded'],model_validity=dict(outside_validity_fractions=[f['outside_validity_fraction']for f in validity['flights']],high_alpha_fractions=[f['high_alpha_fraction']for f in validity['flights']],spanwise_flow_fractions=[f['spanwise_flow_fraction']for f in validity['flights']],mean_outside_validity_fraction=validity['mean_outside_validity_fraction']),advisory=validity['advisory'])
  except Exception as e:
   result.update(status=result['status'] if result['status']=='invalid-input' else 'unresolved',reason=type(e).__name__+': '+str(e))
  finally:

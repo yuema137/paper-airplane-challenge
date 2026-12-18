@@ -5,7 +5,7 @@ from pathlib import Path
 import sys,copy,numpy as np,aerosandbox as asb
 P=Path(__file__).resolve().parent;sys.path[:0]=[str(P.parent/'partition-repair-v4'),str(P.parents[1])]
 from chained_model import ChainedPlanarWing
-from surfaces import planar_groups
+from surfaces import planar_groups,plane_of
 TOL=2e-8
 class ConnectedWing(ChainedPlanarWing):
  def __init__(self,*args,section_frames,chord_axes,**kwargs):
@@ -31,8 +31,8 @@ class SharedCreases:
   xyz=np.asarray(shape['midsurface_xyz']);uv=np.asarray(shape['material_uv']);faces=np.asarray(shape['faces']);groups=planar_groups(xyz,faces);self.edges=[]
   for face in faces:
    t=xyz[face];n=np.cross(t[1]-t[0],t[2]-t[0]);n/=np.linalg.norm(n)
-   if n[np.argmax(abs(n))]<0:n=-n
-   d=float(n@t[0]);plane=next(i for i,g in enumerate(groups)if np.linalg.norm(g['n']-n)<1e-8 and abs(g['d']-d)<1e-8)
+   plane=plane_of(groups,n,t[0])
+   if plane is None:raise ValueError('triangle outside every plane group')
    for a,b in [(0,1),(1,2),(2,0)]:self.edges.append(dict(plane=plane,u=uv[face[[a,b]]],x=xyz[face[[a,b]]]))
  def coverage(self,p1,p2,le,te):
   direction=te-le;length=np.linalg.norm(direction)

@@ -65,7 +65,7 @@ if __name__ == '__main__':
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args()
     data=json.loads((ROOT/'docs/results.json').read_text())
-    if hashlib.sha256((ROOT/'docs/paper-airplanes-v0.1.zip').read_bytes()).hexdigest()!=data['competition_kit_sha256']:
+    if hashlib.sha256((ROOT/'docs/paper-airplanes-v1.0.zip').read_bytes()).hexdigest()!=data['competition_kit_sha256']:
         raise ValueError('Evaluator hash differs')
     from stunts import render_stunts
     community=json.loads((ROOT/'community-results.json').read_text())

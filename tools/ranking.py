@@ -96,8 +96,31 @@ def audit(output):
         result['reason'] = type(e).__name__ + ': ' + str(e)
     else:
         result.update(status='ranked', distances_m=distances, mean_m=math.fsum(distances) / N)
+    result['model_validity'] = validity(output)
     write(output / 'ranking.json', result)
     return result
+
+
+def validity(output):
+    """Advisory model-validity fractions for the ranking draws (kit/validity.py).
+
+    Reported for information only. They never hold, unrank or change a score;
+    shape eligibility (tools/shape_guard.py) is the only hold mechanism.
+    """
+    sys.path.insert(0, str(KIT))
+    import validity as kit_validity
+    flights = []
+    try:
+        for b in range(N // BLOCK):
+            flights.extend(kit_validity.assess(Path(output) / f'block-{b}')['flights'])
+    except Exception as e:
+        return dict(status='unavailable', reason=type(e).__name__ + ': ' + str(e), advisory=kit_validity.ADVISORY_NOTE)
+    return dict(version=kit_validity.VERSION,
+                outside_validity_fractions=[f['outside_validity_fraction'] for f in flights],
+                high_alpha_fractions=[f['high_alpha_fraction'] for f in flights],
+                spanwise_flow_fractions=[f['spanwise_flow_fraction'] for f in flights],
+                mean_outside_validity_fraction=math.fsum(f['outside_validity_fraction'] for f in flights) / len(flights),
+                advisory=kit_validity.ADVISORY_NOTE)
 
 
 def t975(df):

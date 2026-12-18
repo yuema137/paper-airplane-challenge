@@ -9,7 +9,7 @@ import hashlib
 import inspect
 import textwrap
 
-VERSION = 'research-section-plane-atan2-v1'
+VERSION = 'paper-v1.0-section-plane-atan2-yawed-ar'
 EPS_SPEED_M_S = 1e-9
 
 
@@ -25,6 +25,23 @@ def install(engine):
             # projection. Its load vanishes when that projected flow vanishes.
             vel_x_section = np.dot(vel_vector_g, xg_local, manual=True)
             vel_z_section = np.dot(vel_vector_g, zg_local, manual=True)
+            # v1.0 yawed-wing aspect ratio. The finite-wing factors (lift-slope
+            # ratio and induced drag) use the width of the planform seen normal
+            # to the in-plane flow, sqrt((b cos(yaw))^2 + (c' sin(yaw))^2) with
+            # c' = min(MAC, b), instead of the geometric span b. At zero yaw this
+            # is the upstream value; it never exceeds b; in flow along the span
+            # it tends to the slender-wing value c'^2/S.
+            vel_y_section = np.dot(vel_vector_g, yg_local, manual=True)
+            inplane_speed = np.sqrt(vel_x_section**2 + vel_y_section**2 + 1e-18)
+            yaw_cos = np.sqrt(vel_x_section**2 + 1e-18) / inplane_speed
+            yaw_sin = np.sqrt(vel_y_section**2 + 1e-18) / inplane_speed
+            AR_yawed = ((span_effective * yaw_cos)**2 + (np.minimum(wing_MAC, span_effective) * yaw_sin)**2) / area_effective
+            AR_3D_factor = aerolib.CL_over_Cl(
+                aspect_ratio=AR_yawed,
+                mach=mach,
+                sweep=wing_sweep,
+                Cl_is_compressible=True,
+            )
             section_speed_squared = vel_x_section**2 + vel_z_section**2
             vel_mag_g = np.sqrt(section_speed_squared + 1e-18)
             vel_vector_g = [vel_x_section * xg_local[i] +
@@ -50,6 +67,9 @@ def install(engine):
             D_direction_g = vel_dir_g
 
 ''' + new[b:]
+    marker = 'sect_CDi = sect_CL**2 / (np.pi * AR_effective * oswalds_efficiency)'
+    assert new.count(marker) == 1
+    new = new.replace(marker, 'sect_CDi = sect_CL**2 / (np.pi * AR_yawed * oswalds_efficiency)')
     new = new.replace('np.arcsin(vel_dir_dot_quarter_chord_dir)',
                       'np.arcsin(np.clip(vel_dir_dot_quarter_chord_dir, -1, 1))')
     namespace = dict(method.__globals__)

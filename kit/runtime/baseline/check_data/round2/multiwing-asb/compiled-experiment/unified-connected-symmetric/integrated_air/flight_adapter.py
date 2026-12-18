@@ -7,9 +7,10 @@ from pathlib import Path
 import hashlib
 import importlib.util
 
-VERSION='research-combined-section-angle-shared-span-v6-flight-1'
-SOURCES={'section_angle.py':'d8587d55cb2a40a24b7c92a86f0044cff2190f9c31e808d5a49c572f57faf275',
-         'trim_v6.py':'14c42f4e64a388bb1b22445ea33b34abc40259b895c2a1dd83540aaea1d47ebb'}
+VERSION='paper-v1.0-section-angle-shared-span-v6-stack-drag'
+SOURCES={'section_angle.py':'da26a5135d5a7f8ada060d1fd313459c715522a30ddb346606f2010a9231b2ee',
+         'trim_v6.py':'23f310f74dea7d1e04c6363604c2f1b9da7ec6b713cfaa37fdc1194afd3675ef',
+         'stack_drag.py':'5620b406f7e617c083da203c36b8514bda2f401b98c58291de85eeb7bf73068d'}
 
 def _load(filename):
     path=Path(__file__).resolve().parent/'flight_sources'/filename
@@ -45,6 +46,25 @@ def install(engine, *, full_merge_deg=.25, separate_deg=3., max_edges=6, span_di
                      [cell.cell_contents for cell in engine.compile_shape.__closure__]))
     if closure.get('original_compile')is not angle_compile:
         raise AssertionError('Trim compilation bypasses the angle correction')
+    # v1.0: add spanwise skin friction and blunt stack-edge drag (stack_drag.py).
+    # The section-model function is unchanged; the added terms use the actual
+    # registered geometry (not the near-coplanar proxies) and are summed once.
+    drag=_load('stack_drag.py');trim_compile=engine.compile_shape
+    drag_records=[]
+    def compile_shape(shape):
+        import time
+        import casadi as ca
+        import aerosandbox as asb
+        started=time.monotonic();section,_=trim_compile(shape)
+        groups=engine.connect_shape.__globals__['planar_groups'](shape['midsurface_xyz'],shape['faces'])
+        factory=lambda u:asb.OperatingPoint(atmosphere=asb.Atmosphere(altitude=0,temperature_deviation=10),velocity=u[0],alpha=u[1],beta=u[2],p=u[3],q=u[4],r=u[5])
+        extra,summary=drag.build_function(groups,shape['properties']['center_m'],factory)
+        u=ca.MX.sym('state',6)
+        fn=ca.Function('paper_v1_FM',[u],[section(u)+extra(u)])
+        drag_records.append(summary)
+        return fn,time.monotonic()-started
+    engine.compile_shape=compile_shape
+    audit['stack_drag']=drag_records
     audit['trim_version']=audit['version'];audit['version']=VERSION
     audit.update(research_only=True,install_order=['section-plane-angle','trim-shared-span-v6'],
                  angle_audit=angle_audit,frozen_source_sha256=dict(SOURCES),

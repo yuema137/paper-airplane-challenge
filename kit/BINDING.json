@@ -1,5 +1,5 @@
 {
-  "version": "paper-airplanes-v0.1",
+  "version": "paper-airplanes-v1.0",
   "protocol": "gaussian-5-v1",
   "trial_count": 5,
   "sampling_seed": "openphysics-paper-airplane/preview-01",
@@ -22,5 +22,13 @@
   "old_reference_scores_included": false,
   "maximum_flight_time_s": 100,
   "maximum_aerodynamic_calls": 350000,
-  "maximum_aerodynamic_wall_s": 2700
+  "maximum_aerodynamic_wall_s": 2700,
+  "aerodynamic_model": "a4-paper-v1.0-stack-drag-100s-350k",
+  "added_drag": {
+    "skin_friction": "flat-plate Cf=max(1.328/sqrt(Re),0.074/Re^0.2-1742/Re) on the spanwise tangential flow, wetted area twice the footprint",
+    "edge_drag": "0.5*rho*(C_pair/2)*|v_n|*v_n per exposed edge face of real stack height, C_pair=1.0",
+    "paper_thickness_m": 0.00011
+  },
+  "coplanar_grouping": "orientation-independent (parallel or antiparallel normal within 1e-8 and point on plane within 1e-8 m)",
+  "model_validity": "advisory only: fraction of flight time outside section-model validity (|alpha_b|>20 deg or spanwise-dominant flow beyond 60 deg sweep), reported for information; never holds, unranks or changes a score"
 }

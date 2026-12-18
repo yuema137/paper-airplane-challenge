@@ -9,7 +9,7 @@ rules,board=tally(data,performances(data,[]))
 assert len(rules)==18 and sum(d['pilot'] for d in rules.values())==9
 assert max(board['Full roll'],key=lambda x:x[0])[:4]==(4,5,1,'basic-30')
 t,_,n,k,_=max(board['Inverted flight'],key=lambda x:x[0])
-assert round(t,2)==7.74 and n==5 and k=='rapier-v40-e45-p45'
+assert round(t,2)==9.32 and n==5 and k=='rapier-v40-e45-p45'
 assert not board['Horizontal orbit'] and not board['Vertical loop']
 assert max(r[1] for r in board['Clear the fence and land'])==4
 row=data['records']['basic-30']
