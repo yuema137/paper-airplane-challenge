@@ -1,0 +1,2481 @@
+{
+  "schema": "paper-airplanes:five-flight-awards-v0.1",
+  "status": "scored",
+  "protocol": "gaussian-5-v1",
+  "seed": "openphysics-paper-airplane/preview-01",
+  "nominal_input_sha256": "43810c81f841176e98b16b59226f24f3d40395f0dc494676b4eaf90f39173769",
+  "sampling_protocol_sha256": "d864db5b06d57dc66a246a56648dec75cb4efb033b2317f714095093b36128cc",
+  "trial_count": 5,
+  "stability_required_trials": 5,
+  "awarded": [
+    "Vertical loop"
+  ],
+  "projects": {
+    "Distance": {
+      "awarded": false,
+      "pilot": false,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": {
+        "trial": 5,
+        "value": 1.0487310231694873,
+        "unit": "m"
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "status": "observed",
+          "target_met": false,
+          "value": 0.873744275467636,
+          "unit": "m",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.6444934030610687,
+              "value": 0.873744275467636,
+              "unit": "m",
+              "view": "side"
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "observed",
+          "target_met": false,
+          "value": 0.33758367476437334,
+          "unit": "m",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.715458792570179,
+              "value": 0.33758367476437334,
+              "unit": "m",
+              "view": "side"
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "status": "observed",
+          "target_met": false,
+          "value": 0.6535212476311343,
+          "unit": "m",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.5487168078163347,
+              "value": 0.6535212476311343,
+              "unit": "m",
+              "view": "side"
+            }
+          ]
+        },
+        {
+          "trial": 4,
+          "status": "observed",
+          "target_met": false,
+          "value": 0.8792752910735576,
+          "unit": "m",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.44366444467267,
+              "value": 0.8792752910735576,
+              "unit": "m",
+              "view": "side"
+            }
+          ]
+        },
+        {
+          "trial": 5,
+          "status": "observed",
+          "target_met": false,
+          "value": 1.0487310231694873,
+          "unit": "m",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.5102977806751217,
+              "value": 1.0487310231694873,
+              "unit": "m",
+              "view": "side"
+            }
+          ]
+        }
+      ]
+    },
+    "Hang time": {
+      "awarded": false,
+      "pilot": false,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Gentle throw": {
+      "awarded": false,
+      "pilot": false,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Soft landing": {
+      "awarded": false,
+      "pilot": true,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "min",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Low flight": {
+      "awarded": false,
+      "pilot": true,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Straight flight": {
+      "awarded": false,
+      "pilot": true,
+      "stability_required": true,
+      "required_hits": 5,
+      "direction": "min",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-eligible",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Target landing": {
+      "awarded": false,
+      "pilot": false,
+      "stability_required": true,
+      "required_hits": 5,
+      "direction": "min",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Clear the fence and land": {
+      "awarded": false,
+      "pilot": false,
+      "stability_required": true,
+      "required_hits": 5,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Single hoop": {
+      "awarded": false,
+      "pilot": false,
+      "stability_required": true,
+      "required_hits": 5,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Thread three hoops": {
+      "awarded": false,
+      "pilot": false,
+      "stability_required": true,
+      "required_hits": 5,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-reached",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Boomerang": {
+      "awarded": false,
+      "pilot": true,
+      "stability_required": true,
+      "required_hits": 5,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Full roll": {
+      "awarded": false,
+      "pilot": true,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 5,
+      "hit_trials": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "total_trials": 5,
+      "best_trial": {
+        "trial": 4,
+        "value": 2.0,
+        "unit": "turns"
+      },
+      "best_observed_trial": {
+        "trial": 4,
+        "value": 2.0,
+        "unit": "turns"
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "status": "observed",
+          "target_met": true,
+          "value": 1.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.24012093557040345,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "observed",
+          "target_met": true,
+          "value": 1.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.3209916498115434,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "status": "observed",
+          "target_met": true,
+          "value": 1.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.24948488718864584,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        },
+        {
+          "trial": 4,
+          "status": "observed",
+          "target_met": true,
+          "value": 2.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.24830683164792175,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Full roll",
+              "time_s": 0.520901031065667,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        },
+        {
+          "trial": 5,
+          "status": "observed",
+          "target_met": true,
+          "value": 2.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.40987795393332355,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Full roll",
+              "time_s": 1.4093631410514778,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        }
+      ]
+    },
+    "Horizontal orbit": {
+      "awarded": false,
+      "pilot": true,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Vertical loop": {
+      "awarded": true,
+      "pilot": false,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 5,
+      "hit_trials": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "total_trials": 5,
+      "best_trial": {
+        "trial": 5,
+        "value": 3.0,
+        "unit": "turns"
+      },
+      "best_observed_trial": {
+        "trial": 5,
+        "value": 3.0,
+        "unit": "turns"
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "status": "observed",
+          "target_met": true,
+          "value": 2.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.07696741675853684,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.15540810303082023,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "observed",
+          "target_met": true,
+          "value": 2.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.0772465748373078,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.1542238960763595,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "status": "observed",
+          "target_met": true,
+          "value": 2.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.0745126845534538,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.15274512117098424,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        },
+        {
+          "trial": 4,
+          "status": "observed",
+          "target_met": true,
+          "value": 2.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.07765986915935565,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.15536174898316768,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        },
+        {
+          "trial": 5,
+          "status": "observed",
+          "target_met": true,
+          "value": 3.0,
+          "unit": "turns",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.07860515569010536,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.1556201703277403,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.27439492802929527,
+              "value": 1,
+              "unit": "turns"
+            }
+          ]
+        }
+      ]
+    },
+    "Inverted flight": {
+      "awarded": false,
+      "pilot": true,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 4,
+      "hit_trials": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_trials": 5,
+      "best_trial": {
+        "trial": 2,
+        "value": 1.4714789321136703,
+        "unit": "s"
+      },
+      "best_observed_trial": {
+        "trial": 2,
+        "value": 1.4714789321136703,
+        "unit": "s"
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "status": "observed",
+          "target_met": true,
+          "value": 1.2985474586601957,
+          "unit": "s",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.03847373087800624,
+              "value": 0.01998072237773348,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.09159052047046366,
+              "value": 0.029687852407837577,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.17206777754474434,
+              "value": 0.044066067300804174,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.32256623544071683,
+              "value": 0.09121368806170449,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.6444934030610687,
+              "value": 1.113599128512116,
+              "unit": "s"
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "observed",
+          "target_met": true,
+          "value": 1.4714789321136703,
+          "unit": "s",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.038808925334462424,
+              "value": 0.01996774015611456,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.09192059713682997,
+              "value": 0.029708111925255423,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.1729907998764308,
+              "value": 0.04477849295696676,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.2991234189298489,
+              "value": 0.07140865738871027,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.715458792570179,
+              "value": 1.3056159296866232,
+              "unit": "s"
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "status": "observed",
+          "target_met": true,
+          "value": 1.1025118424923464,
+          "unit": "s",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.03588295225426462,
+              "value": 0.019825382756256362,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.08875237640095288,
+              "value": 0.02958047671064238,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.16904841372546545,
+              "value": 0.04415397749478475,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.3380429238793248,
+              "value": 0.10860784802770393,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.4919464793822483,
+              "value": 0.9003441575029589,
+              "unit": "s"
+            }
+          ]
+        },
+        {
+          "trial": 4,
+          "status": "observed",
+          "target_met": true,
+          "value": 1.1259952376018958,
+          "unit": "s",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.03919401220063217,
+              "value": 0.01994369488438166,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.0923284418228993,
+              "value": 0.029716770735171497,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.17299446546611846,
+              "value": 0.04433529684251808,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.3145360889777106,
+              "value": 0.08510403829711852,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.44366444467267,
+              "value": 0.946895436842706,
+              "unit": "s"
+            }
+          ]
+        },
+        {
+          "trial": 5,
+          "status": "observed",
+          "target_met": false,
+          "value": 0.6955948878773421,
+          "unit": "s",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.04021434388427512,
+              "value": 0.019874450861556828,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.09343338211669093,
+              "value": 0.029770406787875694,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.174692464794635,
+              "value": 0.04490523198895327,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.29757963728090625,
+              "value": 0.06761000058533106,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.5560072042786023,
+              "value": 0.17018852204732426,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.07157497803058,
+              "value": 0.27976588006260883,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.5102977806751217,
+              "value": 0.08348039554369224,
+              "unit": "s"
+            }
+          ]
+        }
+      ]
+    },
+    "Single arch": {
+      "awarded": false,
+      "pilot": false,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "Wave": {
+      "awarded": false,
+      "pilot": true,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    },
+    "S-shaped flight": {
+      "awarded": false,
+      "pilot": true,
+      "stability_required": false,
+      "required_hits": 1,
+      "direction": "max",
+      "hit_count": 0,
+      "hit_trials": [],
+      "total_trials": 5,
+      "best_trial": null,
+      "best_observed_trial": null,
+      "trials": [
+        {
+          "trial": 1,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 2,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 3,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 4,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        },
+        {
+          "trial": 5,
+          "status": "not-observed",
+          "target_met": false,
+          "value": null,
+          "unit": null,
+          "events": []
+        }
+      ]
+    }
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "input_sha256": "1fc3c947b0c598cdfa9a8bdd933757ea56997b45bc85e6e9a3433606eda4bb38",
+      "draw_sha256": "06d6333cea13d1464c24af92321cba2dff4bdcc74d455793cda7faa7d6d3d2a8",
+      "trajectory_sha256": "0c86c9f2c4e611c7c9b650690f849da88c69796d8f7b34630e89f601852fd645",
+      "receipt_sha256": "a0d63e743964f0c08821a262355e392b3fa7eaa87ae288f9d93f368e7390cfbc",
+      "distance_m": 0.873744275467636,
+      "duration_s": 1.6444934030610687,
+      "binding": {
+        "submitted_design_sha256": "1fc3c947b0c598cdfa9a8bdd933757ea56997b45bc85e6e9a3433606eda4bb38",
+        "evaluator_geometry_sha256": "e8faa639cc5e66374c35aa494477e3dcd7b82f778bb85a0b07b3ff65e559f9e7",
+        "flight_receipt_sha256": "a0d63e743964f0c08821a262355e392b3fa7eaa87ae288f9d93f368e7390cfbc",
+        "input_receipt_sha256": "c7c0b670d9f7366e7bee5ef0bda7528928a220addcc67b0273c36a5d9654b283",
+        "trajectory_sha256": "0c86c9f2c4e611c7c9b650690f849da88c69796d8f7b34630e89f601852fd645",
+        "geometry_sha256": "480e985b3859e40e2fb977d540c5f1de226b55a344c5533af2298e98e52a96ea",
+        "checks": {
+          "original_design_replayed": true,
+          "source_files_match": true,
+          "receipt_artifact_hashes_match": true,
+          "material_geometry_matches_replay": true,
+          "thickness_envelope_recomputed": true,
+          "first_saved_state_matches_release": true,
+          "terminal_state_matches_receipt": true,
+          "clearance_column_recomputed": true,
+          "first_contact_prefix_check": true,
+          "trajectory_rows": 330
+        }
+      },
+      "projects": {
+        "Distance": {
+          "kind": "Distance",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.6444934030610687,
+              "value": 0.873744275467636,
+              "unit": "m",
+              "view": "side"
+            }
+          ],
+          "target_met": false,
+          "pilot": false
+        },
+        "Hang time": {
+          "kind": "Hang time",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Gentle throw": {
+          "kind": "Gentle throw",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Soft landing": {
+          "kind": "Soft landing",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Low flight": {
+          "kind": "Low flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Straight flight": {
+          "kind": "Straight flight",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Target landing": {
+          "kind": "Target landing",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Clear the fence and land": {
+          "kind": "Clear the fence and land",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Single hoop": {
+          "kind": "Single hoop",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Thread three hoops": {
+          "kind": "Thread three hoops",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Boomerang": {
+          "kind": "Boomerang",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Full roll": {
+          "kind": "Full roll",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.24012093557040345,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": true
+        },
+        "Horizontal orbit": {
+          "kind": "Horizontal orbit",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Vertical loop": {
+          "kind": "Vertical loop",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.07696741675853684,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.15540810303082023,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": false
+        },
+        "Inverted flight": {
+          "kind": "Inverted flight",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.03847373087800624,
+              "value": 0.01998072237773348,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.09159052047046366,
+              "value": 0.029687852407837577,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.17206777754474434,
+              "value": 0.044066067300804174,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.32256623544071683,
+              "value": 0.09121368806170449,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.6444934030610687,
+              "value": 1.113599128512116,
+              "unit": "s"
+            }
+          ],
+          "target_met": true,
+          "pilot": true
+        },
+        "Single arch": {
+          "kind": "Single arch",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Wave": {
+          "kind": "Wave",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "S-shaped flight": {
+          "kind": "S-shaped flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "input_sha256": "98c27f14c43667892d9ae8c56f5db315444dc2693a4fedafa6dd39abbf6d8c1c",
+      "draw_sha256": "2eb6dd1ccc761b25d09d0ed8959d80c72fceb8b28d8007e92545c527ad24d27c",
+      "trajectory_sha256": "1235031c000e4958af1e607d1c4c92c611ba1ef3a789d0cf3a48ff335bf4db2d",
+      "receipt_sha256": "376fa3bdc3d6de4c32eac8db61d3be81bc1a4014afc80c6ba97def0a1232a692",
+      "distance_m": 0.33758367476437334,
+      "duration_s": 1.715458792570179,
+      "binding": {
+        "submitted_design_sha256": "98c27f14c43667892d9ae8c56f5db315444dc2693a4fedafa6dd39abbf6d8c1c",
+        "evaluator_geometry_sha256": "e8faa639cc5e66374c35aa494477e3dcd7b82f778bb85a0b07b3ff65e559f9e7",
+        "flight_receipt_sha256": "376fa3bdc3d6de4c32eac8db61d3be81bc1a4014afc80c6ba97def0a1232a692",
+        "input_receipt_sha256": "516befc116d2301f9e1b42292b59f0b0079ef989e35692f8c0d9b7a1753ac93f",
+        "trajectory_sha256": "1235031c000e4958af1e607d1c4c92c611ba1ef3a789d0cf3a48ff335bf4db2d",
+        "geometry_sha256": "480e985b3859e40e2fb977d540c5f1de226b55a344c5533af2298e98e52a96ea",
+        "checks": {
+          "original_design_replayed": true,
+          "source_files_match": true,
+          "receipt_artifact_hashes_match": true,
+          "material_geometry_matches_replay": true,
+          "thickness_envelope_recomputed": true,
+          "first_saved_state_matches_release": true,
+          "terminal_state_matches_receipt": true,
+          "clearance_column_recomputed": true,
+          "first_contact_prefix_check": true,
+          "trajectory_rows": 345
+        }
+      },
+      "projects": {
+        "Distance": {
+          "kind": "Distance",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.715458792570179,
+              "value": 0.33758367476437334,
+              "unit": "m",
+              "view": "side"
+            }
+          ],
+          "target_met": false,
+          "pilot": false
+        },
+        "Hang time": {
+          "kind": "Hang time",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Gentle throw": {
+          "kind": "Gentle throw",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Soft landing": {
+          "kind": "Soft landing",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Low flight": {
+          "kind": "Low flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Straight flight": {
+          "kind": "Straight flight",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Target landing": {
+          "kind": "Target landing",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Clear the fence and land": {
+          "kind": "Clear the fence and land",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Single hoop": {
+          "kind": "Single hoop",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Thread three hoops": {
+          "kind": "Thread three hoops",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Boomerang": {
+          "kind": "Boomerang",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Full roll": {
+          "kind": "Full roll",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.3209916498115434,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": true
+        },
+        "Horizontal orbit": {
+          "kind": "Horizontal orbit",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Vertical loop": {
+          "kind": "Vertical loop",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.0772465748373078,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.1542238960763595,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": false
+        },
+        "Inverted flight": {
+          "kind": "Inverted flight",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.038808925334462424,
+              "value": 0.01996774015611456,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.09192059713682997,
+              "value": 0.029708111925255423,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.1729907998764308,
+              "value": 0.04477849295696676,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.2991234189298489,
+              "value": 0.07140865738871027,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.715458792570179,
+              "value": 1.3056159296866232,
+              "unit": "s"
+            }
+          ],
+          "target_met": true,
+          "pilot": true
+        },
+        "Single arch": {
+          "kind": "Single arch",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Wave": {
+          "kind": "Wave",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "S-shaped flight": {
+          "kind": "S-shaped flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "input_sha256": "86cb7cd28b445a0ae1ff9cbf76486e6f3f720ab0aa56adb5ec24ccd98214afdc",
+      "draw_sha256": "e977cf706686278c99213ba6fb6a81a66a27490d16e8debf1e1395317544cac7",
+      "trajectory_sha256": "1d2094653eddc431051987381e68eb1eb44a7aaeddcf88894deadaed26815bb8",
+      "receipt_sha256": "a9f90aa0cf987973aae14b8c84da41110de4ce8e50592850c0b79f7110c3a20f",
+      "distance_m": 0.6535212476311343,
+      "duration_s": 1.5487168078163347,
+      "binding": {
+        "submitted_design_sha256": "86cb7cd28b445a0ae1ff9cbf76486e6f3f720ab0aa56adb5ec24ccd98214afdc",
+        "evaluator_geometry_sha256": "e8faa639cc5e66374c35aa494477e3dcd7b82f778bb85a0b07b3ff65e559f9e7",
+        "flight_receipt_sha256": "a9f90aa0cf987973aae14b8c84da41110de4ce8e50592850c0b79f7110c3a20f",
+        "input_receipt_sha256": "be221994ca890f716f2c21adb6d3a3b51d1333a82d15e2d5056288ebdff9658a",
+        "trajectory_sha256": "1d2094653eddc431051987381e68eb1eb44a7aaeddcf88894deadaed26815bb8",
+        "geometry_sha256": "480e985b3859e40e2fb977d540c5f1de226b55a344c5533af2298e98e52a96ea",
+        "checks": {
+          "original_design_replayed": true,
+          "source_files_match": true,
+          "receipt_artifact_hashes_match": true,
+          "material_geometry_matches_replay": true,
+          "thickness_envelope_recomputed": true,
+          "first_saved_state_matches_release": true,
+          "terminal_state_matches_receipt": true,
+          "clearance_column_recomputed": true,
+          "first_contact_prefix_check": true,
+          "trajectory_rows": 311
+        }
+      },
+      "projects": {
+        "Distance": {
+          "kind": "Distance",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.5487168078163347,
+              "value": 0.6535212476311343,
+              "unit": "m",
+              "view": "side"
+            }
+          ],
+          "target_met": false,
+          "pilot": false
+        },
+        "Hang time": {
+          "kind": "Hang time",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Gentle throw": {
+          "kind": "Gentle throw",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Soft landing": {
+          "kind": "Soft landing",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Low flight": {
+          "kind": "Low flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Straight flight": {
+          "kind": "Straight flight",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Target landing": {
+          "kind": "Target landing",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Clear the fence and land": {
+          "kind": "Clear the fence and land",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Single hoop": {
+          "kind": "Single hoop",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Thread three hoops": {
+          "kind": "Thread three hoops",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Boomerang": {
+          "kind": "Boomerang",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Full roll": {
+          "kind": "Full roll",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.24948488718864584,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": true
+        },
+        "Horizontal orbit": {
+          "kind": "Horizontal orbit",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Vertical loop": {
+          "kind": "Vertical loop",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.0745126845534538,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.15274512117098424,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": false
+        },
+        "Inverted flight": {
+          "kind": "Inverted flight",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.03588295225426462,
+              "value": 0.019825382756256362,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.08875237640095288,
+              "value": 0.02958047671064238,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.16904841372546545,
+              "value": 0.04415397749478475,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.3380429238793248,
+              "value": 0.10860784802770393,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.4919464793822483,
+              "value": 0.9003441575029589,
+              "unit": "s"
+            }
+          ],
+          "target_met": true,
+          "pilot": true
+        },
+        "Single arch": {
+          "kind": "Single arch",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Wave": {
+          "kind": "Wave",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "S-shaped flight": {
+          "kind": "S-shaped flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        }
+      }
+    },
+    {
+      "trial": 4,
+      "input_sha256": "63621619112f9a2c4c692c2269cef18cafc38839aeeea9628043f75ca8518183",
+      "draw_sha256": "b37d385a480bb8090d9c0a6b47a75e41ba70c9fa562963886e9122af2d9799b2",
+      "trajectory_sha256": "967bb70cf75bfc1321b518096f37af4ef3e72cf177c2e0ba7b8520fbe6b19fbb",
+      "receipt_sha256": "522b4d78fa5ccf80ac1a0bf2338da0a17dd2ee34a8ee2d3bcf93583fdba7bd14",
+      "distance_m": 0.8792752910735576,
+      "duration_s": 1.44366444467267,
+      "binding": {
+        "submitted_design_sha256": "63621619112f9a2c4c692c2269cef18cafc38839aeeea9628043f75ca8518183",
+        "evaluator_geometry_sha256": "e8faa639cc5e66374c35aa494477e3dcd7b82f778bb85a0b07b3ff65e559f9e7",
+        "flight_receipt_sha256": "522b4d78fa5ccf80ac1a0bf2338da0a17dd2ee34a8ee2d3bcf93583fdba7bd14",
+        "input_receipt_sha256": "5e5e7c58f7111c35bf374dc328c8d02335092b7dd75292ea345ff0538ac273ad",
+        "trajectory_sha256": "967bb70cf75bfc1321b518096f37af4ef3e72cf177c2e0ba7b8520fbe6b19fbb",
+        "geometry_sha256": "480e985b3859e40e2fb977d540c5f1de226b55a344c5533af2298e98e52a96ea",
+        "checks": {
+          "original_design_replayed": true,
+          "source_files_match": true,
+          "receipt_artifact_hashes_match": true,
+          "material_geometry_matches_replay": true,
+          "thickness_envelope_recomputed": true,
+          "first_saved_state_matches_release": true,
+          "terminal_state_matches_receipt": true,
+          "clearance_column_recomputed": true,
+          "first_contact_prefix_check": true,
+          "trajectory_rows": 290
+        }
+      },
+      "projects": {
+        "Distance": {
+          "kind": "Distance",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.44366444467267,
+              "value": 0.8792752910735576,
+              "unit": "m",
+              "view": "side"
+            }
+          ],
+          "target_met": false,
+          "pilot": false
+        },
+        "Hang time": {
+          "kind": "Hang time",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Gentle throw": {
+          "kind": "Gentle throw",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Soft landing": {
+          "kind": "Soft landing",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Low flight": {
+          "kind": "Low flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Straight flight": {
+          "kind": "Straight flight",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Target landing": {
+          "kind": "Target landing",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Clear the fence and land": {
+          "kind": "Clear the fence and land",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Single hoop": {
+          "kind": "Single hoop",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Thread three hoops": {
+          "kind": "Thread three hoops",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Boomerang": {
+          "kind": "Boomerang",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Full roll": {
+          "kind": "Full roll",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.24830683164792175,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Full roll",
+              "time_s": 0.520901031065667,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": true
+        },
+        "Horizontal orbit": {
+          "kind": "Horizontal orbit",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Vertical loop": {
+          "kind": "Vertical loop",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.07765986915935565,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.15536174898316768,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": false
+        },
+        "Inverted flight": {
+          "kind": "Inverted flight",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.03919401220063217,
+              "value": 0.01994369488438166,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.0923284418228993,
+              "value": 0.029716770735171497,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.17299446546611846,
+              "value": 0.04433529684251808,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.3145360889777106,
+              "value": 0.08510403829711852,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.44366444467267,
+              "value": 0.946895436842706,
+              "unit": "s"
+            }
+          ],
+          "target_met": true,
+          "pilot": true
+        },
+        "Single arch": {
+          "kind": "Single arch",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Wave": {
+          "kind": "Wave",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "S-shaped flight": {
+          "kind": "S-shaped flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        }
+      }
+    },
+    {
+      "trial": 5,
+      "input_sha256": "b9bb7d999845f8826404d2a17d136946166cdd35d8bba6d4003790b3b89d06e8",
+      "draw_sha256": "bc1d5ba8991f49eb19f4fb638dda15a26ab8db1174e1c680fd89d7c39313bd7c",
+      "trajectory_sha256": "19460a37992b968220978d134968c8c3fa6a28508d41411cfbe1ae3b1f55737d",
+      "receipt_sha256": "d907edc3c08950e87acab4dbf02f691e9228bf93ba7ddce553c889c32ee3dedf",
+      "distance_m": 1.0487310231694873,
+      "duration_s": 1.5102977806751217,
+      "binding": {
+        "submitted_design_sha256": "b9bb7d999845f8826404d2a17d136946166cdd35d8bba6d4003790b3b89d06e8",
+        "evaluator_geometry_sha256": "e8faa639cc5e66374c35aa494477e3dcd7b82f778bb85a0b07b3ff65e559f9e7",
+        "flight_receipt_sha256": "d907edc3c08950e87acab4dbf02f691e9228bf93ba7ddce553c889c32ee3dedf",
+        "input_receipt_sha256": "3d851f5b314bdeb387f5be5012533c1678d201a9c60c82ac9d6bbef3f993cd97",
+        "trajectory_sha256": "19460a37992b968220978d134968c8c3fa6a28508d41411cfbe1ae3b1f55737d",
+        "geometry_sha256": "480e985b3859e40e2fb977d540c5f1de226b55a344c5533af2298e98e52a96ea",
+        "checks": {
+          "original_design_replayed": true,
+          "source_files_match": true,
+          "receipt_artifact_hashes_match": true,
+          "material_geometry_matches_replay": true,
+          "thickness_envelope_recomputed": true,
+          "first_saved_state_matches_release": true,
+          "terminal_state_matches_receipt": true,
+          "clearance_column_recomputed": true,
+          "first_contact_prefix_check": true,
+          "trajectory_rows": 304
+        }
+      },
+      "projects": {
+        "Distance": {
+          "kind": "Distance",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Distance",
+              "time_s": 1.5102977806751217,
+              "value": 1.0487310231694873,
+              "unit": "m",
+              "view": "side"
+            }
+          ],
+          "target_met": false,
+          "pilot": false
+        },
+        "Hang time": {
+          "kind": "Hang time",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Gentle throw": {
+          "kind": "Gentle throw",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Soft landing": {
+          "kind": "Soft landing",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Low flight": {
+          "kind": "Low flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Straight flight": {
+          "kind": "Straight flight",
+          "status": "not-eligible",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Target landing": {
+          "kind": "Target landing",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Clear the fence and land": {
+          "kind": "Clear the fence and land",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Single hoop": {
+          "kind": "Single hoop",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Thread three hoops": {
+          "kind": "Thread three hoops",
+          "status": "not-reached",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Boomerang": {
+          "kind": "Boomerang",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Full roll": {
+          "kind": "Full roll",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Full roll",
+              "time_s": 0.40987795393332355,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Full roll",
+              "time_s": 1.4093631410514778,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": true
+        },
+        "Horizontal orbit": {
+          "kind": "Horizontal orbit",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "Vertical loop": {
+          "kind": "Vertical loop",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.07860515569010536,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.1556201703277403,
+              "value": 1,
+              "unit": "turns"
+            },
+            {
+              "kind": "Vertical loop",
+              "time_s": 0.27439492802929527,
+              "value": 1,
+              "unit": "turns"
+            }
+          ],
+          "target_met": true,
+          "pilot": false
+        },
+        "Inverted flight": {
+          "kind": "Inverted flight",
+          "status": "observed",
+          "events": [
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.04021434388427512,
+              "value": 0.019874450861556828,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.09343338211669093,
+              "value": 0.029770406787875694,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.174692464794635,
+              "value": 0.04490523198895327,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.29757963728090625,
+              "value": 0.06761000058533106,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 0.5560072042786023,
+              "value": 0.17018852204732426,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.07157497803058,
+              "value": 0.27976588006260883,
+              "unit": "s"
+            },
+            {
+              "kind": "Inverted flight",
+              "time_s": 1.5102977806751217,
+              "value": 0.08348039554369224,
+              "unit": "s"
+            }
+          ],
+          "target_met": false,
+          "pilot": true
+        },
+        "Single arch": {
+          "kind": "Single arch",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": false
+        },
+        "Wave": {
+          "kind": "Wave",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        },
+        "S-shaped flight": {
+          "kind": "S-shaped flight",
+          "status": "not-observed",
+          "events": [],
+          "target_met": false,
+          "pilot": true
+        }
+      }
+    }
+  ],
+  "rule_source_sha256": {
+    "paper-a4/bonus_verifier.py": "58589360438999e606f2ed7c79c69ce5b24cc8a2987975b1c7d59880d3507737",
+    "paper-a4/medal_rules.py": "5a61c828d5ca94e16872b9a156e826e5d2884ec9359d710f06671698631bc737",
+    "paper-a4/boomerang_segment.py": "05effe1c7464911502d08abd59c3c6834252f894962ed26438b4a10ff90479ab",
+    "paper-a4/field_events.py": "0b5aae8262ec91ad7b158a3b54fcc2f21ca5763b5fc2e5226e6b791c4398d993",
+    "paper-a4/challenge_board.py": "ebb9162ccd8b3a83c074bd6f1df8fa8fbdb6db56682abe4cf9927c104bdde871",
+    "paper-a4/stunt_events.py": "f38b4a96dbea6a1d87f031462c81f97fd808be7aac600ec14c9f1955ecda7c4c",
+    "paper-a4/skywriting.py": "e325fd43f1ca4f9a307453b226ce136ad974a51fc8ad1a55880e15fd3587c9f3",
+    "paper-a4/ring_event.py": "bc08131e715a7e73fb15e47c3d24c2f219f5a76ff54bf6363f26da0c83783c79",
+    "paper-a4/facility_clearance.py": "ef2b424a2d679876c271199ed559ac5bae9d194839eb6c4da4991e49ed563f01"
+  },
+  "scope": "Original R3 single-flight detectors; five-flight aggregation. Experimental projects never award. Call only after the evaluator independently verifies the Gaussian five-release schedule."
+}
