@@ -1,5 +1,7 @@
 # Community competition
 
+> **Display note (December 2026).** The website and the boards in the README currently list only flights that stay inside the simulator's covered range (gliding flight: at most half of the flight time stalled or in mostly spanwise flow). Stunt and medal displays are paused on the website. The rules in [PROBLEM.md](PROBLEM.md) are unchanged; a rules revision will follow in a later version.
+
 [Enter a plane](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) · [View entries](https://github.com/yuema137/paper-airplane-challenge/issues?q=is%3Aissue%20label%3Acommunity-entry) · [Rules](PROBLEM.md) · [Flight viewer](https://yuema137.github.io/paper-airplane-challenge/)
 
 Anyone with a GitHub account can enter. Give each parameter setting its own number and public issue. Whether an entry counts follows mechanically from the rules and code: the entry form is complete, the exact `design.json` replays in the pinned evaluator, every ranking flight reaches confirmed first contact and passes `check_trials.py`, and `tools/shape_guard.py` reports `eligible` for the same input hash. The maintainer runs these steps; there is no originality, appearance or instruction-matching judgement. All distances are simulation scores until designs have been thrown and measured. Use a new number for a changed design after evaluation. A self-reported result cannot earn a place.

@@ -2,9 +2,11 @@
 
 Remember racing paper airplanes as a kid? Fold one sheet of A4, pick a throw and see where it lands. Try the same design on screen and in your living room or gym.
 
-**[Enter your plane](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) · [Watch flights](https://yuema137.github.io/paper-airplane-challenge/) · [Learn the folds](https://yuema137.github.io/paper-airplane-challenge/folds.html) · [Share feedback](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose)**
+**[Try a throw online](https://yuema137.github.io/paper-airplane-challenge/) · [Enter your plane](https://github.com/yuema137/paper-airplane-challenge/issues/new?template=00-enter.yml) · [Leaderboard and replays](https://yuema137.github.io/paper-airplane-challenge/board.html) · [Learn the folds](https://yuema137.github.io/paper-airplane-challenge/folds.html) · [Share feedback](https://github.com/yuema137/paper-airplane-challenge/issues/new/choose)**
 
 [Distance](#top-10) · [Stunt highlights](#stunt-highlights) · [Medals & bonus](#medal-collection) · [Join the community](#join-the-community)
+
+> **Display note (December 2026).** The website and the boards on this page currently list only flights that stay inside the simulator's covered range (gliding flight: at most half of the flight time stalled or in mostly spanwise flow). Stunt and medal displays are paused on the website. The rules in [PROBLEM.md](PROBLEM.md) are unchanged; a rules revision will follow in a later version.
 
 ## Top 10
 
