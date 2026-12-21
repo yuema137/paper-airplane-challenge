@@ -39,10 +39,6 @@
       </nav>
     </header>
 
-    <div id="mock-banner" class="mock-banner" hidden role="status">
-      <strong>Demo mock mode</strong> — showing simulated responses.
-    </div>
-
     <div id="health-banner" class="health-banner" hidden role="status" aria-live="polite">
       <span id="health-spinner" class="health-spinner" aria-hidden="true"></span>
       <span id="health-text">Waking up the simulator… this can take up to a minute.</span>
@@ -330,12 +326,9 @@
     </footer>
   </div>
 
-  <!-- Shared site viewer files (no duplicate vendor copies) -->
+  <!-- Viewer scripts (fold_inspect.js, flight_view.js, flight_close.js, play-player.js)
+       are lazy-loaded by play-app.js on the first Fly so initial page load stays tiny. -->
   <script src="play-config.js"></script>
-  <script src="fold_inspect.js"></script>
-  <script src="flight_view.js"></script>
-  <script src="flight_close.js"></script>
-  <script src="play-player.js"></script>
-  <script src="play-app.js"></script>
+  <script src="play-app.js" defer></script>
 </body>
 </html>

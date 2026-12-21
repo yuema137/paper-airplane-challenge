@@ -122,7 +122,6 @@
   ].join('\n');
 
   const el = (id) => document.getElementById(id);
-  const useMock = Boolean(window.DEV_MOCK && window.DEV_MOCK.enabled);
 
   const state = {
     examples: [],
@@ -159,11 +158,11 @@
     liveStatic: null,
     liveSampleCount: 0,
     liveNeedStatic: false,
-    player: window.createSingleTrackPlayer(),
+    player: null,
+    viewerLoadPromise: null,
   };
 
   async function apiRequest(method, path, body, extraOpts) {
-    if (useMock) return window.DEV_MOCK.request(method, path, body);
     const opts = { method, headers: {} };
     if (extraOpts && extraOpts.signal) opts.signal = extraOpts.signal;
     if (body !== undefined) {
@@ -171,6 +170,47 @@
       opts.body = JSON.stringify(body);
     }
     return fetch(apiUrl(path), opts);
+  }
+
+  const VIEWER_SCRIPTS = ['fold_inspect.js', 'flight_view.js', 'flight_close.js', 'play-player.js'];
+
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-lazy-src="' + src + '"]');
+      if (existing) {
+        if (existing.dataset.loaded === '1') { resolve(); return; }
+        existing.addEventListener('load', resolve, { once: true });
+        existing.addEventListener('error', () => reject(new Error('Failed to load ' + src)), { once: true });
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.dataset.lazySrc = src;
+      s.addEventListener('load', () => { s.dataset.loaded = '1'; resolve(); }, { once: true });
+      s.addEventListener('error', () => reject(new Error('Failed to load ' + src)), { once: true });
+      document.body.appendChild(s);
+    });
+  }
+
+  async function ensurePlayerLoaded() {
+    if (state.player) return state.player;
+    if (!state.viewerLoadPromise) {
+      state.viewerLoadPromise = (async () => {
+        for (const src of VIEWER_SCRIPTS) {
+          await loadScriptOnce(src);
+        }
+        if (typeof window.createSingleTrackPlayer !== 'function') {
+          throw new Error('Viewer script did not expose createSingleTrackPlayer');
+        }
+        state.player = window.createSingleTrackPlayer();
+        return state.player;
+      })().catch((err) => {
+        state.viewerLoadPromise = null;
+        throw err;
+      });
+    }
+    return state.viewerLoadPromise;
   }
 
   function showNotice(text, isError) {
@@ -198,6 +238,21 @@
 
   function currentExample() {
     return state.examples.find((x) => x.id === state.selectedId) || null;
+  }
+
+  function quantiseParam(raw, p) {
+    const min = Number(p.min);
+    const max = Number(p.max);
+    const step = Number(p.step);
+    let val = Number(raw);
+    if (!Number.isFinite(val)) return Number(p.default);
+    val = Math.max(min, Math.min(max, val));
+    if (Number.isFinite(step) && step > 0) {
+      const decimals = (String(p.step).split('.')[1] || '').length;
+      const snapped = min + Math.round((val - min) / step) * step;
+      val = Math.max(min, Math.min(max, Number(snapped.toFixed(Math.min(6, decimals)))));
+    }
+    return val;
   }
 
   function isDefaultParams(ex, params) {
@@ -261,9 +316,10 @@
 
   function startRateLimitCountdown(seconds, kind) {
     const isBusyLimit = kind === 'busy';
-    const fallback = isBusyLimit ? 2 : 5;
+    const isQueueFull = kind === 'queue_full';
+    const fallback = isBusyLimit ? 2 : isQueueFull ? 10 : 5;
     const total = Math.max(1, Math.ceil(Number(seconds) || fallback));
-    state.rateLimitKind = isBusyLimit ? 'busy' : 'rate_limited';
+    state.rateLimitKind = isQueueFull ? 'queue_full' : isBusyLimit ? 'busy' : 'rate_limited';
     state.rateLimitUntil = Date.now() + total * 1000;
     const box = el('rate-limit-box');
     const txt = el('rate-limit-text');
@@ -279,7 +335,9 @@
         updateFlyButtonState();
         return;
       }
-      if (state.rateLimitKind === 'busy') {
+      if (state.rateLimitKind === 'queue_full') {
+        txt.textContent = 'The simulator is busy. Try again in ' + left + ' s.';
+      } else if (state.rateLimitKind === 'busy') {
         txt.textContent =
           left >= 5
             ? 'Your previous flight is still running — try again in ' + left + ' s.'
@@ -407,9 +465,8 @@
       bounds.append(minSpan, defSpan, maxSpan);
 
       const syncValue = (raw) => {
-        let parsed = Number(raw);
-        if (!Number.isFinite(parsed)) return;
-        parsed = Math.max(Number(p.min), Math.min(Number(p.max), parsed));
+        if (!Number.isFinite(Number(raw))) return;
+        const parsed = quantiseParam(raw, p);
         state.params[p.key] = parsed;
         range.value = String(parsed);
         num.value = formatNumber(parsed, p.step);
@@ -838,21 +895,28 @@
 
     section.hidden = false;
 
-    if (fromLive && state.player.isLive && state.player.isLive()) {
-      state.player.finishLive(res.track, {
-        name: planeName,
-        speed: state.params.speed_m_s,
-        distance_m: res.distance_m,
+    ensurePlayerLoaded()
+      .then((player) => {
+        if (fromLive && player.isLive && player.isLive()) {
+          player.finishLive(res.track, {
+            name: planeName,
+            speed: state.params.speed_m_s,
+            distance_m: res.distance_m,
+          });
+        } else {
+          // Instant / cached / non-live result: stay paused at t = 0 with Play overlay.
+          player.loadTrack(res.track, {
+            name: planeName,
+            speed: state.params.speed_m_s,
+            distance_m: res.distance_m,
+          });
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      })
+      .catch((err) => {
+        setError('Could not load the 3D viewer. Please reload the page and try again.');
+        console.error(err);
       });
-    } else {
-      // Instant / cached / non-live result: stay paused at t = 0 with Play overlay.
-      state.player.loadTrack(res.track, {
-        name: planeName,
-        speed: state.params.speed_m_s,
-        distance_m: res.distance_m,
-      });
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   }
 
   function handleLiveUpdate(job) {
@@ -878,6 +942,10 @@
       el('uncovered-panel').hidden = true;
       el('result-header').hidden = false;
       el('player-shell').hidden = false;
+      if (!state.player) {
+        ensurePlayerLoaded().catch(() => {});
+        return false;
+      }
       const started = state.player.beginLive(state.liveStatic, live, {
         name: planeName,
         speed: state.params.speed_m_s,
@@ -1009,6 +1077,9 @@
     if (!ex || state.isBusy) return;
     if (Date.now() < state.rateLimitUntil) return;
 
+    // Kick off lazy loading of the 3D viewer scripts as soon as the user presses Fly.
+    const viewerReady = ensurePlayerLoaded().catch((err) => { console.error(err); return null; });
+
     if (isDefaultParams(ex, state.params)) {
       setError('');
       resetProgressState();
@@ -1025,6 +1096,7 @@
       else if (state.player && state.player.pause) state.player.pause();
       const cached = await tryLoadDefaultThrow(ex);
       if (cached && cached.result) {
+        await viewerReady;
         renderResult({ status: 'done', cached: true, result: cached.result }, false);
         return;
       }
@@ -1055,9 +1127,14 @@
     updateFlyButtonState();
     setProgressUI({ status: 'queued', queue_position: 0, sim_time_s: 0, elapsed_s: 0 });
 
+    const quantisedParams = {};
+    (ex.params || []).forEach((p) => {
+      quantisedParams[p.key] = quantiseParam(state.params[p.key], p);
+      state.params[p.key] = quantisedParams[p.key];
+    });
     const payload = {
       example: ex.id,
-      params: { ...state.params },
+      params: quantisedParams,
     };
 
     try {
@@ -1066,6 +1143,17 @@
       try {
         data = await res.json();
       } catch (_) {}
+
+      if (res.status === 503) {
+        stopPolling();
+        el('progress-card').hidden = true;
+        const retryAfter =
+          (data && Number(data.retry_after_s)) ||
+          Number(res.headers.get('Retry-After')) ||
+          10;
+        startRateLimitCountdown(retryAfter, 'queue_full');
+        return;
+      }
 
       if (res.status === 429) {
         stopPolling();
@@ -1218,14 +1306,6 @@
       state.healthStartedAt = Date.now();
       state.healthAttempt = 0;
     }
-    if (useMock) {
-      state.backendReady = true;
-      setHealthBanner('hidden', '');
-      updateFlyButtonState();
-      await refreshExamplesFromApi();
-      return;
-    }
-
     const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     const timeoutId = ctrl ? setTimeout(() => ctrl.abort(), HEALTH_TIMEOUT_MS) : null;
     try {
@@ -1310,10 +1390,6 @@
   }
 
   function init() {
-    if (useMock) {
-      el('mock-banner').hidden = false;
-    }
-
     el('agent-prompt-pre').textContent = ADVANCED_AGENT_PROMPT;
 
     el('fly-btn').addEventListener('click', onFly);
@@ -1377,7 +1453,7 @@
     loadTop5();
     loadInitialExamples();
     // Do not show the waking banner on load; only wake when a non-default throw needs the server.
-    if (API_BASE || location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+    if (API_BASE) {
       checkBackendHealth(true, false);
     }
   }
