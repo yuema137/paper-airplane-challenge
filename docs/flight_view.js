@@ -185,8 +185,8 @@ window.createFlightView=function(container,options={}){
  function fitGround(){
   if(bounds.isEmpty())return;const left=Math.floor((Math.min(-500,bounds.min.x-300))/4)*4,right=Math.ceil((Math.max(500,bounds.max.x+300))/4)*4,bottom=Math.floor(Math.min(-500,bounds.min.y-500)/4)*4,top=Math.ceil(Math.max(500,bounds.max.y+500)/4)*4,w=right-left,d=top-bottom;
   resources.delete(ground.geometry);ground.geometry.dispose();ground.geometry=keep(new T.PlaneGeometry(w,d));ground.position.set((left+right)/2,(bottom+top)/2,-.006);grassTexture.repeat.set(w/4,d/4);grassTexture.offset.set(left/4,bottom/4);
-  resources.delete(groundSide.geometry);groundSide.geometry.dispose();groundSide.geometry=keep(new T.PlaneGeometry(w,120));groundSide.position.set((left+right)/2,3,-60.006);sideGrassTexture.repeat.set(w/4,30);sideGrassTexture.offset.set(left/4,-120.006/4);
-  if(meadow){const mw=Math.ceil(w/6)*6;resources.delete(meadow.geometry);meadow.geometry.dispose();meadow.geometry=keep(new T.PlaneGeometry(mw,1.26));meadow.position.set((left+right)/2,2.8,0);meadowTexture.repeat.set(mw/6,1);meadowTexture.offset.x=(meadow.position.x-mw/2)/6;}
+  resources.delete(groundSide.geometry);groundSide.geometry.dispose();groundSide.geometry=keep(new T.PlaneGeometry(w,120));groundSide.position.set((left+right)/2,Math.max(3,bounds.max.y+2),-60.006);sideGrassTexture.repeat.set(w/4,30);sideGrassTexture.offset.set(left/4,-120.006/4);
+  if(meadow){const mw=Math.ceil(w/6)*6;resources.delete(meadow.geometry);meadow.geometry.dispose();meadow.geometry=keep(new T.PlaneGeometry(mw,1.26));meadow.position.set((left+right)/2,Math.max(2.8,bounds.max.y+1.8),0);meadowTexture.repeat.set(mw/6,1);meadowTexture.offset.x=(meadow.position.x-mw/2)/6;}
  }
  function normalizeTrack(track,index){
   const t=track.t||track.times;if(!t?.length||!track.pos?.length||!track.quat?.length||!track.vertices?.length||!track.faces?.length)throw new Error('A track needs t, pos, quat, vertices and faces arrays.');if(t.length!==track.pos.length||t.length!==track.quat.length)throw new Error('Track arrays have different lengths.');
@@ -250,7 +250,34 @@ window.createFlightView=function(container,options={}){
   last={ready:true,render_stats:{draw_calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,points:renderer.info.render.points,lines:renderer.info.render.lines,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures},view,follow,time_s:time,focus_index:focus,world_units:'metres',view_height_m:framing.viewHeight,pixels_per_metre:framing.pixels_per_metre,camera_target_m:framing.target.toArray(),camera_position_m:camera.position.toArray(),camera_quaternion_xyzw:camera.quaternion.toArray(),ground_z_m:0,ground_texture_period_m:4,ground_world_locked:true,ground_tile_cached:true,terrain_fade:'transparent atmospheric fade before the far clipping plane',render_pixel_ratio:renderer.getPixelRatio(),full_bounds_max_abs_ndc:bounds.isEmpty()?null:corners(bounds).map(p=>p.project(camera)).reduce((a,p)=>[Math.max(a[0],Math.abs(p.x)),Math.max(a[1],Math.abs(p.y))],[0,0]),metre_dot_rows:1,metre_dot_spacing_m:1,tracks:records.map((r,i)=>({id:r.track.id,color:r.track.color,physical_time_s:states[i].t,end_time_s:r.track.t.at(-1),position_world_m:r.object.position.toArray(),quaternion_xyzw:r.object.quaternion.toArray(),model_scale:r.object.scale.toArray(),panels:r.object.userData.panel_count,model_draw_calls:r.object.userData.model_draw_calls,crease_edges:r.object.userData.visible_edge_count,contact:r.endpoint?.lowest_world_m||null,tracking_marker:r.tracking})),far_scenery:far.diagnostics()};
  }
  function resize(){if(disposed)return;width=Math.max(1,root.clientWidth||container.clientWidth||900);height=Math.max(1,root.clientHeight||container.clientHeight||420);renderer.setSize(width,height,false);render()}
- const api={load,setTime(value){time=Math.max(0,Number(value)||0);render();return api},setView(value){if(!['side','top','three'].includes(value))throw new Error('View must be side, top or three.');view=value;render();return api},setFollow(value){follow=!!value;render();return api},setFocus(index){focus=Math.max(0,Math.min(records.length-1,Math.floor(Number(index)||0)));render();return api},resize,diagnostics:()=>JSON.parse(JSON.stringify(last)),dispose(){if(disposed)return;disposed=true;observer.disconnect();clear();far.dispose();for(const r of resources)r.dispose?.();renderer.dispose();renderer.forceContextLoss();root.remove()}};
+ function updateTrack(index,track,finalize,atTime){
+  if(disposed)return api;const record=records[index];if(!record)return api;
+  const next=normalizeTrack(track,index);record.track=next;
+  const points=next.pos.map(nativeToWorld);
+  const prevRefMin=Math.min(-1,Math.floor(bounds.min.x)-1),prevRefMax=Math.max(5,Math.ceil(bounds.max.x)+1);
+  const prevGLeft=Math.floor(Math.min(-500,bounds.min.x-300)/4)*4,prevGRight=Math.ceil(Math.max(500,bounds.max.x+300)/4)*4;
+  const prevGBot=Math.floor(Math.min(-500,bounds.min.y-500)/4)*4,prevGTop=Math.ceil(Math.max(500,bounds.max.y+500)/4)*4;
+  const prevMaxY=bounds.max.y;
+  if(finalize||points.length<(record._ptCount||0)){bounds.makeEmpty();record._ptCount=0;}
+  const start=record._ptCount||0;
+  for(let i=start;i<points.length;i++){const p=points[i];bounds.expandByPoint(p.clone().addScalar(record.radius));bounds.expandByPoint(p.clone().addScalar(-record.radius));}
+  record._ptCount=points.length;
+  record.path.geometry.dispose();record.path.geometry=new T.BufferGeometry().setFromPoints(points);record.path.computeLineDistances();
+  if(finalize){
+   if(record.endpoint){disposal(record.endpoint.object);record.endpoint=null;}
+   const last=next.t.length-1;
+   if(next.collision_vertices?.length){const q=new T.Quaternion(...next.quat[last]),p=new T.Vector3(...next.pos[last]);let lowest=null;for(const v of next.collision_vertices){const w=nativeToWorld(new T.Vector3(...v).applyQuaternion(q).add(p).toArray());if(!lowest||w.z<lowest.z)lowest=w}const marker=new T.Points(new T.BufferGeometry().setFromPoints([new T.Vector3(lowest.x,lowest.y,0)]),new T.PointsMaterial({map:dotTexture(),color:next.color,size:7,sizeAttenuation:false,alphaTest:.2,transparent:true,depthWrite:false,depthTest:true,fog:false}));marker.visible=false;moving.add(marker);record.endpoint={object:marker,lowest_world_m:lowest.toArray()}}
+  }else if(record.endpoint){record.endpoint.object.visible=false;}
+  const refMin=Math.min(-1,Math.floor(bounds.min.x)-1),refMax=Math.max(5,Math.ceil(bounds.max.x)+1);
+  if(refMin!==prevRefMin||refMax!==prevRefMax){for(const x of[...references.children])disposal(x);referencesForBounds();}
+  const gLeft=Math.floor(Math.min(-500,bounds.min.x-300)/4)*4,gRight=Math.ceil(Math.max(500,bounds.max.x+300)/4)*4;
+  const gBot=Math.floor(Math.min(-500,bounds.min.y-500)/4)*4,gTop=Math.ceil(Math.max(500,bounds.max.y+500)/4)*4;
+  if(gLeft!==prevGLeft||gRight!==prevGRight||gBot!==prevGBot||gTop!==prevGTop||Math.ceil(bounds.max.y)!==Math.ceil(prevMaxY))fitGround();
+  const maxT=next.t.at(-1)||0;
+  time=Math.max(0,Math.min(Number.isFinite(atTime)?atTime:time,maxT));
+  return api;
+ }
+ const api={load,updateTrack,setTime(value){time=Math.max(0,Number(value)||0);render();return api},setView(value){if(!['side','top','three'].includes(value))throw new Error('View must be side, top or three.');view=value;render();return api},setFollow(value){follow=!!value;render();return api},setFocus(index){focus=Math.max(0,Math.min(records.length-1,Math.floor(Number(index)||0)));render();return api},resize,diagnostics:()=>JSON.parse(JSON.stringify(last)),dispose(){if(disposed)return;disposed=true;observer.disconnect();clear();far.dispose();for(const r of resources)r.dispose?.();renderer.dispose();renderer.forceContextLoss();root.remove()}};
  const observer=new ResizeObserver(resize);observer.observe(root);resize();
  parkTexture=keep(new T.TextureLoader().load(options.parkImage||PARK_IMAGE,texture=>{if(disposed){texture.dispose();return}addMeadow(texture.image);render();options.onReady?.(api)},undefined,()=>{if(!disposed){render();options.onReady?.(api)}}));parkTexture.colorSpace=T.SRGBColorSpace;parkTexture.wrapS=parkTexture.wrapT=T.ClampToEdgeWrapping;parkTexture.repeat.set(.94,.57);parkTexture.offset.set(.03,.43);
  return api;

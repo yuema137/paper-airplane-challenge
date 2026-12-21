@@ -19,12 +19,14 @@ Click a reference plane for its illustrated folding guide (PDF), or **Replay** t
 | 🥈 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **56.0950 m** | 40 m/s · 25° / 25° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-25&trial=0) |
 | 🥉 | [<img src="docs/covers/basic.svg" width="44" alt=""> Basic Dart](assets/guides/basic.pdf) | **35.8313 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=basic-30&trial=0) |
 | 4 | [<img src="docs/covers/raised.svg" width="44" alt=""> Rapier +5°](assets/guides/raised.pdf) | **34.4471 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-5deg&trial=0) |
-| 5 | [<img src="docs/covers/rapier.svg" width="44" alt=""> Rapier](assets/guides/rapier.pdf) | **26.6308 m** | 40 m/s · 30° / 30° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-30&trial=0) |
-| 6 | [<img src="docs/covers/rapier.svg" width="44" alt=""> Rapier](assets/guides/rapier.pdf) | **20.8026 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=rapier-v40-e45-p45&trial=0) |
-| 7 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **19.4897 m** | 40 m/s · 60° / 55° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-fast40&trial=0) |
-| 8 | [<img src="docs/covers/buzz.svg" width="44" alt=""> The Buzz](assets/guides/buzz.pdf) | **14.4288 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=3-v40-e45-p45&trial=0) |
-| 9 | [<img src="docs/covers/arrow.svg" width="44" alt=""> Bailey Arrow](assets/guides/arrow.pdf) | **9.2556 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=bailey-arrow-v40-e45-p45&trial=0) |
-| 10 | [<img src="docs/covers/wide.svg" width="44" alt=""> Wide Dart](assets/guides/wide.pdf) | **8.7685 m** | 10 m/s · 15° / 20° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=wide-dart-10&trial=0) |
+| 5 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **19.4897 m** | 40 m/s · 60° / 55° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-fast40&trial=0) |
+| 6 | [<img src="docs/covers/arrow.svg" width="44" alt=""> Bailey Arrow](assets/guides/arrow.pdf) | **9.2556 m** | 40 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=bailey-arrow-v40-e45-p45&trial=0) |
+| 7 | [<img src="docs/covers/v.svg" width="44" alt=""> V-Wing](assets/guides/v.pdf) | **8.0925 m** | 5 m/s · 0° / 4° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=v-wing-gentle&trial=0) |
+| 8 | [<img src="docs/covers/arrow.svg" width="44" alt=""> Bailey Arrow](assets/guides/arrow.pdf) | **7.1205 m** | 30 m/s · 45° / 45° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=bailey-arrow-v30-e45-p45&trial=0) |
+| 9 | [<img src="docs/covers/buzz.svg" width="44" alt=""> The Buzz](assets/guides/buzz.pdf) | **6.2956 m** | 5 m/s · 0° / 4° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=buzz-gentle&trial=0) |
+| 10 | [<img src="docs/covers/stable.svg" width="44" alt=""> The Stable](assets/guides/stable.pdf) | **3.6458 m** | 5 m/s · 0° / 4° | Reference | [Replay](https://yuema137.github.io/paper-airplane-challenge/flight.html?run=public-2-gentle&trial=0) |
+
+Only flights inside the simulator's covered range are listed.
 
 ## Stunt highlights
 

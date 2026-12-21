@@ -13,9 +13,10 @@ Rewritten files (all under --docs):
   flight_tracks.js   full replay tracks, mesh, trajectory SHA-256s, track meta
   app-<sha12>.js     rows/hash data line, hero replay index, Flight lab table;
                      renamed to the first 12 hex digits of its new SHA-256
-  index.html         only the app bundle file name
-  player.js          the rows data used by flight.html
-  preview.html       version label, entry order, means and per-throw distances
+  board.html         only the app bundle file name
+  player.js          the rows data used by flight.html (with coverage flags)
+  preview.html       version label, covered entry order, means and per-throw distances
+  play-top5.json     top 5 covered entries for the redesigned home page preview
 
 Hand-written prose is left untouched. Output is a pure function of the inputs:
 no timestamps, no randomness, and records keep their results.json order.
@@ -28,6 +29,7 @@ import csv
 import hashlib
 import html
 import json
+import math
 import re
 import sys
 from decimal import ROUND_HALF_UP, Decimal
@@ -51,6 +53,14 @@ def fail(message):
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def coverage_info(record):
+    mv = record.get('model_validity')
+    val = mv.get('mean_outside_validity_fraction') if isinstance(mv, dict) else None
+    if isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val):
+        return val <= 0.5, float(val)
+    return False, None
 
 
 def compact(value):
@@ -159,13 +169,14 @@ def build_app(text, records, app_rows, kit):
     keys = list(records)
 
     # Hero "Replay" button: keep pointing at the same design key.
-    m = re.search(r'class="cta" data-flight="(\d+)"', text)
+    m = re.search(r'class="(?:cta|ghost)" data-flight="(\d+)"', text)
     if not m:
         fail('app bundle: hero replay button not found')
     hero_key = old_rows[int(m.group(1))]['key']
     if hero_key not in records:
         fail(f'app bundle: hero design {hero_key} is missing from results.json')
-    text = replace_once(text, r'class="cta" data-flight="\d+"', f'class="cta" data-flight="{keys.index(hero_key)}"',
+    text = replace_once(text, r'class="(cta|ghost)" data-flight="\d+"',
+                        lambda g: f'class="{g.group(1)}" data-flight="{keys.index(hero_key)}"',
                         'hero replay button')
 
     # Flight lab "Try the same plane five times" table.
@@ -204,7 +215,8 @@ def build_player(text, player_rows):
 def build_preview(text, records, version):
     text = replace_once(text, r'<small>v[^<]*? · Reference flights</small>',
                         f'<small>v{html.escape(version)} · Reference flights</small>', 'preview version label')
-    ordered = sorted(records.values(), key=lambda r: -r['score'])  # stable: ties keep results.json order
+    covered_records = [r for r in records.values() if coverage_info(r)[0]]
+    ordered = sorted(covered_records, key=lambda r: -r['score'])  # stable: ties keep results.json order
     articles = []
     for r in ordered:
         links = ''.join(f'<a href="flight.html?run={r["key"]}&amp;trial={i}"><small>Throw {i + 1}</small>'
@@ -216,6 +228,23 @@ def build_preview(text, records, version):
     return replace_once(text, r'<div class="runs">.*?</div></main>',
                         lambda g: '<div class="runs">' + ''.join(articles) + '</div></main>', 'preview runs block',
                         flags=re.S)
+
+
+def build_play_top5(records):
+    covered_records = [r for r in records.values() if coverage_info(r)[0]]
+    ordered = sorted(covered_records, key=lambda r: -r['score'])[:5]
+    return [
+        {
+            'key': r['key'],
+            'name': r['name'],
+            'cover': r['cover'],
+            'speed': r['speed'],
+            'elevation': r['elevation'],
+            'pitch': r['pitch'],
+            'score': r['score'],
+        }
+        for r in ordered
+    ]
 
 
 def check_ranking(path, records):
@@ -259,9 +288,12 @@ def main():
         tracks[key] = [load_trial(folders[key], key, record, i) for i in range(5)]
         file = design_file(docs, key, record)
         full = dict(record, file=file)
+        covered, mean_out = coverage_info(record)
         app_rows.append({**{f: full[f] for f in APP_ROW_FIELDS},
+                         'covered': covered, 'mean_outside_validity_fraction': mean_out,
                          'tracks': [chart_track(t) for t in tracks[key]], 'kit_sha256': kit})
-        player_rows.append({f: full[f] for f in PLAYER_ROW_FIELDS})
+        player_rows.append({**{f: full[f] for f in PLAYER_ROW_FIELDS},
+                            'covered': covered, 'mean_outside_validity_fraction': mean_out})
 
     frames = sum(len(t['t']) for ts in tracks.values() for t in ts)
     if 'full_saved_frame_count' in results and frames != results['full_saved_frame_count']:
@@ -269,11 +301,11 @@ def main():
     meta = {'competition_kit_sha256': kit, 'rows': len(records), 'trials': 5 * len(records),
             'full_saved_frame_count': frames, 'coordinate_system': 'NED', 'no_temporal_subsampling': True}
 
-    index_path = docs / 'index.html'
-    index = index_path.read_text(encoding='utf-8')
-    m = re.findall(r'\./app-([0-9a-f]{12})\.js', index)
+    board_path = docs / 'board.html'
+    board_html = board_path.read_text(encoding='utf-8')
+    m = re.findall(r'\./app-([0-9a-f]{12})\.js', board_html)
     if len(m) != 1:
-        fail('index.html: expected one ./app-<sha12>.js reference')
+        fail('board.html: expected one ./app-<sha12>.js reference')
     old_app = docs / f'app-{m[0]}.js'
     app, hero_key, lab_key = build_app(old_app.read_text(encoding='utf-8'), records, app_rows, kit)
     app_bytes = app.encode('utf-8')
@@ -282,10 +314,11 @@ def main():
     outputs = {
         docs / 'flight_tracks.js': build_tracks_js(tracks, meta).encode('utf-8'),
         new_app: app_bytes,
-        index_path: index.replace(f'./app-{m[0]}.js', f'./{new_app.name}').encode('utf-8'),
+        board_path: board_html.replace(f'./app-{m[0]}.js', f'./{new_app.name}').encode('utf-8'),
         docs / 'player.js': build_player((docs / 'player.js').read_text(encoding='utf-8'), player_rows).encode('utf-8'),
         docs / 'preview.html': build_preview((docs / 'preview.html').read_text(encoding='utf-8'), records,
                                              str(results['version'])).encode('utf-8'),
+        docs / 'play-top5.json': compact(build_play_top5(records)).encode('utf-8'),
     }
     print(f'version {results["version"]}, kit {kit}, {len(records)} rows, {frames} frames; '
           f'hero replay {hero_key}, Flight lab {lab_key}')

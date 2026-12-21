@@ -8,6 +8,13 @@ REPO = 'https://github.com/yuema137/paper-airplane-challenge'
 START, END = '<!-- top-ten:start -->', '<!-- top-ten:end -->'
 TIE_M = 0.05  # COMMUNITY.md: differences below 0.05 m are ties
 
+COVERAGE_MAX_OUTSIDE = 0.5  # mean outside-validity fraction over the 5 practice draws
+
+def is_covered(r):
+    mv = r.get('model_validity')
+    val = mv.get('mean_outside_validity_fraction') if isinstance(mv, dict) else None
+    return type(val) in (float, int) and math.isfinite(val) and val <= COVERAGE_MAX_OUTSIDE
+
 def mean(ds):
     if len(ds) != 5 or not all(type(x) in (float, int) and math.isfinite(x) and x >= 0 for x in ds):
         raise ValueError('Five valid distances required')
@@ -19,6 +26,8 @@ def records(data, community):
         score = mean(r['distances'])
         if abs(score-r['score']) > 1e-10:
             raise ValueError(key)
+        if not is_covered(r):
+            continue
         name = 'Wide Dart' if r['name']=='Wide dart' else r['name']
         image = f'<img src="docs/covers/{r["cover"]}.svg" width="44" alt="">'
         guide = f'assets/guides/{r["cover"]}.pdf'
@@ -42,6 +51,8 @@ def records(data, community):
             raise ValueError('Missing launch parameters')
         if not 0 < r['speed'] <= 40 or max(abs(r['elevation']),abs(r['pitch'])) > 90:
             raise ValueError('Invalid launch parameters')
+        if not is_covered(r):
+            continue
         url = f'{REPO}/issues/{issue}'
         throw = f'{r["speed"]:g} m/s · {r["elevation"]:g}° / {r["pitch"]:g}°'
         rows.append((mean(r['distances']),f'[{r["name"]}]({url})',f'@{r["author"]}',throw,f'[#{issue}]({url})'))
@@ -58,6 +69,8 @@ def render(rows):
         previous = score
         place = {1:'🥇',2:'🥈',3:'🥉'}.get(rank,str(rank))
         lines.append(f'| {place} | {name} | **{score:.4f} m** | {throw} | {author} | {flight} |')
+    lines.append('')
+    lines.append("Only flights inside the simulator's covered range are listed.")
     return '\n'.join(lines)
 
 if __name__ == '__main__':
